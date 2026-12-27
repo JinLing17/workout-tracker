@@ -3,8 +3,11 @@ package de.workouttracker.app;
 import android.Manifest;
 import android.app.AlarmManager;
 import android.app.AlarmManager.AlarmClockInfo;
+import android.app.PendingIntent;
 import android.content.Context;
 import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.PermissionState;
 import com.getcapacitor.Plugin;
@@ -20,6 +23,10 @@ import com.getcapacitor.annotation.PermissionCallback;
     permissions = @Permission(alias = "notifications", strings = { Manifest.permission.POST_NOTIFICATIONS })
 )
 public class RestTimerPlugin extends Plugin {
+
+    /** Android verschiebt Alarme, die weniger als 5 s in der Zukunft liegen, auf 5 s. */
+    private static final long MIN_ALARM = 5500;
+    private final Handler handler = new Handler(Looper.getMainLooper());
 
     /** Fragt bei Bedarf die Erlaubnis für Benachrichtigungen ab. */
     @PluginMethod
@@ -50,19 +57,40 @@ public class RestTimerPlugin extends Plugin {
             return;
         }
         Context context = getContext();
-        alarmManager().setAlarmClock(
-            new AlarmClockInfo(endAt, RestNotifications.openApp(context)),
-            RestNotifications.alarmIntent(context)
-        );
+        stop(context);
+        long now = System.currentTimeMillis();
+        if (endAt - now > MIN_ALARM) {
+            setAlarm(endAt, RestNotifications.alarmIntent(context));
+        } else {
+            handler.postDelayed(() -> RestNotifications.showAlarm(context), Math.max(0, endAt - now));
+        }
+        long tickAt = endAt - RestTicks.LEAD;
+        if (tickAt - now > MIN_ALARM) {
+            setAlarm(tickAt, RestNotifications.tickIntent(context, endAt));
+        } else {
+            // Erst kurz vorher starten: Bildschirm aus bricht eine laufende Vibration ab
+            handler.postDelayed(() -> RestTicks.play(context, endAt), Math.max(0, tickAt - now));
+        }
         RestNotifications.showCountdown(context, endAt);
         call.resolve();
     }
 
     @PluginMethod
     public void cancel(PluginCall call) {
-        alarmManager().cancel(RestNotifications.alarmIntent(getContext()));
+        stop(getContext());
         RestNotifications.clear(getContext());
         call.resolve();
+    }
+
+    private void setAlarm(long at, PendingIntent intent) {
+        alarmManager().setAlarmClock(new AlarmClockInfo(at, RestNotifications.openApp(getContext())), intent);
+    }
+
+    private void stop(Context context) {
+        handler.removeCallbacksAndMessages(null);
+        alarmManager().cancel(RestNotifications.alarmIntent(context));
+        alarmManager().cancel(RestNotifications.tickIntent(context, 0));
+        RestTicks.stop(context);
     }
 
     private AlarmManager alarmManager() {

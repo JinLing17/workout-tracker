@@ -55,7 +55,7 @@ Beschlossen am 27.12.2026, **im Prototyp umgesetzt** am 27.12.2026. In der Test-
 - Sätze als Tabelle: Satz, Zuletzt, kg, Wdh., Haken
 - Eingabe über einen eigenen Ziffernblock in der App, Aufbau wie in den Vorlagen: Ziffern, Löschen, Ausblenden, +/−. Bei kg mit Komma und Pfeil zum Feld Wdh., bei Wdh. ohne Komma und mit grünem Haken. Der Haken schließt den Satz ab, startet die Pause und blendet den Ziffernblock aus
 - Satzart (Aufwärmen, Drop, Rest-Pause) über Antippen der Satznummer. Unter der Tabelle stehen nur "+ Satz" und "+ Aufwärmsatz"
-- RIR: nach dem Abhaken erscheint unter dem Satz eine Leiste 0 bis 4+, die man ignorieren kann
+- RIR: nach dem Abhaken erscheint unter dem Satz eine Leiste 0 bis 4+, die man ignorieren kann. Antippen eines fertigen Satzes öffnet sie wieder, Auswählen schließt sie. Bei offener Leiste ändert Tippen auf kg oder Wdh. die Werte
 - Oben: Dauer, Volumen, Anzahl Sätze und eine kleine Körperfigur
 - Körperfigur besser dargestellt als bei Hevy, Antippen öffnet eine genauere Ansicht: große Vorder- und Rückseite, eingefärbt nach Sätzen pro Muskel in diesem Workout. Tippen auf einen Muskel zeigt die beteiligten Übungen
 - Satz nach links wischen löscht ihn: roter Bereich mit Papierkorb wächst hinter der Zeile, ab der Schwelle sichtbarer Wechsel, Loslassen löscht, danach "Rückgängig". Keine Vibration. Nach rechts wischen macht nichts
@@ -89,15 +89,29 @@ Annahmen von Claude, nicht einzeln abgefragt:
 
 Beschlossen am 27.12.2026, **im Prototyp umgesetzt** am 27.12.2026 (Branch `uebungsdetails`). In der Test-APK enthalten, im Browser und im Emulator (Android 16) geprüft, noch nicht auf einem echten Handy.
 
-- Drei Reiter: Übersicht (Diagramm, Rekorde), Verlauf (frühere Einheiten), Ausführung (Bilder, Muskelkarte, Tipps, Variationen). Keine Rangliste, da ohne Konto und Server
+- Drei Reiter: Übersicht (Animation, Rekorde, Muskeln), Verlauf (Diagramm oben, darunter jedes Workout als Karte), Ausführung (Animation oder Bilder, Tipps, Variationen). Keine Rangliste, da ohne Konto und Server
 - Tippen auf den Übungsnamen im Workout öffnet die Übersicht, bei noch nie gemachten Übungen die Ausführung
 - Bilder: Animation zwischen den eigenen Start- und Endzeichnungen, mit Pause-Knopf. Keine Bilder aus Hevy übernehmen
 - Die Zwischenbilder werden aus Start- und Endpose berechnet (`pose()`), nicht gezeichnet. Ausnahmen je Übung stehen in `FLACH` (Arm kommt auf den Betrachter zu) und `WEIT` (Armschwung vorn herum). Umschalter "Animation / Bilder": Bilder zeigt Start und Ende nebeneinander, die Wahl gilt für alle Übungen und bleibt gespeichert. Bei "Bewegung reduzieren" startet die Animation angehalten
 - Zusätzliche Kennzahlen bei Gewicht × Wiederholungen: Volumen je Satz und je Einheit. Beide Seiten zählen zusammen, Aufwärmsätze zählen nicht. Rekorde zeigen das Datum, an dem der Wert zuerst erreicht wurde
 - Aussehen bleibt wie bisher (Farben, Schrift, hell/dunkel nach Handy), nur der Aufbau kommt von Hevy
 
+## Aufbau, Timer und Zusammenfassung
+
+Beschlossen am 27.12.2026, **umgesetzt** am 27.12.2026 (Branch `uebungsdetails`), in der Test-APK enthalten, im Browser und im Emulator geprüft, noch nicht auf einem echten Handy.
+
+- Pausen-Timer wie in Strong: Pausenzeit als Linie zwischen den Sätzen, nach dem Abhaken läuft dort ein Balken ab. Oben neben der Uhr steht die Restzeit. Antippen öffnet den großen Timer mit −10 s, +10 s und Überspringen
+- In den letzten 3 Sekunden je ein leichter Impuls, danach eine Glocke, kein Vibrieren am Ende. Auch bei gesperrtem Handy. Lautstärke folgt dem Wecker des Handys
+- Jede Einheit und jede Übung ist eine eigene Karte auf abgesetztem Hintergrund. Feste Rollen: große fette Zahl = Wert, kleine graue Zeile = Bezeichnung, Gold = Rekord
+- Workouts heißen nach den beiden Gruppen mit den meisten Sätzen (z. B. "Rücken & Brust")
+- Hauptmuskeln groß und gefüllt, unterstützende klein und nur umrandet, in getrennten Blöcken
+- Bereich Verlauf: Diagramm oben (Volumen, Sätze oder Dauer), darunter alle Workouts. Kalender sowie Körper & Daten haben eigene Reiter
+- Nach dem Beenden: Zusammenfassung mit Dauer, Volumen, Sätzen, Rekorden (mit altem Wert), trainierten Muskeln und Übungen. Dieselbe Ansicht öffnet sich später aus dem Verlauf
+- **Offen:** Animation in 3D. Vorschlag: Körpermodell von MakeHuman (CC0). Bis dahin bleiben die gezeichneten Figuren
+
 ## Technik
 
+- Alarme mit weniger als 5 s Vorlauf verschiebt Android, deshalb laufen kurze Reste direkt im `RestTimerPlugin`
 - Android-App: Capacitor-Hülle in `app/`, die Oberfläche kommt aus `prototype/index.html` (einzige Quelle)
 - Pausen-Alarm: eigenes Modul mit `AlarmManager.setAlarmClock`. Das fertige Benachrichtigungs-Plugin von Capacitor löst im Ruhezustand laut Doku nur einmal pro 9 Minuten aus
 - Bauen: in `app/` `npm run sync`, dann in `app/android/` `gradlew assembleDebug` (JDK 21, SDK in `F:\Android\Sdk`)

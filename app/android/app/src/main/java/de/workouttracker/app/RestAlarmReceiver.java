@@ -9,6 +9,11 @@ public class RestAlarmReceiver extends BroadcastReceiver {
 
     @Override
     public void onReceive(Context context, Intent intent) {
+        if (RestNotifications.TICK.equals(intent.getAction())) {
+            Log.i("RestTimer", "Impulse gestartet um " + System.currentTimeMillis());
+            RestTicks.play(context, intent.getLongExtra("endAt", 0));
+            return;
+        }
         Log.i("RestTimer", "Alarm ausgelöst um " + System.currentTimeMillis());
         RestNotifications.showAlarm(context);
     }
