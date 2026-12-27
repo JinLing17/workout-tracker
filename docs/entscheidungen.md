@@ -111,7 +111,7 @@ Beschlossen am 27.12.2026, **umgesetzt** am 27.12.2026 (Branch `uebungsdetails`)
 - Aufbau der Figur: Muskeln und Knochen aus Z-Anatomy (CC BY-SA 4.0, `modell/z-anatomy/`), kräftiger gemacht (`modell/kraeftig.py`), darüber eine Haut gezogen (`modell/haut.py`). Kopf, Fäuste und Knochengewichte aus MakeHuman (CC0, `modell/mensch.py`). Verworfen: gezeichnete Muskelumrisse (wirkten wie Rüstungsplatten), aufgemalte Muskeln (flach), freiliegende Muskeln mit aufgesetztem Kopf (verstörend)
 - `python modell/bauen.py` erzeugt das Modell mit Fäusten, mit `HAND=offen` als Umgebungsvariable das mit flachen Händen (Liegestütz, Dehnen). `node modell/bilder.mjs` zeichnet daraus `prototype/bilder/` und `prototype/koerper.js` (beides nicht von Hand ändern). Stellungen und Geräte aller Übungen stehen in `modell/posen.js`. Die App selbst enthält kein 3D, nur die fertigen Bilder
 - Lizenz: Z-Anatomy und BodyParts3D müssen in der App genannt werden (Verlauf > Körper & Daten), die daraus erzeugte Figur steht unter derselben Lizenz. Bilder aus Strong und Hevy sind nur Stilmuster, nichts daraus wird übernommen
-- Alle 103 Übungen haben Bilder der Figur, auch die kleinen Vorschaubilder. Halteübungen und Ausdauer haben ein Bild, alle anderen Start und Ende. Neue Übung: Eintrag in `EX` und Stellung in `modell/posen.js`, dann `bilder.mjs`. Eigene Übungen zeigen den Anfangsbuchstaben
+- Alle 103 Übungen haben Bilder der Figur, auch die kleinen Vorschaubilder. Halteübungen und Ausdauer (außer Rudergerät) haben ein Bild, alle anderen Start und Ende. Neue Übung: Eintrag in `EX` und Stellung in `modell/posen.js`, dann `bilder.mjs`. Eigene Übungen zeigen den Anfangsbuchstaben
 
 ## Technik
 
