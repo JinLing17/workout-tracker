@@ -105,6 +105,7 @@ dialog:not([open]){transform:translateY(100%);pointer-events:none}dialog:not([op
 .tabs button{color:var(--mut);font-weight:500;min-height:46px;border-bottom:3px solid transparent;margin-bottom:-1px}.tabs [aria-selected=true]{color:var(--ac);font-weight:700;border-color:var(--ac)}
 .tabs+.db{padding-top:16px}
 .mov{position:relative;background:var(--soft);border-radius:var(--rad);padding:6px}.mov svg{display:block}#mov svg{width:100%;height:280px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6px;text-align:center}.two svg{width:100%;height:auto}.two p{margin:4px 0}
 #mvp{position:absolute;top:8px;right:8px;width:44px;border-radius:50%;background:var(--bg);color:var(--ink);display:flex;align-items:center;justify-content:center}
 .steps{margin:0;padding-left:24px}.steps li{margin:8px 0;padding-left:4px}.steps li::marker{font-weight:700;color:var(--ac)}
 .ses{padding:12px 0;border-bottom:1px solid var(--line)}.lr{display:grid;grid-template-columns:92px 1fr 56px;gap:8px;padding:3px 0;font-size:15px}
@@ -678,16 +679,17 @@ sum:(e,h)=>{const M=dMets(e),m=M.find(x=>x[0]==met[e.id])||M[0],pts=h.map(s=>({d
  <h2>Rekorde</h2><table>${M.map(([k,l,u])=>{const b=h.map(s=>({d:s.d,v:dTop(e,s.sets,k)})).filter(x=>x.v!=null).reduce((a,x)=>!a||x.v>a.v?x:a,null);return b?`<tr><td>${l}<br><span class="sm mut">${fd(b.d,{day:'numeric',month:'short',year:'numeric'})}</span></td><td class="r"><b>${dNum(b.v)} ${u}</b></td></tr>`:''}).join('')}</table>`
  :'<p class="mut" style="padding:24px 0">Noch nicht trainiert. Diagramm und Rekorde erscheinen nach dem ersten gespeicherten Workout.</p>'}`},
 log:(e,h)=>h.length?h.slice().reverse().map(s=>{const it={sets:s.sets};return`<section class="ses"><div class="row sp"><b>${fd(s.d,{weekday:'short',day:'numeric',month:'short',year:'numeric'})}</b>${e.t=='wr'?`<span class="sm mut">${num(Math.round(dTop(e,s.sets,'ev')))} kg</span>`:''}</div>${s.sets.map((x,j)=>`<div class="lr ${x.k=='a'?'':'mut'}"><span class="mut">${setName(it,j)}</span><span>${fmt(e,x)}</span><span class="sm mut r">${x.rir!=null?'RIR '+(x.rir==4?'4+':x.rir):''}</span></div>`).join('')}</section>`}).join(''):'<p class="mut" style="padding:24px 0">Noch keine Einheiten mit dieser Übung.</p>',
-how:e=>`${e.a?`<div class="mov"><div id="mov" role="img" aria-label="Zeichnung der Ausführung">${figure(e)}</div>${e.b?`<button id="mvp" data-a="play"></button>`:''}</div>${e.b?`<div class="seg" style="margin-top:8px">${btn('still:0','Start','','id="st0"')+btn('still:1','Ende','','id="st1"')}</div>`:'<p class="sm mut" style="text-align:center;margin-top:6px">Position halten</p>'}`:''}
+how:e=>`${!e.a?'':!e.b?`<div class="mov"><div id="mov" role="img" aria-label="Zeichnung der Ausführung">${figure(e)}</div></div><p class="sm mut" style="text-align:center;margin-top:6px">Position halten</p>`
+ :`<div class="seg" style="margin-bottom:8px">${btn('pics:0','Animation','',`aria-pressed="${!S.pics}"`)+btn('pics:1','Bilder','',`aria-pressed="${!!S.pics}"`)}</div>${S.pics?`<div class="mov two">${[['a','Start'],['b','Ende']].map(([k,l])=>`<div role="img" aria-label="Zeichnung: ${l}">${figure(e,k)}<p class="sm mut">${l}</p></div>`).join('')}</div>`:`<div class="mov"><div id="mov" role="img" aria-label="Animation der Ausführung">${figure(e)}</div><button id="mvp" data-a="play"></button></div>`}`}
  ${e.tips?.length?`<h2>So geht es</h2><ol class="steps">${e.tips.map(t=>`<li>${t}</li>`).join('')}</ol>`:''}<h2>Muskeln</h2>${muscles(e)}${e.v?.length?`<h2>Variationen</h2><p>${e.v.join(', ')}</p>`:''}`};
 /* Bewegungsablauf: hin 1,1 s, zurück 1,1 s, an beiden Enden kurz halten */
 const MV={e:null,u:0,t:0,on:false,raf:0};
 const HOLD=350,GO=1100,LOOP=2*(HOLD+GO),ease=x=>x<.5?2*x*x:1-(2-2*x)**2/2;
 const phase=t=>{t%=LOOP;return t<HOLD?0:t<HOLD+GO?ease((t-HOLD)/GO):t<2*HOLD+GO?1:1-ease((t-2*HOLD-GO)/GO)};
 function mvDraw(){const b=$('#mov');if(!b||!MV.e)return;b.innerHTML=figure(MV.e,MV.u<=0?'a':MV.u>=1?'b':MV.u)}
-function mvUi(){const p=$('#mvp');if(!p)return;p.innerHTML=MV.on?IC.pause:IC.play;p.setAttribute('aria-label',MV.on?'Animation anhalten':'Animation abspielen');[0,1].forEach(i=>$('#st'+i).setAttribute('aria-pressed',!MV.on&&MV.u==i))}
+function mvUi(){const p=$('#mvp');if(!p)return;p.innerHTML=MV.on?IC.pause:IC.play;p.setAttribute('aria-label',MV.on?'Animation anhalten':'Animation abspielen')}
 function mvRun(){cancelAnimationFrame(MV.raf);let prev=performance.now(),drawn=0;const f=n=>{if(!MV.on||!$('#mov')||!D.open)return;MV.t+=Math.min(100,n-prev);prev=n;const u=phase(MV.t);if(n-drawn>30&&u!=MV.u){MV.u=u;drawn=n;mvDraw()}MV.raf=requestAnimationFrame(f)};MV.raf=requestAnimationFrame(f)}
-function mvStart(e){if(!e.b)return;if(MV.e!=e)Object.assign(MV,{e,u:0,t:0,on:!calm.matches});mvDraw();mvUi();if(MV.on)mvRun()}
+function mvStart(e){if(!$('#mvp'))return;if(MV.e!=e)Object.assign(MV,{e,u:0,t:0,on:!calm.matches});mvDraw();mvUi();if(MV.on)mvRun()}
 const PZ=[0,30,60,90,120,150,180,240,300];
 const head=t=>`<div class="dh"><h2>${t}</h2>${btn('back',stack.length>1?'Zurück':'Schließen','txt')}</div>`;
 const DLG={
@@ -740,9 +742,9 @@ start:()=>{S.w={t:Date.now(),items:[],act:0};pick.clear();q='';grp='';render();o
 pick:()=>{pick.clear();q='';grp='';open('pick')},tog:id=>{pick.has(id)?pick.delete(id):pick.add(id);const y=D.querySelector('.db').scrollTop;sheet();D.querySelector('.db').scrollTop=y},
 addpick:()=>{const n=S.w.items.length;pick.forEach(addItem);pick.clear();shut();render();if(n)$(`[data-it="${n}"]`)?.scrollIntoView({block:'start'})},
 info:id=>{MV.e=null;open('info',{id})},
-dtab:k=>{const s=stack.at(-1);if(s.tab==k)return;const o=TABS.findIndex(x=>x[0]==s.tab),n=TABS.findIndex(x=>x[0]==k);s.tab=k;sheet();D.querySelector('.db').scrollTop=0;anim(D.querySelector('.db'),{transform:[`translateX(${n>o?24:-24}px)`,'none'],opacity:[0,1]});D.querySelector('[aria-selected=true]').focus({preventScroll:true,focusVisible:false})},
+dtab:k=>{const s=stack.at(-1);if(!s||s.tab==k)return;const o=TABS.findIndex(x=>x[0]==s.tab),n=TABS.findIndex(x=>x[0]==k);s.tab=k;sheet();D.querySelector('.db').scrollTop=0;anim(D.querySelector('.db'),{transform:[`translateX(${n>o?24:-24}px)`,'none'],opacity:[0,1]});D.querySelector('[aria-selected=true]').focus({preventScroll:true,focusVisible:false})},
 play:()=>{MV.on=!MV.on;mvUi();if(MV.on)mvRun()},
-still:i=>{MV.on=false;MV.u=+i;MV.t=+i?HOLD+GO:0;mvDraw();mvUi()},
+pics:v=>{S.pics=+v;save();const y=D.querySelector('.db').scrollTop;sheet();D.querySelector('.db').scrollTop=y;D.querySelector(`[data-a="pics:${v}"]`).focus({preventScroll:true,focusVisible:false})},
 day:d=>open('day',{d}),menu:i=>open('menu',{i:+i}),new:()=>open('new'),finish:()=>open('end'),back,
 grp:g=>{grp=grp==g?'':g;stack.length?sheet():render()},met:(id,m)=>{met[id]=m;const y=D.querySelector('.db').scrollTop,x=D.querySelector('.chips')?.scrollLeft;sheet();D.querySelector('.db').scrollTop=y;if(x)D.querySelector('.chips').scrollLeft=x},
 act:i=>{S.w.act=+i;render()},set:(i,j)=>open('set',{i:+i,j:+j}),
@@ -775,7 +777,7 @@ mon:d=>{month.setMonth(month.getMonth()+ +d);sel=null;render()},sel:d=>{sel=sel=
 bw:()=>{const v=parseFloat($('#bwin').value.replace(',','.'));if(!(v>20&&v<400)){toast('Bitte ein Gewicht in kg eingeben');return}const d=ago(0);S.bw=S.bw.filter(x=>x.d!=d).concat({d,kg:v});render()},
 copy:()=>navigator.clipboard.writeText(JSON.stringify(S,null,1)).then(()=>toast('Export als JSON kopiert'),()=>toast('Kopieren wurde vom Browser blockiert')),
 reset:()=>{const b=S;S=seed();rest=null;render();toast('Beispieldaten geladen',()=>S=b)},
-empty:()=>{const b=S;S={hist:[],own:S.own,bw:[],rest:S.rest,uni:S.uni,w:null};rest=null;sel=null;render();toast('Alle Trainingsdaten geleert',()=>S=b)}
+empty:()=>{const b=S;S={hist:[],own:S.own,bw:[],rest:S.rest,uni:S.uni,pics:S.pics,w:null};rest=null;sel=null;render();toast('Alle Trainingsdaten geleert',()=>S=b)}
 };
 /* ---------- Gesten ---------- */
 let ges=null,noClick=0;

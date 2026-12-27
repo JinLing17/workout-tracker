@@ -87,12 +87,12 @@ Annahmen von Claude, nicht einzeln abgefragt:
 
 ## Umbau Übungsdetails (Vorbild Hevy)
 
-Beschlossen am 27.12.2026, **im Prototyp umgesetzt** am 27.12.2026 (Branch `uebungsdetails`). Im Browser geprüft, noch nicht in der Test-APK.
+Beschlossen am 27.12.2026, **im Prototyp umgesetzt** am 27.12.2026 (Branch `uebungsdetails`). In der Test-APK enthalten, im Browser und im Emulator (Android 16) geprüft, noch nicht auf einem echten Handy.
 
 - Drei Reiter: Übersicht (Diagramm, Rekorde), Verlauf (frühere Einheiten), Ausführung (Bilder, Muskelkarte, Tipps, Variationen). Keine Rangliste, da ohne Konto und Server
 - Tippen auf den Übungsnamen im Workout öffnet die Übersicht, bei noch nie gemachten Übungen die Ausführung
 - Bilder: Animation zwischen den eigenen Start- und Endzeichnungen, mit Pause-Knopf. Keine Bilder aus Hevy übernehmen
-- Die Zwischenbilder werden aus Start- und Endpose berechnet (`pose()`), nicht gezeichnet. Ausnahmen je Übung stehen in `FLACH` (Arm kommt auf den Betrachter zu) und `WEIT` (Armschwung vorn herum). Start und Ende gibt es auch als Standbild. Bei "Bewegung reduzieren" startet die Animation angehalten
+- Die Zwischenbilder werden aus Start- und Endpose berechnet (`pose()`), nicht gezeichnet. Ausnahmen je Übung stehen in `FLACH` (Arm kommt auf den Betrachter zu) und `WEIT` (Armschwung vorn herum). Umschalter "Animation / Bilder": Bilder zeigt Start und Ende nebeneinander, die Wahl gilt für alle Übungen und bleibt gespeichert. Bei "Bewegung reduzieren" startet die Animation angehalten
 - Zusätzliche Kennzahlen bei Gewicht × Wiederholungen: Volumen je Satz und je Einheit. Beide Seiten zählen zusammen, Aufwärmsätze zählen nicht. Rekorde zeigen das Datum, an dem der Wert zuerst erreicht wurde
 - Aussehen bleibt wie bisher (Farben, Schrift, hell/dunkel nach Handy), nur der Aufbau kommt von Hevy
 
