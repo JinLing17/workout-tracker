@@ -12,6 +12,7 @@ if (!online.test(html)) throw new Error('Schrift-Link im Prototyp nicht gefunden
 rmSync(www, { recursive: true, force: true });
 mkdirSync(www, { recursive: true });
 copyFileSync(join(app, 'node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2'), join(www, 'hanken.woff2'));
+for (const f of ['figur-modell.js', 'figur.js']) copyFileSync(join(app, '..', 'prototype', f), join(www, f));
 writeFileSync(join(www, 'index.html'), html.replace(online,
   '<style>@font-face{font-family:"Hanken Grotesk";src:url(hanken.woff2) format("woff2");font-weight:100 900}</style>'));
 console.log('www aktualisiert');

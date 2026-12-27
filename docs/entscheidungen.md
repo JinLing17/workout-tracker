@@ -35,7 +35,7 @@ Stand: 27.12.2026, aus dem gemeinsamen Durchgang. Hintergrund: [recherche.md](re
 - 80 bis 100 gängige Übungen plus eigene; weitere Wunschübungen folgen
 - Pro Übung: Bild, Muskelkarte, Ausführungstipps, Variationen
 - Muskelkarte zeigt einzelne Muskelstränge (z. B. obere/mittlere/untere Brust, drei Trizepsköpfe), getrennt nach Haupt- und Hilfsmuskel
-- Bilder als eigene, realistische Zeichnungen. Sie zeigen nur die Ausführung; Muskelaktivierung steht ausschließlich in der Muskelkarte
+- Bilder als eigene, realistische Zeichnungen. Die Zeichnungen zeigen nur die Ausführung. Geändert mit der 3D-Figur: sie färbt die arbeitenden Muskeln (Hauptmuskeln kräftig, Hilfsmuskeln blass)
 
 ## Auswertung
 
@@ -107,7 +107,8 @@ Beschlossen am 27.12.2026, **umgesetzt** am 27.12.2026 (Branch `uebungsdetails`)
 - Hauptmuskeln groß und gefüllt, unterstützende klein und nur umrandet, in getrennten Blöcken
 - Bereich Verlauf: Diagramm oben (Volumen, Sätze oder Dauer), darunter alle Workouts. Kalender sowie Körper & Daten haben eigene Reiter
 - Nach dem Beenden: Zusammenfassung mit Dauer, Volumen, Sätzen, Rekorden (mit altem Wert), trainierten Muskeln und Übungen. Dieselbe Ansicht öffnet sich später aus dem Verlauf
-- **Offen:** Animation in 3D. Vorschlag: Körpermodell von MakeHuman (CC0). Bis dahin bleiben die gezeichneten Figuren
+- Animation in 3D: neutrale graue Figur mit gefärbten Muskeln, mit dem Finger seitlich drehbar, auch für "Bilder". Körper aus MakeHuman (CC0, `modell/makehuman/`), aufbereitet von `python modell/bauen.py` nach `prototype/figur-modell.js` (erzeugt, nicht bearbeiten). Stellungen und Zeichnen in `prototype/figur.js` ohne Fremdbibliothek
+- **Offen:** Bisher haben nur Bankdrücken, Kniebeuge, Bizepscurl, Klimmzug, Seitheben und Langhantelrudern eine 3D-Stellung (`POSEN` in `figur.js`), als Muster zur Ansicht. Alle anderen Übungen und Geräte ohne WebGL zeigen weiter die Zeichnung
 
 ## Technik
 
