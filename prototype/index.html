@@ -138,7 +138,7 @@ dialog:not([open]){transform:translateY(100%);pointer-events:none}dialog:not([op
 .tabs button{color:var(--mut);font-weight:500;min-height:46px;border-bottom:3px solid transparent;margin-bottom:-1px}.tabs [aria-selected=true]{color:var(--ac);font-weight:700;border-color:var(--ac)}
 .tabs+.db{padding-top:16px}
 .mov{position:relative;background:var(--soft);border-radius:var(--rad);padding:6px}.mov svg{display:block}#mov svg{width:100%;height:280px}.lo #mov svg{height:200px}
-#mov canvas,.b3{display:block;width:100%;height:320px;touch-action:pan-y;cursor:grab}.lo #mov canvas{height:260px}.two .b3{height:220px;cursor:auto}.zieh{display:block;text-align:center;padding:2px 0 4px}
+#mov canvas,.b3{display:block;width:100%;height:320px;touch-action:pan-y;cursor:grab}.lo #mov canvas{height:260px}.two .b3{height:220px;cursor:auto}.mov.d3{background:#fff;color:#5b6468;box-shadow:inset 0 0 0 1px var(--line)}.d3 .mut{color:inherit}.zieh{display:block;text-align:center;padding:2px 0 4px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:6px;text-align:center}.two svg{width:100%;height:auto}.two p{margin:4px 0}
 #mvp{position:absolute;top:8px;right:8px;width:44px;border-radius:50%;background:var(--bg);color:var(--ink);display:flex;align-items:center;justify-content:center}
 .steps{margin:0;padding-left:24px}.steps li{margin:8px 0;padding-left:4px}.steps li::marker{font-weight:700;color:var(--ac)}
@@ -714,7 +714,8 @@ function vHist(){const y=month.getFullYear(),m=month.getMonth(),n=new Date(y,m+1
  ${sel&&by[sel]?by[sel].map(wCard).join(''):'<p class="sm mut">Tag antippen, um das Workout zu sehen.</p>'}`;
  return top+`<div class="card"><h2 style="margin-top:0">Körpergewicht</h2>${chart(S.bw.map(x=>({d:x.d,v:x.kg})),'kg','bw')}<div class="row" style="margin-top:8px"><input class="in" id="bwin" inputmode="decimal" placeholder="Heute in kg" aria-label="Körpergewicht heute in kg">${btn('bw','Eintragen')}</div>
  <p class="sm mut" style="margin-top:6px">Wird für das geschätzte 1RM bei Klimmzügen und Dips mitgerechnet.</p></div>
- <div class="card"><h2 style="margin-top:0">Daten</h2><div class="row wrap">${btn('copy','Export kopieren')}${btn('empty','Leer anfangen')}${btn('reset','Beispieldaten laden')}</div></div>`}
+ <div class="card"><h2 style="margin-top:0">Daten</h2><div class="row wrap">${btn('copy','Export kopieren')}${btn('empty','Leer anfangen')}${btn('reset','Beispieldaten laden')}</div></div>
+ <p class="sm mut">3D-Figur: Muskeln nach Z-Anatomy, The open source atlas of anatomy (CC BY-SA 4.0) und BodyParts3D, The Database Center for Life Science (CC BY-SA 2.1 Japan), angepasst. Körper aus MakeHuman (CC0).</p>`}
 const freq=id=>S.hist.reduce((a,h)=>a+(h.items.some(i=>i.e==id)?Math.exp((+day(h.d)-Date.now())/864e5/30):0),0);
 function lib(sel){const s=q.trim().toLowerCase(),r=all().filter(e=>(!s||(e.n+' '+(e.al||'')+' '+e.g+' '+(e.v||[]).join(' ')+' '+(e.P||[]).map(x=>ST[x]).join(' ')).toLowerCase().includes(s))&&(!grp||e.g==grp)).map(e=>[e,freq(e.id)]).sort((a,b)=>b[1]-a[1]||a[0].n.localeCompare(b[0].n));
  const nf=r.filter(x=>x[1]).length;return r.map(([e],i)=>{const l=last(e.id),on=pick.has(e.id);return`${i==0&&nf?'<h2 style="margin:14px 0 4px">Deine Übungen</h2>':''}${i==nf?`<h2 style="margin:${nf?28:14}px 0 4px">${nf?'Weitere Übungen':'Übungen'}</h2>`:''}<div class="li"><span class="th">${figure(e)}</span><button class="grow" data-a="${sel?'tog':'info'}:${e.id}" ${sel?`aria-pressed="${on}"`:''}><b>${esc(e.n)}</b><br><span class="sm mut">${l?`zuletzt ${fmt(e,l.sets.filter(s=>s.k=='a')[0])}, ${fd(l.d,{day:'numeric',month:'short'})}`:e.g}</span></button>${sel?(on?`<span style="color:var(--ac)">${OK}</span>`:'')+btn('info:'+e.id,'Info','txt'):''}</div>`}).join('')+`<div style="padding:16px 0">${r.length?'':'<p class="mut" style="margin-bottom:10px">Nichts gefunden.</p>'}${btn('new',s&&!r.length?`„${esc(q)}“ anlegen`:'Eigene Übung anlegen')}</div>`}
@@ -737,7 +738,7 @@ function buehne(){if(g3||g3aus)return g3;const c=document.createElement('canvas'
  return g3}
 function bild3d(e,u,w,h){const g=buehne();if(!g)return null;const q=Math.min(2,devicePixelRatio||1),b=Math.round(w*q),k=Math.round(h*q);if(g.c.width!=b||g.c.height!=k){g.c.width=b;g.c.height=k}if(g.id!=e.id){g.f.uebung(e.id,e.P,e.Q);g.id=e.id}g.f.bild(u);return g.c}
 const movie=e=>!e.a?'':!e.b?`<div class="mov"><div id="mov" role="img" aria-label="Zeichnung der Ausführung">${figure(e)}</div></div>`
- :S.pics?`<div class="mov two">${[['a','Start'],['b','Ende']].map(([k,l])=>`<div role="img" aria-label="Zeichnung: ${l}">${in3d(e)?`<canvas class="b3" data-u="${k=='b'?1:0}"></canvas>`:figure(e,k)}<p class="sm mut">${l}</p></div>`).join('')}</div>`:`<div class="mov"><div id="mov" role="img" aria-label="Animation der Ausführung">${in3d(e)?'':figure(e)}</div>${in3d(e)?'<span class="zieh sm mut">Zum Drehen ziehen</span>':''}<button id="mvp" data-a="play"></button></div>`;
+ :S.pics?`<div class="mov two${in3d(e)?' d3':''}">${[['a','Start'],['b','Ende']].map(([k,l])=>`<div role="img" aria-label="Zeichnung: ${l}">${in3d(e)?`<canvas class="b3" data-u="${k=='b'?1:0}"></canvas>`:figure(e,k)}<p class="sm mut">${l}</p></div>`).join('')}</div>`:`<div class="mov${in3d(e)?' d3':''}"><div id="mov" role="img" aria-label="Animation der Ausführung">${in3d(e)?'':figure(e)}</div>${in3d(e)?'<span class="zieh sm mut">Zum Drehen ziehen</span>':''}<button id="mvp" data-a="play"></button></div>`;
 const TAB={
 sum:(e,h)=>`<div class="lo">${movie(e)}</div>
  <h2>Rekorde</h2>${h.length?`<div class="tiles">${dMets(e).map(([k,l,u])=>{const b=h.map(s=>({d:s.d,v:dTop(e,s.sets,k)})).filter(x=>x.v!=null).reduce((a,x)=>!a||x.v>a.v?x:a,null);return b?`<div><span class="lab">${l}</span><b>${dNum(b.v)} ${u}</b><small>${fd(b.d,{day:'numeric',month:'short',year:'numeric'})}</small></div>`:''}).join('')}</div>`:'<p class="mut">Noch nicht trainiert. Rekorde erscheinen nach dem ersten gespeicherten Workout.</p>'}
@@ -751,7 +752,7 @@ const MV={e:null,u:0,t:0,on:false,raf:0};
 const HOLD=350,GO=1100,LOOP=2*(HOLD+GO),ease=x=>x<.5?2*x*x:1-(2-2*x)**2/2;
 const phase=t=>{t%=LOOP;return t<HOLD?0:t<HOLD+GO?ease((t-HOLD)/GO):t<2*HOLD+GO?1:1-ease((t-2*HOLD-GO)/GO)};
 function mvDraw(){const b=$('#mov');if(!b||!MV.e)return;
- if(in3d(MV.e)){const c=buehne();if(c){if(c.c.parentNode!=b)b.replaceChildren(c.c);bild3d(MV.e,Math.max(0,Math.min(1,MV.u)),c.c.clientWidth,c.c.clientHeight);return}b.parentNode.querySelector('.zieh')?.remove()}
+ if(in3d(MV.e)){const c=buehne();if(c){if(c.c.parentNode!=b)b.replaceChildren(c.c);bild3d(MV.e,Math.max(0,Math.min(1,MV.u)),c.c.clientWidth,c.c.clientHeight);return}b.parentNode.querySelector('.zieh')?.remove();b.parentNode.classList.remove('d3')}
  b.innerHTML=figure(MV.e,MV.u<=0?'a':MV.u>=1?'b':MV.u)}
 function mvUi(){const p=$('#mvp');if(!p)return;p.innerHTML=MV.on?IC.pause:IC.play;p.setAttribute('aria-label',MV.on?'Animation anhalten':'Animation abspielen')}
 function mvRun(){cancelAnimationFrame(MV.raf);let prev=performance.now(),drawn=0;const f=n=>{if(!MV.on||!$('#mov')||!D.open)return;MV.t+=Math.min(100,n-prev);prev=n;const u=phase(MV.t);if(n-drawn>30&&u!=MV.u){MV.u=u;drawn=n;mvDraw()}MV.raf=requestAnimationFrame(f)};MV.raf=requestAnimationFrame(f)}
