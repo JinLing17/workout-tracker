@@ -1,0 +1,16 @@
+{
+  "name": "workout-tracker",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "sync": "node scripts/copy-web.mjs && cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/core": "^9.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
+    "@fontsource-variable/hanken-grotesk": "^6.0.1"
+  }
+}

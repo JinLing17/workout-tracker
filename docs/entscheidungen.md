@@ -1,0 +1,106 @@
+# Design-Entscheidungen
+
+Stand: 27.12.2026, aus dem gemeinsamen Durchgang. Hintergrund: [recherche.md](recherche.md).
+
+## Fundament
+
+| Thema | Entscheidung |
+|---|---|
+| Trainingsarten | Kraft, Muskelaufbau, Mobilität, Athletik; Cardio weniger wichtig, aber dabei |
+| Orte | spielt keine Rolle. Es werden nur Workouts getrackt, der Unterschied liegt in den gewählten Übungen |
+| Nutzer | ich und Freunde, jeder für sich |
+| Plattform | Android nativ. iOS vorerst draußen |
+| Pausen-Alarm | muss auch bei gesperrtem Handy kommen |
+| Daten | lokal auf dem Gerät, kein Konto, kein Server, Export als Datei |
+
+## Tracking
+
+- Anstrengung als RIR (0, 1, 2, 3, 4+), immer optional
+- Supersätze/Zirkel, Drop-Sets/Rest-Pause, links/rechts getrennt, Aufwärmsätze
+- Aufwärmsätze zählen nicht für Volumen, Rekorde und Vorschläge
+- Isometrie (z. B. Dead Hang) ist ein eigener Typ: Haltezeit plus Last (Zusatz oder Unterstützung), mit Stoppuhr
+- Mobilität: Haltezeit und Sätze
+- Jede Übung hat einen Typ, der ihre Felder bestimmt
+
+## Ablauf
+
+- Workout startet leer, Übungen werden unterwegs ausgewählt. Keine Pläne, keine Rotation
+- Mobilität, Athletik und Cardio mal im selben Workout, mal als eigene Einheit
+- Übungsauswahl: häufig und zuletzt genutzte zuerst, Suche, Filter nach Muskelgruppe
+- Normalfall: letzte Werte. Steigerung nur, wenn die Daten sie klar hergeben, dann mit Begründung
+- Alternativen ergeben sich aus der Übungsgruppe, niedrige Priorität
+
+## Inhalte
+
+- 80 bis 100 gängige Übungen plus eigene; weitere Wunschübungen folgen
+- Pro Übung: Bild, Muskelkarte, Ausführungstipps, Variationen
+- Muskelkarte zeigt einzelne Muskelstränge (z. B. obere/mittlere/untere Brust, drei Trizepsköpfe), getrennt nach Haupt- und Hilfsmuskel
+- Bilder als eigene, realistische Zeichnungen. Sie zeigen nur die Ausführung; Muskelaktivierung steht ausschließlich in der Muskelkarte
+
+## Auswertung
+
+- Verlauf pro Übung mit Rekorden, Kalender, Körpergewicht
+- Nicht gewählt: Sätze pro Muskelgruppe
+
+## Aussehen
+
+- Live-Workout: siehe Abschnitt "Umbau Live-Workout"
+- Ruhig und sachlich, eine Akzentfarbe, hell/dunkel folgt dem Handy
+
+## Umbau Live-Workout (Vorbild Hevy)
+
+Beschlossen am 27.12.2026, **im Prototyp umgesetzt** am 27.12.2026. In der Test-APK vom 27.12.2026 enthalten, im Emulator (Android 16, Gestensteuerung) geprüft, noch nicht auf einem echten Handy. Vorlagen: `docs/referenz/hevy-*.png`.
+
+- Alle Übungen sind offen, fertige klappen auf eine Zeile zusammen, sobald man die nächste beginnt (so bleibt Zeit für RIR beim letzten Satz). Ersetzt die frühere Entscheidung "nur die aktive Übung ist aufgeklappt"
+- Sätze als Tabelle: Satz, Zuletzt, kg, Wdh., Haken
+- Eingabe über einen eigenen Ziffernblock in der App, Aufbau wie in den Vorlagen: Ziffern, Löschen, Ausblenden, +/−. Bei kg mit Komma und Pfeil zum Feld Wdh., bei Wdh. ohne Komma und mit grünem Haken. Der Haken schließt den Satz ab, startet die Pause und blendet den Ziffernblock aus
+- Satzart (Aufwärmen, Drop, Rest-Pause) über Antippen der Satznummer. Unter der Tabelle stehen nur "+ Satz" und "+ Aufwärmsatz"
+- RIR: nach dem Abhaken erscheint unter dem Satz eine Leiste 0 bis 4+, die man ignorieren kann
+- Oben: Dauer, Volumen, Anzahl Sätze und eine kleine Körperfigur
+- Körperfigur besser dargestellt als bei Hevy, Antippen öffnet eine genauere Ansicht: große Vorder- und Rückseite, eingefärbt nach Sätzen pro Muskel in diesem Workout. Tippen auf einen Muskel zeigt die beteiligten Übungen
+- Satz nach links wischen löscht ihn: roter Bereich mit Papierkorb wächst hinter der Zeile, ab der Schwelle sichtbarer Wechsel, Loslassen löscht, danach "Rückgängig". Keine Vibration. Nach rechts wischen macht nichts
+- Namenszeile halten und ziehen ändert die Reihenfolge: dabei schrumpfen alle Übungen auf ihre Namenszeile, beim Loslassen öffnen sie wieder. Supersätze wandern als Block
+- "+ Aufwärmsatz": ein Tippen fügt einen Aufwärmsatz mit halbem Arbeitsgewicht vor den Arbeitssätzen ein (wie bisher), erneutes Tippen einen weiteren
+- Supersatz: kleines Verbinden-Symbol zwischen zwei benachbarten Übungen, Antippen verbindet oder trennt
+- Pausenzeit: kleiner Knopf in der Namenszeile (z. B. 3:00), Antippen öffnet eine Schnellauswahl. Wird pro Übung gespeichert
+- Standardpause 3 Minuten (bisher 2). Ausnahmen wie bisher: Halten und Mobilität 1 Minute, Cardio ohne Pause
+- Links/rechts getrennt: Gewicht **und** Wdh. (bzw. Haltezeit) pro Seite, als zwei eng verbundene Felder unter einer gemeinsamen Überschrift. Zu Beginn sind beide Seiten gleich
+- Standardmäßig getrennt: alle Bizepsübungen außer mit Lang- oder SZ-Stange, dazu weitere Übungen (siehe Annahmen). Pro Übung im Menü umschaltbar, die Wahl wird gespeichert
+- Kurze Animationen im Live-Workout (rund 0,2 s), die nie das nächste Tippen aufhalten. "Bewegung reduzieren" im System schaltet sie ab
+- Löschen per Wischen geht auch direkt vom rechten Rand: die App nimmt Satzzeilen dort von der Zurück-Geste aus (`EdgeSwipePlugin`). Android erlaubt höchstens 200 dp pro Rand, also rund 4 Zeilen: zuerst die der aktuellen Übung, dann weitere sichtbare. Links und neben allem anderen geht Zurück wie gewohnt
+- Startgewicht für noch nie gemachte Übungen: 8 kg pro Seite bei getrennten Übungen (auf die Schrittweite gerundet), sonst 20 kg
+- Nicht gewählt: Pausen-Knopf in eigener Zeile unter dem Namen, Notizen pro Übung, Hantelscheiben-Rechner (vorerst)
+
+Annahmen von Claude, nicht einzeln abgefragt:
+
+- Spalten richten sich nach dem Übungstyp (z. B. Haltezeit statt Wdh.)
+- Antippen von "Zuletzt" übernimmt die Werte in den Satz
+- +/− ändert kg um die Schrittweite der Übung, Wdh. um 1
+- Nach einem Aufwärmsatz höchstens 1 Minute Pause (wie bisher)
+- Geändertes Gewicht gilt beim Abhaken auch für die folgenden, noch unveränderten Arbeitssätze
+- Körperfigur: unterstützende Sätze zählen für die Farbe halb, volle Farbe ab 5 Sätzen. Aufwärmsätze zählen nicht
+- Haltezeit: Stoppuhr sitzt im Ziffernblock
+- Links/rechts: Solange beide Seiten gleich sind, zieht rechts beim Eintippen links mit. "Weiter" bleibt auf derselben Seite, nur bei Haltezeiten geht es von links nach rechts
+- Zusätzlich standardmäßig getrennt: Unterarmcurl, Seitheben, Frontheben, Vorgebeugtes Seitheben. Kurzhanteldrücken bleibt zusammen
+- Volumen zählt beide Seiten, Rekorde nehmen die stärkere Seite
+- "Scottcurl" heißt jetzt "Preacher Curl" (Suche nach "Scott" findet ihn weiter), dazu neu "Preacher Curl mit SZ-Stange"
+
+## Umbau Übungsdetails (Vorbild Hevy)
+
+Beschlossen am 27.12.2026, **noch nicht umgesetzt**.
+
+- Drei Reiter: Übersicht (Diagramm, Rekorde), Verlauf (frühere Einheiten), Ausführung (Bilder, Muskelkarte, Tipps, Variationen). Keine Rangliste, da ohne Konto und Server
+- Tippen auf den Übungsnamen im Workout öffnet die Übersicht, bei noch nie gemachten Übungen die Ausführung
+- Bilder: Animation zwischen den eigenen Start- und Endzeichnungen, mit Pause-Knopf. Keine Bilder aus Hevy übernehmen
+- Aussehen bleibt wie bisher (Farben, Schrift, hell/dunkel nach Handy), nur der Aufbau kommt von Hevy
+
+## Technik
+
+- Android-App: Capacitor-Hülle in `app/`, die Oberfläche kommt aus `prototype/index.html` (einzige Quelle)
+- Pausen-Alarm: eigenes Modul mit `AlarmManager.setAlarmClock`. Das fertige Benachrichtigungs-Plugin von Capacitor löst im Ruhezustand laut Doku nur einmal pro 9 Minuten aus
+- Bauen: in `app/` `npm run sync`, dann in `app/android/` `gradlew assembleDebug` (JDK 21, SDK in `F:\Android\Sdk`)
+
+## Noch offen
+
+- Schwelle für Steigerungsvorschläge (im Prototyp: alle Arbeitssätze am oberen Ziel, letzter Satz mit RIR ≥ 1)
+- Liste der zusätzlichen Wunschübungen
