@@ -138,7 +138,7 @@ dialog:not([open]){transform:translateY(100%);pointer-events:none}dialog:not([op
 .tabs button{color:var(--mut);font-weight:500;min-height:46px;border-bottom:3px solid transparent;margin-bottom:-1px}.tabs [aria-selected=true]{color:var(--ac);font-weight:700;border-color:var(--ac)}
 .tabs+.db{padding-top:16px}
 .mov{background:#fff;color:#5b6468;border-radius:var(--rad);padding:6px;box-shadow:inset 0 0 0 1px var(--line)}.mov .mut{color:inherit}.mov img{display:block;width:100%;height:auto}.eins img{width:auto;max-width:100%;max-height:300px;margin:auto}
-.karte{display:block;width:100%;height:auto;cursor:pointer}.vh{display:grid;grid-template-columns:1fr 1fr;text-align:center}
+.karte{display:block;width:100%;height:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}.kw{display:block;position:relative}.kw canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.vh{display:grid;grid-template-columns:1fr 1fr;text-align:center}
 .two{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:6px;text-align:center}.two p{margin:4px 0}
 .steps{margin:0;padding-left:24px}.steps li{margin:8px 0;padding-left:4px}.steps li::marker{font-weight:700;color:var(--ac)}
 .cr b{font-size:26px;line-height:1.2;margin-right:4px}
@@ -472,9 +472,16 @@ function bodyMap(fill,act,label,plain){const cls=plain?'':` class="karte" role="
  const cs=KARTE.muskeln.map(m=>fill(m)||''),key=plain+cs.join()+getComputedStyle(document.documentElement).getPropertyValue('--mus')+matchMedia('(prefers-color-scheme:dark)').matches+document.documentElement.dataset.theme;let u=KC.get(key);
  if(!u){const{f,m}=KB[plain?1:0],C=cs.map(c=>c&&rgb(c)),o=new ImageData(f.width,f.height),a=f.data,z=o.data;for(let p=0;p<z.length;p+=4){const n=m.data[p],c=C[n&63],h=n>63,s=a[p]/255;z[p+3]=a[p+3];for(let d=0;d<3;d++)z[p+d]=c?c[d]*Math.min(1,s*1.12)*(h?.85:1):h?a[p]*.17:a[p]}
   const c=document.createElement('canvas');c.width=f.width;c.height=f.height;c.getContext('2d').putImageData(o,0,0);u=c.toDataURL('image/webp',.92);if(KC.size>60)KC.clear();KC.set(key,u)}
- return`<img src="${u}"${plain?' alt=""':cls}>`+(plain?'':'<span class="vh sm mut"><span>vorn</span><span>hinten</span></span>')}
+ return plain?`<img src="${u}" alt="">`:`<span class="kw"><img src="${u}"${cls}></span>`+('<span class="vh sm mut"><span>vorn</span><span>hinten</span></span>')}
 /* Welcher Muskel liegt unter dem Finger, mit etwas Spielraum */
 function kTipp(b,x,y){const r=b.getBoundingClientRect(),m=KB[0].m,X=(x-r.x)/r.width*m.width,Y=(y-r.y)/r.height*m.height;for(const q of[0,8,16])for(let i=0;i<(q?8:1);i++){const n=m.data[4*(Math.round(Y+q*Math.sin(i*.785))*m.width+Math.round(X+q*Math.cos(i*.785)))]&63,k=KARTE.muskeln[n];if(k&&ST[k])return k}}
+/* Angetippten Muskel auf der Karte tönen und umranden, vorn und hinten, links und rechts. Nochmal oder daneben tippen hebt die Auswahl auf */
+function kWahl(b,m){const w=b.parentNode,t=$('#mn');w._t??=t.innerHTML;w.querySelector('canvas')?.remove();if(!m||w.dataset.m==m){delete w.dataset.m;t.innerHTML=w._t;return}
+ w.dataset.m=m;A[b.dataset.karte](m);const q=KB[0].m,B=q.width,H=q.height,nr=KARTE.muskeln.indexOf(m),neu=()=>{const c=document.createElement('canvas');c.width=B;c.height=H;return[c,c.getContext('2d',{willReadFrequently:true})]},F=[10,152,163];
+ const[roh,x]=neu(),I=x.createImageData(B,H);for(let p=0;p<I.data.length;p+=4)if((q.data[p]&63)==nr)I.data[p+3]=255;x.putImageData(I,0,0);
+ /* Form glätten, damit der Rand nicht ausfranst */
+ const[form,y]=neu();y.filter='blur(3px)';y.drawImage(roh,0,0);const G=y.getImageData(0,0,B,H);for(let p=0;p<G.data.length;p+=4){for(let d=0;d<3;d++)G.data[p+d]=F[d];G.data[p+3]=Math.max(0,Math.min(255,(G.data[p+3]-90)*6))}y.filter='none';y.putImageData(G,0,0);
+ const[c,z]=neu();for(let i=0;i<24;i++)z.drawImage(form,7*Math.cos(i*Math.PI/12),7*Math.sin(i*Math.PI/12));z.globalCompositeOperation='destination-out';z.drawImage(form,0,0);z.globalCompositeOperation='source-over';z.globalAlpha=.35;z.drawImage(form,0,0);w.append(c)}
 function muscles(e){const A=e.P||[],B=e.Q||[];
  const g=(a,l,c)=>a.length?`<div class="mg"><span class="lab">${l}</span><div>${a.map(x=>`<span class="${c}">${ST[x]}</span>`).join('')}</div></div>`:'';
  return bodyMap(m=>A.includes(m)?'var(--mus)':B.includes(m)?'var(--mus2)':'','mus','Muskelkarte: '+A.concat(B).map(x=>ST[x]).join(', '))+`<p id="mn" class="sm mut" style="text-align:center" aria-live="polite">Muskel antippen, um den Namen zu sehen</p>${g(A,'Hauptmuskeln','m1')||'<p class="mut">Keine Muskeln angegeben</p>'}${g(B,'Unterstützend','m2')}`}
@@ -769,7 +776,7 @@ function dragStart(g){g.m='drag';if(pad){pad=null;vPad()}const list=$('#live'),h
 function dragEnd(g,ok){const it=S.w.items[g.hd.closest('.item').dataset.it],bl=blocks();if(ok){bl.splice(g.to,0,...bl.splice(g.from,1));reorder(bl)}render({i:S.w.items.indexOf(it),top:g.hd.closest('.item').getBoundingClientRect().top})}
 document.addEventListener('click',e=>{if(Date.now()<noClick){noClick=0;e.stopPropagation();e.preventDefault()}},true);
 document.addEventListener('keydown',e=>{if(!pad||stack.length||e.ctrlKey||e.metaKey||e.altKey)return;const k=/^\d$/.test(e.key)?e.key:{',':'c','.':'c',Backspace:'bs',Escape:'hide','+':'up','-':'dn',Enter:nextField(ex(pad.it.e),pad.f)?'next':'ok'}[e.key];if(k){e.preventDefault();key(k)}});
-document.addEventListener('click',e=>{const k=e.target.closest('[data-karte]');if(k){const m=kTipp(k,e.clientX,e.clientY);if(m)A[k.dataset.karte](m);return}const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const[a,...r]=b.dataset.a.split(':');A[a](...r)});
+document.addEventListener('click',e=>{const k=e.target.closest('[data-karte]');if(k){kWahl(k,kTipp(k,e.clientX,e.clientY));return}const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const[a,...r]=b.dataset.a.split(':');A[a](...r)});
 document.addEventListener('input',e=>{const t=e.target;
  if(t.id=='q'){q=t.value;$(stack.length?'#dlg #lib':'#main #lib').innerHTML=lib(!!stack.length)}});
 const hover=e=>{const c=e.target.closest?.('.ch');if(!c)return;const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*360,p=JSON.parse(c.dataset.p).reduce((a,k)=>Math.abs(k[0]-x)<Math.abs(a[0]-x)?k:a);
