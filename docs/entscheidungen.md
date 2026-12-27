@@ -89,10 +89,9 @@ Annahmen von Claude, nicht einzeln abgefragt:
 
 Beschlossen am 27.12.2026, **im Prototyp umgesetzt** am 27.12.2026 (Branch `uebungsdetails`). In der Test-APK enthalten, im Browser und im Emulator (Android 16) geprüft, noch nicht auf einem echten Handy.
 
-- Drei Reiter: Übersicht (Animation, Rekorde, Muskeln), Verlauf (Diagramm oben, darunter jedes Workout als Karte), Ausführung (Animation oder Bilder, Tipps, Variationen). Keine Rangliste, da ohne Konto und Server
+- Drei Reiter: Übersicht (Bilder, Rekorde, Muskeln), Verlauf (Diagramm oben, darunter jedes Workout als Karte), Ausführung (Bilder, Tipps, Variationen). Keine Rangliste, da ohne Konto und Server
 - Tippen auf den Übungsnamen im Workout öffnet die Übersicht, bei noch nie gemachten Übungen die Ausführung
-- Bilder: Animation zwischen den eigenen Start- und Endzeichnungen, mit Pause-Knopf. Keine Bilder aus Hevy übernehmen
-- Die Zwischenbilder werden aus Start- und Endpose berechnet (`pose()`), nicht gezeichnet. Ausnahmen je Übung stehen in `FLACH` (Arm kommt auf den Betrachter zu) und `WEIT` (Armschwung vorn herum). Umschalter "Animation / Bilder": Bilder zeigt Start und Ende nebeneinander, die Wahl gilt für alle Übungen und bleibt gespeichert. Bei "Bewegung reduzieren" startet die Animation angehalten
+- Nur Standbilder: Start und Ende nebeneinander. Animationen der Übungen sind vorerst gestrichen (27.12.2026), samt Umschalter und Pause-Knopf. Der Code dafür steht in der Git-Historie (bis `bec73b2`). Keine Bilder aus Hevy übernehmen
 - Zusätzliche Kennzahlen bei Gewicht × Wiederholungen: Volumen je Satz und je Einheit. Beide Seiten zählen zusammen, Aufwärmsätze zählen nicht. Rekorde zeigen das Datum, an dem der Wert zuerst erreicht wurde
 - Aussehen bleibt wie bisher (Farben, Schrift, hell/dunkel nach Handy), nur der Aufbau kommt von Hevy
 
@@ -107,10 +106,12 @@ Beschlossen am 27.12.2026, **umgesetzt** am 27.12.2026 (Branch `uebungsdetails`)
 - Hauptmuskeln groß und gefüllt, unterstützende klein und nur umrandet, in getrennten Blöcken
 - Bereich Verlauf: Diagramm oben (Volumen, Sätze oder Dauer), darunter alle Workouts. Kalender sowie Körper & Daten haben eigene Reiter
 - Nach dem Beenden: Zusammenfassung mit Dauer, Volumen, Sätzen, Rekorden (mit altem Wert), trainierten Muskeln und Übungen. Dieselbe Ansicht öffnet sich später aus dem Verlauf
-- Animation in 3D, Vorbild ist die Figur aus Strong (`docs/referenz/strong-*.png`): helle Muskelbäuche, dunkle Flanken und Konturen, weiße Sehnen, kurzes Haar, dunkle Hose. Hauptmuskeln orange, Hilfsmuskeln blassrot. Arbeiten Gesäß oder Hüftbeuger, ist die Hose durchscheinend. Hintergrund immer weiß, auch im dunklen Design. Dunkle Stange, große Scheiben, helle Gestelle. Seitlich mit dem Finger drehbar, auch für "Bilder"
-- Aufbau der Figur: Körper aus MakeHuman (CC0, `modell/makehuman/`, Mischung in `modell/lesen.py`), Muskeln aus Z-Anatomy (CC BY-SA 4.0, `modell/z-anatomy/`). `modell/anatomie.py` sucht zu jedem Hautpunkt die Stelle am Anatomiemodell. `python modell/bauen.py` erzeugt daraus `prototype/figur-modell.js` (nicht bearbeiten). Stellungen und Zeichnen in `prototype/figur.js` ohne Fremdbibliothek. Selbst gezeichnete Muskelumrisse wurden verworfen: Sie wirkten wie Rüstungsplatten
+- Bilder der Übungen und Muskelkarte zeigen dieselbe Figur, Vorbild ist Strong (`docs/referenz/strong-*.png`): eine durchgehende helle Haut, unter der die Muskeln leicht sichtbar sind, kurzes dunkles Haar, dunkle Hose. In den Übungsbildern Hauptmuskeln orange, Hilfsmuskeln blassrot, Hintergrund immer weiß. Arbeiten Gesäß oder Hüftbeuger, scheinen sie durch die Hose
+- Muskelkarte (Übung, laufendes Workout, Zusammenfassung, Verlauf): die Figur von vorn und hinten. Die App färbt die Muskeln selbst ein, Antippen nennt den Namen
+- Aufbau der Figur: Muskeln und Knochen aus Z-Anatomy (CC BY-SA 4.0, `modell/z-anatomy/`), kräftiger gemacht (`modell/kraeftig.py`), darüber eine Haut gezogen (`modell/haut.py`). Kopf, Fäuste und Knochengewichte aus MakeHuman (CC0, `modell/mensch.py`). Verworfen: gezeichnete Muskelumrisse (wirkten wie Rüstungsplatten), aufgemalte Muskeln (flach), freiliegende Muskeln mit aufgesetztem Kopf (verstörend)
+- `python modell/bauen.py` erzeugt das Modell, `node modell/bilder.mjs` daraus `prototype/bilder/` und `prototype/koerper.js` (beides nicht von Hand ändern). Stellungen stehen als Start und Ende in `POSEN` in `modell/figur.js`. Die App selbst enthält kein 3D, nur die fertigen Bilder
 - Lizenz: Z-Anatomy und BodyParts3D müssen in der App genannt werden (Verlauf > Körper & Daten), die daraus erzeugte Figur steht unter derselben Lizenz. Bilder aus Strong und Hevy sind nur Stilmuster, nichts daraus wird übernommen
-- **Offen:** Bisher haben nur Bankdrücken, Kniebeuge, Bizepscurl, Klimmzug, Seitheben und Langhantelrudern eine 3D-Stellung (`POSEN` in `figur.js`), als Muster zur Ansicht. Alle anderen Übungen und Geräte ohne WebGL zeigen weiter die Zeichnung
+- **Offen:** Bisher haben nur Bankdrücken, Kniebeuge, Bizepscurl, Klimmzug, Seitheben und Langhantelrudern Bilder der Figur. Alle anderen Übungen und die kleinen Vorschaubilder zeigen weiter die Zeichnung
 
 ## Technik
 

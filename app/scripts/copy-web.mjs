@@ -1,5 +1,5 @@
 // Kopiert den Prototyp als einzige Quelle in die App und ersetzt die Online-Schrift durch eine lokale.
-import { readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync, cpSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -12,7 +12,8 @@ if (!online.test(html)) throw new Error('Schrift-Link im Prototyp nicht gefunden
 rmSync(www, { recursive: true, force: true });
 mkdirSync(www, { recursive: true });
 copyFileSync(join(app, 'node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2'), join(www, 'hanken.woff2'));
-for (const f of ['figur-modell.js', 'figur.js']) copyFileSync(join(app, '..', 'prototype', f), join(www, f));
+copyFileSync(join(app, '..', 'prototype', 'koerper.js'), join(www, 'koerper.js'));
+cpSync(join(app, '..', 'prototype', 'bilder'), join(www, 'bilder'), { recursive: true });
 writeFileSync(join(www, 'index.html'), html.replace(online,
   '<style>@font-face{font-family:"Hanken Grotesk";src:url(hanken.woff2) format("woff2");font-weight:100 900}</style>'));
 console.log('www aktualisiert');
