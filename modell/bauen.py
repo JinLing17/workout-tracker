@@ -1,6 +1,7 @@
 """Erzeugt modell/figur-modell.js. Aufruf: python modell/bauen.py, danach node modell/bilder.mjs
 Eine durchgehende Haut, über die Muskeln des Anatomiemodells gezogen (haut.py) und kräftiger gemacht (kraeftig.py). Kopf, Fäuste und Knochengewichte kommen vom MakeHuman-Körper (mensch.py).
 Feinheiten (Fasern, Furchen, Muskelgrenzen) werden vom dichten Netz in Bilder übertragen, dazu ein vereinfachtes Netz. Die App bekommt nur fertige Bilder davon"""
+import mensch
 import base64, hashlib, io, json, sys, tempfile, time
 from pathlib import Path
 import numba as nb
@@ -29,6 +30,12 @@ def kopf_(p): return np.stack([p[..., 0] * KOPF, 1.4936 + (p[..., 1] - .72) * KO
 
 
 def rahmen(d, s): d = einh(d); s = einh(s - d * (s @ d)); return np.stack([d, s, np.cross(d, s)], 1)
+
+
+def bauchmuskeln(code, Q):
+    """Der gerade Bauchmuskel liegt unter der Sehnenplatte des schrägen: innerhalb seiner Breite zählt er"""
+    g = ME[MF_[np.isin(MI_, [i for i, k in enumerate(anatomie.KUERZEL) if k == 'ao'])]].mean(1); y = np.linspace(.86, 1.25, 27); b = [np.abs(g[np.abs(g[:, 1] - q) < .02, 0]).max(initial=0) for q in y]
+    drin = (code == MUSKELN.index('obl')) & (Q[:, 2] > 0) & (Q[:, 1] < 1.26) & (Q[:, 0] < np.interp(Q[:, 1], y, b) - .002); sag('Bauchmuskel bis', np.round(b[::6], 3)); return np.where(drin, np.where(Q[:, 1] < 1.0, MUSKELN.index('au'), MUSKELN.index('ao')), code)
 
 
 # ---------- Dichte Haut: Form, Gewichte und Zeichnung, zwischengespeichert ----------
@@ -80,6 +87,9 @@ def dicht():
     s = VW[:, ob].sum(1); lass = np.minimum(s, .45 * glocke((y - 1.19) / .11)); nur = (arm < .5) & (y < 1.30) & (y > .70); g = np.where(nur, lass / np.maximum(s, 1e-9), 1); VW[:, ob] *= g[:, None]; VW[i, rs] += np.where(nur, s - lass, 0)
     s = VW[:, ~ob].sum(1); lass = np.minimum(s, .45 * glocke((y - 1.21) / .09)); nur = (arm >= .5) & (y < 1.30) & (y > .70); g = np.where(nur, lass / np.maximum(s, 1e-9), 1); VW[:, ~ob] *= g[:, None]; VW[i, o1] += np.where(nur, s - lass, 0)
     for _ in range(25): VW = .4 * VW + .6 * (G @ VW)
+    ba, be = KNOCHEN.index('bauch'), KNOCHEN.index('becken'); ab = VW[:, ba] * (1 - glocke((v[:, 1] - .86) / .16)); VW[:, ba] -= ab; VW[:, be] += ab  # Gesäß und Schritt gehören zum Becken, sonst reißt die Haut beim Vorbeugen
+    mi_ = .65 * (glocke((.075 - np.abs(v[:, 0])) / .05) * glocke((.92 - v[:, 1]) / .07) * glocke((v[:, 1] - .72) / .04))[:, None]; paar = np.zeros(len(KNOCHEN)); paar[[KNOCHEN.index('os1L'), KNOCHEN.index('os1R')]] = .5; VW = VW * (1 - mi_) + paar * mi_  # Mitte zwischen den Beinen geht mit beiden mit
+    for _ in range(12): VW = .4 * VW + .6 * (G @ VW)
     # Kopf, Faust und Fuß bewegen sich an der Naht genau wie die Haut darunter
     baum = cKDTree(v); teile2 = []
     for name, p, F, n, w, roh in teile: d, k = baum.query(p, 4, workers=-1); g = glocke((.022 - d[:, 0]) / .016)[:, None]; teile2.append((name, p, F, n, w * (1 - g) + VW[k].mean(1) * g, roh))
@@ -91,7 +101,7 @@ def dicht():
     t, w, nm = haut.durchschauen(p, Ng, (ME, MF_), EN); tiefe = np.where(np.isfinite(t) & (t > -.007), t, 0); gm = tiefe.copy()
     for _ in range(14): gm = G @ gm
     hf = np.clip(haut.hose(p) / .012, -1, 1); hs = hf > 0; a = np.abs(p[:, 0]); achsel = glocke((a - .125) / .02) * glocke((.215 - a) / .02) * glocke((p[:, 1] - 1.12) / .05) * glocke((1.34 - p[:, 1]) / .03) * glocke((np.abs(N[:, 0]) - .45) / .3); wz = (1 - .75 * achsel) * (1 - z0) * (1 - .8 * haut.ruhe(p)) * ~hs; furche = np.clip((gm - tiefe - .0004) / .0032, 0, 1); furche = (.5 * furche + .5 * (G @ furche)) * wz; m = np.where((w >= 0) & (t > np.where(hs, -.02, -.006)), MI_[np.maximum(w, 0)], -2)
-    Q = p * [1, 1, 1]; Q[:, 0] = np.abs(Q[:, 0]); code = np.where(m == -2, 99, anatomie.farbe(np.where(m < 0, -1, m), Q)[0]); nz = einh(N * (1 - FEIN * wz)[:, None] + nm * (FEIN * wz)[:, None]) - N; sag('Zeichnung', len(p))
+    Q = p * [1, 1, 1]; Q[:, 0] = np.abs(Q[:, 0]); code = np.where(m == -2, 99, anatomie.farbe(np.where(m < 0, -1, m), Q)[0]); code = bauchmuskeln(code, Q); nz = einh(N * (1 - FEIN * wz)[:, None] + nm * (FEIN * wz)[:, None]) - N; sag('Zeichnung', len(p))
     # Jeder Punkt bekommt den Muskel, der ringsum überwiegt: glatte Grenzen statt Fransen
     da = np.flatnonzero(code != 99); d, k = cKDTree(p[da]).query(p, 90, workers=-1); g = np.exp(-(d / .0075) ** 2) + 1e-9; best = np.zeros(len(p)); neu = np.full(len(p), 63)
     for c in np.unique(code[da]): s = (g * (code[da][k] == c)).sum(1); w = s > best; best[w] = s[w]; neu[w] = c
@@ -112,7 +122,7 @@ def dicht():
     return grob, hoch, gel
 
 
-schluessel = hashlib.md5(b''.join((Path(__file__).parent / n).read_bytes() for n in ('haut.py', 'mensch.py', 'anatomie.py', 'netze.py')) + Path(__file__).read_text('utf-8').split('# ---------- Verein')[0].encode()).hexdigest()[:10]; ablage = Path(tempfile.gettempdir()) / f'figur-dicht-{schluessel}.npy'
+schluessel = hashlib.md5(b''.join((Path(__file__).parent / n).read_bytes() for n in ('haut.py', 'mensch.py', 'anatomie.py', 'netze.py')) + (str(mensch.OFFEN) + Path(__file__).read_text('utf-8').split('# ---------- Verein')[0]).encode()).hexdigest()[:10]; ablage = Path(tempfile.gettempdir()) / f'figur-dicht-{schluessel}.npy'
 if ablage.exists(): grob, hoch, gel = np.load(ablage, allow_pickle=True)
 else: grob, hoch, gel = dicht(); o = np.empty(3, object); o[:] = [grob, hoch, gel]; np.save(ablage, o, allow_pickle=True)
 sag('dichte Haut fertig')
@@ -194,6 +204,6 @@ eck = np.concatenate([F.reshape(-1, 1), np.repeat(st, 3)[:, None]], 1); _, i, k 
 bi = np.argsort(-W[u], 1, kind='stable')[:, :4]; bw = np.take_along_axis(W[u], bi, 1); bw /= bw.sum(1, keepdims=True); skala = float(np.abs(P).max()); b64 = lambda a: base64.b64encode(a if isinstance(a, bytes) else a.tobytes()).decode()
 g = {k: (np.array(q) if k.startswith('quer') else kraeftig(np.array([q], float))[0]) for k, q in gel.items()}; rumpf = P[(np.abs(P[:, 0]) < .12) & (P[:, 1] > .85) & (P[:, 1] < 1.40)]
 aus = dict(n=len(u), skala=skala, knochen=KNOCHEN, muskeln=MUSKELN, gelenke={k: [round(float(x), 4) for x in q] for k, q in g.items()}, ruecken=round(float(g['becken'][2] - rumpf[:, 2].min()), 3), pos=b64(np.round(P[u] / skala * 32767).astype('<i2')), nor=b64(np.round(N[u] * 127).astype(np.int8)), bi=b64(bi.astype(np.uint8)), bw=b64(np.round(bw * 255).astype(np.uint8)), uv=b64(np.round((UV.reshape(-1, 2)[i] + .5) / BILD * 65535).astype('<u2')), drei=b64(I.astype('<u2')), richtung=b64(b_n), flaeche=b64(b_f), muskel=b64(b_m))
-ziel_ = Path(__file__).parent / 'figur-modell.js'
+ziel_ = Path(__file__).parent / ('figur-modell-offen.js' if mensch.OFFEN else 'figur-modell.js')
 ziel_.write_text('/* Erzeugt von modell/bauen.py, nicht von Hand ändern. Kopf, Fäuste und Knochengewichte: MakeHuman (CC0). Körper: BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The open source atlas of anatomy - CC-BY-SA 4.0. Diese Datei steht unter CC-BY-SA 4.0. */\nwindow.KOERPER=' + json.dumps(aus, separators=(',', ':')) + ';\n', encoding='utf-8')
 sag(ziel_.stat().st_size // 1024, 'KB, Bilder', [len(b) // 1024 for b in (b_n, b_f, b_m)], 'Punkte', len(u), 'Dreiecke', len(I), 'Rücken', aus['ruecken'], 'ohne Fläche:', [q for j, q in enumerate(MUSKELN) if not (code == j).any()])

@@ -1,4 +1,5 @@
 """Menschlicher Körper (MakeHuman, CC0): liefert Kopf, geschlossene Fäuste, Knochengewichte und die Zuordnung jeder Hautstelle zum Anatomiemodell"""
+import os
 import sys
 from pathlib import Path
 import numpy as np
@@ -24,12 +25,13 @@ for b, l in gew.items():
     for i, w in l:
         if i < n: W[i, KNOCHEN.index(ziel(b))] += w
 
-# ---------- Faust: Fingerglieder beugen ----------
+# ---------- Hand: Fingerglieder beugen. Faust zum Greifen, HAND=offen für flache Hände (Liegestütz, Dehnen) ----------
+OFFEN = os.environ.get('HAND') == 'offen'
 for s in 'LR':
     quer = kn[f'finger5-1.{s}'][0] - kn[f'finger2-1.{s}'][0]
     for f in range(1, 6):
         A, neu = [], np.zeros_like(v); summe = np.zeros(n); R, t = np.eye(3), np.zeros(3)
-        for g, grad in zip((1, 2, 3), ((12, 25, 30) if f == 1 else (62, 78, 50))):
+        for g, grad in zip((1, 2, 3), ((2, 4, 3) if OFFEN else (12, 25, 30) if f == 1 else (62, 78, 50))):
             kopf, ende, _ = kn[f'finger{f}-{g}.{s}']
             if f == 1:
                 achse = np.cross(ende - kopf, kn[f'finger3-1.{s}'][1] - kopf)
