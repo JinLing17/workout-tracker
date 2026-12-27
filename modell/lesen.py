@@ -8,6 +8,14 @@ MITTE = ['becken', 'bauch', 'brust', 'hals', 'kopf']
 SEITE = ['schulter', 'oa1', 'oa2', 'ua1', 'ua2', 'hand', 'os1', 'os2', 'us1', 'us2', 'fuss', 'zehen']
 KNOCHEN = MITTE + [k + s for s in 'LR' for k in SEITE]
 
+# Statur aus den Formen von MakeHuman: Datei -> Anteil (x- = links und rechts)
+FORM = {
+    'caucasian-male-young': 1, 'universal-male-young-maxmuscle-minweight': .45, 'universal-male-young-maxmuscle-averageweight': .55,
+    'male-young-maxmuscle-minweight-idealproportions': 1,
+    'torso-vshape-incr': .55, 'torso-muscle-dorsi-incr': 1, 'torso-muscle-pectoral-incr': 1.2, 'stomach-tone-incr': 1, 'pelvis-tone-incr': .6,
+    'x-upperarm-shoulder-muscle-incr': 1.1, 'x-upperarm-muscle-incr': 1.25, 'x-lowerarm-muscle-incr': 1, 'x-upperleg-muscle-incr': 1.1, 'x-lowerleg-muscle-incr': 1,
+}
+
 
 def ziel(name):
     """Zuordnung MakeHuman-Knochen -> App-Knochen"""
@@ -27,18 +35,21 @@ def ziel(name):
 
 
 def laden():
-    v, quads, gruppe = [], [], ''
+    v, quads, gruppe, vt, uvq = [], [], '', [], []
     for l in open(Q / 'base.obj', encoding='utf-8'):
         if l.startswith('v '): v.append([float(x) for x in l.split()[1:4]])
+        elif l.startswith('vt '): vt.append([float(x) for x in l.split()[1:3]])
         elif l.startswith('g '): gruppe = l[2:].strip()
-        elif l.startswith('f ') and gruppe == 'body': quads.append([int(x.split('/')[0]) - 1 for x in l.split()[1:]])
+        elif l.startswith('f ') and gruppe == 'body': quads.append([int(x.split('/')[0]) - 1 for x in l.split()[1:]]); uvq.append([int(x.split('/')[1]) - 1 for x in l.split()[1:]])
     v = np.array(v)
-    for l in open(Q / 'universal-male-young-maxmuscle-averageweight.target', encoding='utf-8'):
-        if l.strip() and l[0] != '#':
-            i, *d = l.split(); v[int(i)] += [float(x) for x in d]
+    for name, anteil in FORM.items():
+        for datei in ([f'{s}-{name[2:]}' for s in 'lr'] if name.startswith('x-') else [name]):
+            for l in open(Q / f'{datei}.target', encoding='utf-8'):
+                if l.strip() and l[0] != '#':
+                    i, *d = l.split(); v[int(i)] += [anteil * float(x) for x in d]
     v *= .1  # Meter
     skel = json.load(open(Q / 'default.mhskel', encoding='utf-8'))
     gel = {k: v[idx].mean(0) for k, idx in skel['joints'].items()}
     kn = {n: (gel[b['head']], gel[b['tail']], b['parent']) for n, b in skel['bones'].items()}
     gew = json.load(open(Q / 'default_weights.mhw', encoding='utf-8'))['weights']
-    return v, quads, kn, gew
+    return v, quads, kn, gew, np.array(vt), np.array(uvq)
