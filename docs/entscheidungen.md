@@ -169,7 +169,9 @@ Beschlossen und **umgesetzt** am 28.12.2026 (Branch `ablaufbilder`), im Browser 
 - Tippen auf das Bild einer Übung öffnet überall die Übung: Übungsliste, Auswahl, gespeichertes Workout, auch bei zugeklappten Übungen im laufenden Workout. In der Auswahl wählt der Name weiter aus
 - In der Übung öffnet Tippen auf ein Bild die Großansicht: wischen blättert, doppelt tippen oder zwei Finger vergrößern. Bilder dafür 840 statt 560 Punkte breit
 - Muskelnamen unter der Muskelkarte sind antippbar und markieren den Muskel im Bild, das dabei ins Sichtfeld rollt. Gilt für Übungen und Workouts
-- Übungen filtern nach Gerät, Muskel (Hauptmuskel vor unterstützend) und ob schon trainiert, zusätzlich zu Suche und Gruppe. Sortieren: Meine zuerst (Standard), Zuletzt gemacht, Lange nicht gemacht, Am häufigsten, Name. Die Sortierung bleibt gespeichert, Filter gelten bis zur nächsten Auswahl. Eigene Übungen können ein Gerät bekommen
+- Muskeln filtern in Stufen direkt über der Liste statt über ein Auswahlmenü (28.12.2026): Gruppe (Beine), dann Muskel (Quadrizeps), dann Teil (gerader Kopf). Jede Stufe ist für sich nutzbar, noch einmal antippen geht eine Stufe zurück. Ab dem Muskel zählt, was die Übung trainiert, nicht ihre Gruppe: zuerst als Hauptmuskel, dann unterstützend
+- "Weitere anzeigen" lädt die Karten im Hintergrund, die App bleibt dabei bedienbar. Beim Wechsel des Reiters beginnt die Liste wieder bei zehn
+- Übungen filtern nach Gerät und ob schon trainiert, zusätzlich zu Suche und Gruppe. Sortieren: Meine zuerst (Standard), Zuletzt gemacht, Lange nicht gemacht, Am häufigsten, Name. Die Sortierung bleibt gespeichert, Filter gelten bis zur nächsten Auswahl. Eigene Übungen können ein Gerät bekommen
 
 ## Einstellungen und Sprache
 
