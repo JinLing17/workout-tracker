@@ -173,6 +173,7 @@ Beschlossen und **umgesetzt** am 28.12.2026 (Branch `ablaufbilder`), im Browser 
 - "Weitere anzeigen" lädt die Karten im Hintergrund, die App bleibt dabei bedienbar. Beim Wechsel des Reiters beginnt die Liste wieder bei zehn
 - Jeder der 39 Muskeln (auch jeder Teil) hat mindestens drei Übungen, bei denen er Hauptmuskel ist (28.12.2026). Dafür kamen 101 Übungen dazu
 - Varianten mit anderer Ausführung, Haltung oder anderem Gerät sind eigene Übungen, mit eigenem Verlauf. Sie stehen in der Ausführung unter "Varianten" mit Bild und lassen sich antippen. `FAM` in `index.html` legt fest, welche Übungen aufeinander verweisen
+- Jede Übung hat drei bis vier Hinweise unter "So geht es": Einrichten, Bewegen, häufigster Fehler. Quellen und wie gut jede Übung belegt ist stehen in [ausfuehrung.md](ausfuehrung.md). Neue oder geänderte Hinweise dort eintragen.
 - Was nur eine Kleinigkeit ändert (Pause, Halten, Zusatzgewicht, Griffbreite), bleibt Text unter "Kleine Abwandlungen"
 - Übungen filtern nach Gerät und ob schon trainiert, zusätzlich zu Suche und Gruppe. Sortieren: Meine zuerst (Standard), Zuletzt gemacht, Lange nicht gemacht, Am häufigsten, Name. Die Sortierung bleibt gespeichert, Filter gelten bis zur nächsten Auswahl. Eigene Übungen können ein Gerät bekommen
 
