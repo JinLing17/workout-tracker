@@ -1,0 +1,8 @@
+// Cloudflare-Projekt der Web-App, nur Dateien ohne eigenes Programm. Der Name ist Teil der Adresse: ihn zu ändern trennt alle Nutzer von ihren Einträgen
+{
+  "name": "workout-tracker",
+  "compatibility_date": "2026-12-28",
+  "workers_dev": true,
+  "send_metrics": false,
+  "assets": { "directory": "./web" }
+}
