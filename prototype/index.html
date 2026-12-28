@@ -12,7 +12,7 @@
  --bg:light-dark(#ffffff,#111415);--ink:light-dark(#14191a,#edf1f1);--mut:light-dark(#59646a,#9ba8ab);
  --line:light-dark(#dde2e3,#2b3234);--soft:light-dark(#f1f4f4,#1b2022);
  --ac:light-dark(#0b666d,#62c6cc);--onac:light-dark(#ffffff,#08191a);--tint:light-dark(#dceeef,#17363a);
- --mus:light-dark(#c9342c,#ee5a50);--mus2:light-dark(#e9a39d,#8f4a46);--b1:light-dark(#d3d9db,#333c3f);--b2:light-dark(#aeb8bc,#566165);
+ --m1:#a90f1c;--m2:#f0703a;--m3:#ffc588;--b1:light-dark(#d3d9db,#333c3f);--b2:light-dark(#aeb8bc,#566165);
  --page:light-dark(#eaeeef,#090b0c);--card:var(--bg);--gold:light-dark(#8a5a00,#f0c05a);--goldbg:light-dark(#fff1d2,#33270d);
  --del:light-dark(#c4302b,#d9504a);--sel:#0a98a3;
  --font:"Hanken Grotesk",system-ui,sans-serif;--rad:12px;
@@ -88,8 +88,8 @@ nav button{min-height:56px;color:var(--mut);font-weight:500}nav [aria-current]{c
 .pad .x{background:none;color:var(--ac)}.pad .go{background:var(--ac);color:var(--onac)}.pad .two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .pad button:active{filter:brightness(.9)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid [aria-pressed=true]{background:var(--ac);color:var(--onac)}
-.scale{height:10px;border-radius:5px;flex:1;background:linear-gradient(90deg,color-mix(in srgb,var(--mus) 12%,#fff),var(--mus))}
-.mz{display:block;width:100%;padding:8px 0;text-align:left}.mz .row{justify-content:space-between;align-items:baseline}.mz .bal{display:flex;height:8px;margin-top:5px;border-radius:4px;overflow:hidden;background:var(--line)}.mz .bal i{background:var(--mus)}.mz .bal i+i{background:var(--mus2)}
+.scale{height:10px;border-radius:5px;flex:1;background:linear-gradient(90deg,var(--m3),var(--m2),var(--m1))}.scale.null{flex:0 0 26px;background:#e4e4e4;border:1px solid var(--b2)}
+.mz{display:block;width:100%;padding:8px 0;text-align:left}.mz .row{justify-content:space-between;align-items:baseline}.mz .bal{display:flex;height:8px;margin-top:5px;border-radius:4px;overflow:hidden;background:var(--line)}.mz .bal i{background:var(--m1)}.mz .bal i+i{background:var(--m2)}.mz .bal i+i+i{background:var(--m3)}
 button.m2{min-height:38px}
 @media(prefers-reduced-motion:reduce){*,::backdrop{transition:none!important}}
 .tip{background:var(--tint);border-radius:var(--rad);padding:10px 12px;margin:6px 0}
@@ -121,10 +121,10 @@ main .card{width:calc(100% + 16px);margin-inline:-8px}dialog{--card:var(--soft)}
 .tiles b{display:block;font-size:23px;line-height:1.25}.tiles small{color:var(--mut);font-size:13px}
 .pr1{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;background:var(--goldbg);border-radius:14px;padding:12px;margin-bottom:8px}
 .pr1>:first-child{color:var(--gold)}.pr1 b{display:block}.pr1 .r b{font-size:21px;line-height:1.2}
-/* Muskeln: Hauptmuskeln groß und gefüllt, unterstützende klein und nur umrandet */
+/* Muskeln in drei Stufen: Hauptmuskeln groß und gefüllt, die anderen kleiner mit Farbpunkt. --m1 bis --m3 sind die Farben der Figur: mehr Arbeit ist immer dunkler, in beiden Designs gleich, weil die Figur immer hell ist */
 .mg{margin-top:14px}.mg>.lab{margin-bottom:8px}.mg>div{display:flex;flex-wrap:wrap;gap:6px}
-.m1{background:var(--mus);color:light-dark(#fff,#1c0705);border-radius:10px;padding:8px 14px;font-size:17px;font-weight:700}
-.m2{border:1px solid var(--mus2);border-radius:99px;padding:3px 11px;font-size:14px;color:var(--mut)}
+.m1{background:var(--m1);color:#fff;border-radius:10px;padding:8px 14px;font-size:17px;font-weight:700}
+.m2,.m3{border:1px solid var(--b2);border-radius:99px;padding:3px 11px;font-size:14px;color:var(--mut)}.m2{color:var(--ink)}.m2::before,.m3::before{content:'';display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:50%;background:var(--m2)}.m3::before{background:var(--m3)}
 .hi{box-shadow:0 0 0 2.5px var(--sel)}:is(.li,.mz).hi{border-radius:10px;background:color-mix(in srgb,var(--sel) 16%,transparent);box-shadow:inset 0 0 0 2.5px var(--sel);padding-inline:10px}
 .edh{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 14px}.edh label{min-width:0}.edh .in{width:100%;min-width:0}.dau{display:grid;grid-template-columns:1fr 84px auto;align-items:center;gap:8px;padding:4px 0}.dau .in{text-align:right}.wrapc{flex-wrap:wrap;overflow:visible;padding:8px 0}.imp{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.imp>span{display:flex;justify-content:space-between;gap:12px;margin-bottom:6px}
 .mg+.mg{border-top:1px solid var(--line);padding-top:14px}
@@ -457,34 +457,34 @@ const ST={bo:'Obere Brust',bm:'Mittlere Brust',bu:'Untere Brust',dv:'Vordere Sch
  brr:'Oberarmspeichenmuskel',fb:'Unterarmbeuger, Griff',fs:'Unterarmstrecker',ao:'Obere Bauchmuskeln',au:'Untere Bauchmuskeln',obl:'Seitliche Bauchmuskeln',hueftb:'Hüftbeuger',
  rf:'Quadrizeps, gerader Kopf',vl:'Quadrizeps, äußerer Kopf',vm:'Quadrizeps, innerer Kopf',adduktoren:'Adduktoren',gm:'Großer Gesäßmuskel',gd:'Mittlerer Gesäßmuskel',
  bf:'Beinbeuger außen (Bizeps femoris)',se:'Beinbeuger innen',ga:'Zwillingswadenmuskel',so:'Schollenmuskel',ti:'Schienbeinmuskel',sa:'Vorderer Sägemuskel',tmj:'Großer Rundmuskel',sar:'Schneidermuskel'};
-/* Übung: Hauptstränge | unterstützende Stränge */
-const STR=`bank bm bu|bo dv ts td;schraeg bo dv|bm ts td;khbank bm bu|bo dv ts;khschraeg bo dv|bm ts;brustm bm|bo bu dv ts;kabelfly bm|bo bu dv;butterfly bm|bo bu dv;liege bm bu ts|bo dv td ao sa;liegegr bm bu ts|bo dv td ao sa;dip bu ts td|bm dv tl
-kreuz gm uruecken bf se|vl vm lat to tm fb;rdl bf se gm|uruecken fb;knie vl vm gm|rf adduktoren uruecken;front vl vm|rf gm ao uruecken;goblet vl vm gm|rf adduktoren ao;hack vl vm|rf gm;presse vl vm|rf gm;strecker rf vl vm|;ausfall vl vm gm|rf gd adduktoren;bss vl vm gm|rf gd adduktoren;stepup vl vm gm|rf gd ga;pistol vl vm gm|rf gd au;wandsitz vl vm|rf gm
-beugersi bf se|ga;beugerli bf se|ga;nordic bf se|ga gm;thrust gm|bf se gd;bridge gm|bf se gd;wadest ga|so;wadesi so|ga;addukt adduktoren|;abdukt gd|gm;sumo gm adduktoren|vl vm uruecken bf to;trapbar gm vl vm|bf uruecken to fb;hyper uruecken gm|bf se
-press dv|ds ts td to bo sa;khpress dv|ds ts td;seit ds|to dv;kabelseit ds|to dv;frontheb dv|bo ds;revfly dh|tm rota;facepull dh tm|rota tu;aussen rota|dh;aufrud ds to|dv bl bk;pike dv ts|ds bo td to sa
-rudern lat tm|dh tu bl bk uruecken;khr lat|tmj tm dh bl bk;klimm lat tmj|tu bl bk bra fb;chin lat bl bk|tmj tu bra fb;latzug lat tmj|tu tm bl bk bra;invrow tm lat|dh bl bk;kabelrud lat tm|tmj tu dh bl bk;tbar lat tm|dh bl bk uruecken;brustrud tm lat|dh bl bk;latdr lat tmj|tl;shrug to|fb
-curl bl bk|bra brr;hammer bra brr|bl bk;lhcurl bl bk|bra fb;scott bk bra|bl;scottsz bk bra|bl;kabelcurl bl bk|bra;triz ts td|tl;skull tl ts|td;ueberkopf tl|ts td;engbank ts td|bm dv tl;unterarm fb|brr
-plank ao au|obl dv;beinheb au hueftb|ao obl fb;crunch ao|au;kabelcr ao|au obl;seitst obl|gd ds au;hollow au ao|hueftb rf obl;abwheel ao au|obl lat sa;pallof obl|au dv;lsit au hueftb|rf ts ao;farmer fb to|obl gd
-hang fb lat|tu dv;hang1 fb lat|tu obl;hocke gm vl vm|so adduktoren;hueft hueftb|rf sar;vorbeuge bf se|ga uruecken;jeff uruecken bf se|;taube gm gd|hueftb;couch rf hueftb|;frosch adduktoren|;pancake adduktoren se|bf;spagat bf se hueftb|rf adduktoren;brustd bm|bo bl dv;bruecke gm uruecken|dv bf;waded ga|so
-box gm vl vm|rf ga so;weit gm vl vm|rf ga bf;vert gm vl vm|rf ga so;swing gm bf se|uruecken fb;clean gm vl vm to|bf uruecken ga;pushp dv vl vm|ds ts td;slam ao lat|au obl tl
-lauf vl vm ga|sar gm bf se so hueftb ti;rad rf vl vm|gm ga so;ruderg vl vm lat|gm tm bl bk;cross vl vm gm|ga bf;gehen ga so|gm vl ti;schwimm lat dv|tl bo ao
-schraegm bo dv|bm ts;brustiso bm|bo bu dv ts;schraegfly bo|bm dv;dipm bu ts td|bm dv tl;klimmband lat tmj|tu bl bk bra fb;latm lat tmj|tu tm bl bk bra;latein lat tmj|tu bl bk bra;ruderm lat tm|tmj tu dh bl bk;cossack vl vm gm adduktoren|rf gd se;knieheb hueftb|rf au
-rotband rota|dh tm;ytw tu tm dh|rota ds;pressm dv|ds ts td;halo dv ds|rota to ts;hammerk bra brr|bl bk;trizk tl|ts td;crossc obl ao|au hueftb;negcrunch ao|au hueftb;situp hueftb|rf ao au obl;crunchm ao|au obl
-negbank bu bm|dv ts td;flachfly bm|bo bu dv;kabelflyu bo dv|bm;kabelflyo bu|bm dv;liegehoch bu bm|ts dv td ao;liegefuss bo dv ts|bm td ao sa;liegeeng ts td|bm bu dv ao;liegering bm bu ts|bo dv td ao sa
-dipring bu ts td|bm dv tl;dipbank ts td|tl dv bu;rudunter lat bl bk|tm tmj dh uruecken;pendlay tm lat|dh tu bl bk uruecken;klimmneu lat tmj bra|tu bl bk brr fb;aktivhang tu lat|tm fb;latzugeng lat tmj|bra bl bk tm;ruderring tm lat|dh bl bk bra
-kabelrudw tm dh|lat tu bl bk;kabelrud1 lat tm|tmj dh bl bk;tbarbrust tm lat|dh tu bl bk;shrugkh to|fb;goodm uruecken bf se|gm;superman uruecken gm|tu dh;yheb tu ds|tm dh rota;presssitz dv|ds ts td to
-khpressst dv|ds ts td ao;arnold dv ds|ts td;fronthebk dv|bo ds;revbutter dh|tm rota;revkabel dh|tm rota;aussenl rota|dh;innenrot rota|bm lat;aufrudk ds to|dv bl bk
-pikehoch dv ts|ds bo td to sa;hspu dv ts|ds to td sa;scappush sa|bm dv ao;punch sa|dv bm;wallslide sa tu|ds rota;schraegcurl bl|bk bra;szcurl bl bk|bra fb;konz bk bra|bl
-spider bk bra|bl;hammerx bra brr|bl bk;scottm bk bra|bl;bayes bl|bk bra;obcurl brr fs|bra bl bk;zottman brr bl bk|bra fs fb;unterob fs|brr;unterhr fb|
-wickler fs fb|dv brr;skullkh tl ts|td;trizseil ts td|tl;triz1 ts td|tl;kickback tl ts|td;rdlkh bf se gm|uruecken fb;rdl1 bf se gm|gd uruecken;presse1 vl vm gm|rf gd
-sissy rf vl vm|ao;ausfallr vl vm gm|rf gd adduktoren;ausfallg vl vm gm|rf gd adduktoren;ausfalls vl vm gm adduktoren|gd rf;beugerst bf se|ga;thrust1 gm|gd bf se;bridge1 gm|gd bf se;seitbein gd|gm
-clam gd|gm;bandgang gd|gm vl;abduktk gd|gm;adduktk adduktoren|sar;kniehebk hueftb|rf sar;kneiau sar hueftb|gd rf;slraussen sar rf|hueftb vm;fersezug sar|hueftb adduktoren
-wadeein ga|so;wadem ga|so;wadepr ga|so;wadekn so|ga vl;wandwad so|vl vm ga;tibwand ti|;tibsitz ti|;fersengang ti|
-kniehang au hueftb|ao fb;toesbar au ao hueftb|lat fb rf;crunchball ao|au obl;bicycle obl ao|au hueftb;revcrunch au|ao hueftb;copen adduktoren obl|gd ds;hollowrock au ao|hueftb rf obl;russian obl|ao au hueftb
-holzh obl|ao lat dv;koffer obl fb|gd to;vorbsitz bf se|ga uruecken;taubrueck gm gd|;wadedso so|ga;boxsitz gm vl vm|rf ga so;box1 gm vl vm|rf ga gd so;swing1 gm bf se|obl uruecken fb
-swingus gm bf se dv|uruecken fb ds;cleanh gm vl vm to|bf uruecken ga;jerk dv vl vm|ds ts td ga;slams obl ao lat|au gm;rotwurf obl gm|ao dv`;
-{const w=t=>t.split(' ').filter(Boolean),m={};STR.split(/[;\n]/).forEach(l=>{const i=l.indexOf(' '),[a,b]=l.slice(i+1).split('|');m[l.slice(0,i)]=[w(a),w(b)]});
- EX.forEach(e=>{if(!m[e.id])throw Error('Stränge fehlen: '+e.id);[e.P,e.Q]=m[e.id]})}
+/* Übung: Hauptstränge | unterstützende | stabilisierende (halten nur, z. B. Griff, Rumpf, Schulterblatt). Was sie zählen, steht in ANT */
+const STR=`bank bm bu|bo dv ts td|rota sa;schraeg bo dv|bm ts td|rota sa;khbank bm bu|bo dv ts|rota sa;khschraeg bo dv|bm ts|rota sa;brustm bm|bo bu dv ts|sa;kabelfly bm|bo bu dv|sa rota bk ao;butterfly bm|bo bu dv|sa bk;liege bm bu ts|bo dv td|ao au sa rota;liegegr bm bu ts|bo dv td|ao au sa rota;dip bu ts td|bm dv tl|sa tu rota
+kreuz gm uruecken bf se|vl vm to|lat tm fb ao obl;rdl bf se gm|uruecken|fb lat ao;knie vl vm gm|rf adduktoren uruecken|ao gd so;front vl vm|rf gm uruecken|ao tm so;goblet vl vm gm|rf adduktoren|ao uruecken fb bl;hack vl vm|rf gm|adduktoren ga;presse vl vm|rf gm|adduktoren;strecker rf vl vm|;ausfall vl vm gm|rf gd adduktoren|bf so ao;bss vl vm gm|rf gd adduktoren|bf so ao;stepup vl vm gm|rf gd|ga so ao;pistol vl vm gm|rf gd|au ao so;wandsitz vl vm|rf gm|adduktoren
+beugersi bf se|ga;beugerli bf se|ga;nordic bf se|ga|gm uruecken ao;thrust gm|bf se|gd vl vm ao;bridge gm|bf se|gd uruecken ao;wadest ga|so;wadesi so|ga;addukt adduktoren|;abdukt gd|gm;sumo gm adduktoren|vl vm uruecken bf|to fb lat tm ao;trapbar gm vl vm|bf uruecken|to fb lat tm ao;hyper uruecken gm|bf se
+press dv|ds ts td bo|to sa rota ao uruecken;khpress dv|ds ts td|to sa rota ao;seit ds|to|dv rota sa;kabelseit ds|to|dv rota sa;frontheb dv|bo ds|to sa ao;revfly dh|tm rota|to ds uruecken;facepull dh tm|rota tu|ds bl bk;aussen rota|dh|tm;aufrud ds to|dv bl bk|bra fb;pike dv ts|ds bo td|to sa ao rota
+rudern lat tm|dh tu bl bk uruecken|fb bf gm;khr lat|tmj tm dh bl bk|fb obl;klimm lat tmj|tu bl bk bra|fb rota ao;chin lat bl bk|tmj bra|fb tu ao;latzug lat tmj|tu tm bl bk bra|fb;invrow tm lat|dh bl bk|fb ao gm;kabelrud lat tm|tmj tu dh bl bk|fb uruecken;tbar lat tm|dh bl bk uruecken|fb bf gm;brustrud tm lat|dh bl bk|fb;latdr lat tmj|tl|ao fb dh;shrug to||fb tm
+curl bl bk|bra brr|fb dv;hammer bra brr|bl bk|fb dv;lhcurl bl bk|bra|fb dv;scott bk bra|bl|brr fb;scottsz bk bra|bl|brr fb;kabelcurl bl bk|bra|brr fb;triz ts td|tl|ao fb;skull tl ts|td|fb;ueberkopf tl|ts td|ao fb;engbank ts td|bm dv tl|sa rota;unterarm fb|brr
+plank ao au|obl|dv sa gm rf;beinheb au hueftb|ao obl|fb lat rf;crunch ao|au|obl;kabelcr ao|au obl|hueftb lat;seitst obl|gd|ds au adduktoren;hollow au ao|hueftb rf obl|dv;abwheel ao au|obl lat|sa tl dv gm;pallof obl|au|dv ts gd;lsit au hueftb|rf ts ao|lat sa vl;farmer fb to|obl gd|tm uruecken ao ga
+hang fb lat|tu|dv ao;hang1 fb lat|tu|obl rota;hocke gm vl vm|so adduktoren|uruecken ao ti;hueft hueftb|rf sar|gm ao;vorbeuge bf se|ga uruecken;jeff uruecken bf se||fb lat;taube gm gd|hueftb;couch rf hueftb||gm;frosch adduktoren|;pancake adduktoren se|bf;spagat bf se hueftb|rf adduktoren;brustd bm|bo bl dv;bruecke gm uruecken|dv bf|ts to;waded ga|so
+box gm vl vm|rf ga so|bf ao;weit gm vl vm|rf ga bf|so ao uruecken;vert gm vl vm|rf ga so|bf ao;swing gm bf se|uruecken|fb lat ao vl;clean gm vl vm to|bf uruecken ga|fb dv ao tm;pushp dv vl vm|ds ts td|gm ga to sa ao;slam ao lat|au obl tl|dv gm
+lauf vl vm ga|gm bf se so hueftb|ti sar gd ao;rad rf vl vm|gm ga|so hueftb bf;ruderg vl vm lat|gm tm bl bk|uruecken bf dh fb ao;cross vl vm gm|bf|ga lat dv;gehen ga so|gm|vl ti gd;schwimm lat dv|tl bo|ao gm dh rota
+schraegm bo dv|bm ts|sa;brustiso bm|bo bu dv ts|sa;schraegfly bo|bm dv|sa rota bk;dipm bu ts td|bm dv tl|tu;klimmband lat tmj|tu bl bk bra|fb;latm lat tmj|tu tm bl bk bra|fb;latein lat tmj|tu bl bk bra|fb obl;ruderm lat tm|tmj tu dh bl bk|fb;cossack vl vm gm adduktoren|rf gd|se so ao;knieheb hueftb|rf au|gd
+rotband rota|dh|tm;ytw tu tm dh|rota ds|to uruecken;pressm dv|ds ts td|to sa;halo dv ds|rota to|ts ao fb;hammerk bra brr|bl bk|fb;trizk tl|ts td;crossc obl ao|au hueftb;negcrunch ao|au hueftb;situp hueftb|rf ao au obl;crunchm ao|au obl
+negbank bu bm|dv ts td|rota sa;flachfly bm|bo bu dv|rota sa bk;kabelflyu bo dv|bm|sa bk;kabelflyo bu|bm dv|sa bk;liegehoch bu bm|ts dv td|ao sa rota;liegefuss bo dv ts|bm td|ao sa rota;liegeeng ts td|bm bu dv|ao sa;liegering bm bu ts|bo dv td|ao sa rota obl
+dipring bu ts td|bm dv tl|sa rota tu bk;dipbank ts td|tl dv bu|sa tu;rudunter lat bl bk|tm tmj dh uruecken|fb bf gm;pendlay tm lat|dh tu bl bk uruecken|fb bf gm;klimmneu lat tmj bra|tu bl bk brr|fb ao;aktivhang tu lat|tm|fb ao;latzugeng lat tmj|bra bl bk tm|fb;ruderring tm lat|dh bl bk bra|fb ao gm
+kabelrudw tm dh|lat tu bl bk|fb uruecken;kabelrud1 lat tm|tmj dh bl bk|fb obl;tbarbrust tm lat|dh tu bl bk|fb;shrugkh to||fb tm;goodm uruecken bf se|gm|ao adduktoren;superman uruecken gm|tu dh|bf;yheb tu ds|tm dh|rota to;presssitz dv|ds ts td|to sa rota
+khpressst dv|ds ts td|ao uruecken to sa rota;arnold dv ds|ts td|to sa rota bo;fronthebk dv|bo ds|to sa ao;revbutter dh|tm rota|to;revkabel dh|tm rota|to;aussenl rota|dh;innenrot rota|bm lat|dv;aufrudk ds to|dv bl bk|bra fb
+pikehoch dv ts|ds bo td|to sa ao rota;hspu dv ts|ds to td|sa rota ao;scappush sa|bm dv|ao;punch sa|dv bm;wallslide sa tu|ds|rota dv;schraegcurl bl|bk bra|brr fb;szcurl bl bk|bra|brr fb dv;konz bk bra|bl|brr
+spider bk bra|bl|brr fb;hammerx bra brr|bl bk|fb;scottm bk bra|bl|brr;bayes bl|bk bra|brr fb;obcurl brr fs|bra bl bk|fb dv;zottman brr bl bk|bra fs fb|dv;unterob fs|brr;unterhr fb|
+wickler fs fb|brr|dv;skullkh tl ts|td|fb;trizseil ts td|tl|ao fb;triz1 ts td|tl|ao fb;kickback tl ts|td|dh uruecken;rdlkh bf se gm|uruecken|fb lat ao;rdl1 bf se gm|gd uruecken|fb obl ga;presse1 vl vm gm|rf|gd adduktoren
+sissy rf vl vm||ao;ausfallr vl vm gm|rf gd adduktoren|bf so ao;ausfallg vl vm gm|rf gd adduktoren|bf so ao;ausfalls vl vm gm adduktoren|gd rf|so ao;beugerst bf se|ga;thrust1 gm|gd bf se|vl vm ao obl;bridge1 gm|gd bf se|uruecken ao obl;seitbein gd|gm|obl
+clam gd|gm;bandgang gd|gm|vl vm;abduktk gd|gm|obl ao;adduktk adduktoren|sar|gd ao;kniehebk hueftb|rf sar|au gd;kneiau sar hueftb|gd|rf au;slraussen sar rf|hueftb vm|au;fersezug sar|hueftb adduktoren|gd
+wadeein ga|so|gd;wadem ga|so;wadepr ga|so;wadekn so|ga|vl vm;wandwad so|vl vm ga|rf;tibwand ti|;tibsitz ti|;fersengang ti|
+kniehang au hueftb|ao|fb lat rf;toesbar au ao hueftb|lat rf|fb;crunchball ao|au obl;bicycle obl ao|au hueftb|rf;revcrunch au|ao hueftb;copen adduktoren obl|gd|ds ao;hollowrock au ao|hueftb rf obl|dv;russian obl|ao au hueftb|uruecken
+holzh obl|ao lat|dv gm;koffer obl fb|gd to|uruecken ao ga;vorbsitz bf se|ga uruecken;taubrueck gm gd|;wadedso so|ga;boxsitz gm vl vm|rf ga so|bf ao;box1 gm vl vm|rf ga gd so|bf ao;swing1 gm bf se|obl uruecken|fb lat ao
+swingus gm bf se dv|uruecken ds|fb lat ao;cleanh gm vl vm to|bf uruecken ga|fb dv ao tm;jerk dv vl vm|ds ts td ga|gm to sa ao;slams obl ao lat|au gm|dv tl;rotwurf obl gm|ao|dv ts gd`;
+{const w=t=>t.split(' ').filter(Boolean),m={};STR.split(/[;\n]/).forEach(l=>{const i=l.indexOf(' '),[a,b,c='']=l.slice(i+1).split('|');m[l.slice(0,i)]=[w(a),w(b),w(c)]});
+ EX.forEach(e=>{if(!m[e.id])throw Error('Stränge fehlen: '+e.id);[e.P,e.Q,e.T]=m[e.id]})}
 const GR=['Brust','Rücken','Beine','Schultern','Arme','Rumpf','Mobilität','Athletik','Cardio'];
 const TYPES={wr:'Gewicht × Wiederholungen',bw:'Körpergewicht ± Last × Wdh.',iso:'Halten: Zeit ± Last',jump:'Sprung: Höhe oder Weite × Wdh.',cardio:'Cardio: Zeit und Strecke'};
 const KIND={w:'Aufwärmen',d:'Drop',p:'Rest-Pause'};
@@ -530,6 +530,9 @@ const KEYD=KEY+'-defekt';let S,defekt=null,gesperrt=false;
  try{defekt=localStorage.getItem(KEYD)}catch{}}
 const neuS=()=>({hist:[],own:[],bw:[],gr:[],rest:{},w:null});
 S={...neuS(),...S};
+/* Eigene Übungen von früher kennen keine stabilisierenden Muskeln: von der Übung übernehmen, aus der sie entstanden sind */
+function stufe3(o){const b=!o.T&&o.P?.length&&ex0(o.bild);if(b&&o.P.join()==b.P.join())Object.assign(o,{Q:b.Q,T:b.T});return o}
+S.own.forEach(stufe3);
 const nachTag=(a,b)=>a.d<b.d?-1:a.d>b.d?1:0;
 /* Frühere Stände brachten erfundene Beispieldaten mit. Die Kennungen s…, m1 und c1 hatten nur sie, eigene Workouts beginnen mit w. Beim Start und beim Einlesen alter Exporte fallen sie weg.
  Ihr Körpergewicht war zuerst ohne Kennzeichen (demo) gespeichert, dann zählt der Wert an seiner Stelle */
@@ -708,7 +711,7 @@ const impPasst=(e,s)=>e.t=='iso'?s.every(x=>x.s):e.t=='cardio'?s.every(x=>x.s||x
 const IMPM={s1:x=>({...x,s:x.r}),s10:x=>({...x,s:x.r*10}),plus:x=>({...x,kg:Math.abs(x.kg)})};
 function impPlan(text){const f=strong(text),alt=new Set(S.hist.map(h=>h.id)),neu=f.w.filter(w=>!alt.has(w.id)),L={};neu.forEach(w=>w.items.forEach(i=>(L[i.n]??=[]).push(...i.sets)));
  const N=Object.entries(L).map(([n,s])=>{const e=ex0(IMPN[n.toLowerCase()]),own=S.own.find(o=>o.n.toLowerCase()==n.toLowerCase()),v=ex0(IMPR.find(x=>x[0].test(n))?.[1]),max=Math.max(...s.map(x=>x.kg)),min=Math.min(...s.map(x=>x.kg)),b=e||v,
-   t=s.some(x=>x.km)?'cardio':s.some(x=>x.s)&&!s.some(x=>x.r)?'iso':max>0?'wr':'bw',roh={n:e?e.n+' (Wiederholungen)':n,g:b?.g||'Athletik',P:b?.P||[],Q:b?.Q||[],t,uni:0,z:t=='iso'?[30,60]:[8,12],st:2.5,tips:[],v:[],...(b&&{bild:b.id})},
+   t=s.some(x=>x.km)?'cardio':s.some(x=>x.s)&&!s.some(x=>x.r)?'iso':max>0?'wr':'bw',roh={n:e?e.n+' (Wiederholungen)':n,g:b?.g||'Athletik',P:b?.P||[],Q:b?.Q||[],T:b?.T||[],t,uni:0,z:t=='iso'?[30,60]:[8,12],st:2.5,tips:[],v:[],...(b&&{bild:b.id})},
    x={n,s:s.length,roh,geht:all().filter(e=>impPasst(e,s)).map(e=>e.id),ziel:'',mod:''},r=s.map(x=>x.r),wdh=Math.min(...r)==Math.max(...r)?r[0]:Math.min(...r)+' bis '+Math.max(...r),da=S.impz?.[n];
   if(e?.t=='iso'&&!impPasst(e,s)){x.frage=`In Strong steht nur eine Zahl (${wdh}), keine Zeit. Was bedeutet sie?`;x.opt=[{l:'Sekunden',ziel:e.id,mod:'s1'},{l:'Mal 10 Sekunden',ziel:e.id,mod:'s10'},{l:'Wiederholungen',ziel:own?.id||''}]}
   else if(e?.id=='dip'&&max>60){x.frage=`Bis ${num(max)} kg: Maschine oder Zusatzgewicht am Körper?`;x.opt=[{l:'Dips an der Maschine',ziel:'dipm'},{l:'Dips mit Zusatzgewicht',ziel:'dip'}]}
@@ -716,7 +719,7 @@ function impPlan(text){const f=strong(text),alt=new Set(S.hist.map(h=>h.id)),neu
   else if(e&&impPasst(e,s))x.ziel=e.id;
   else if(own&&impPasst(own,s))x.ziel=own.id;
   else if(v?.teile&&neu.every(w=>w.items.every(i=>i.n!=n||i.sets.length%3==0))){x.frage=`Hat in Strong ${nS(s.length)} (${r.join(', ')} Wdh.). Hier hat ein Satz drei Zahlen, für ${v.teile.join(', ')}. Wie sind deine gemeint?`;x.opt=[{l:'Drei Zeilen sind ein Satz',ziel:v.id,mod:'teile'},{l:'Jede Zeile ist ein Satz',ziel:v.id},{l:'Als eigene Übung anlegen',ziel:''}]}
-  else{const p=v&&impPasst(v,s);x.frage=p?'Selbst benannte Übung. Ist das diese hier?':'Diese Übung kennt die App nicht.';if(!p){roh.bild=undefined;roh.P=[];roh.Q=[]}x.opt=[...(p?[{l:v.n,ziel:v.id}]:[]),{l:'Als eigene Übung anlegen',ziel:''}]}
+  else{const p=v&&impPasst(v,s);x.frage=p?'Selbst benannte Übung. Ist das diese hier?':'Diese Übung kennt die App nicht.';if(!p){roh.bild=undefined;roh.P=[];roh.Q=[];roh.T=[]}x.opt=[...(p?[{l:v.n,ziel:v.id}]:[]),{l:'Als eigene Übung anlegen',ziel:''}]}
   x.opt?.push({l:'Nicht übernehmen',weg:1});
   if(da&&(da.weg||da.z===''||ex(da.z))){const k=x.opt?.findIndex(o=>o.weg?da.weg:o.ziel==da.z&&(o.mod||'')==da.m)??-1;if(k>=0)impOpt(x,k);else{if(x.opt)x.w=-1;x.ziel=da.z;x.mod=da.m;x.weg=da.weg}}
   return x});
@@ -738,7 +741,7 @@ const nW=n=>n==1?'1 Workout':n+' Workouts';
 let sich=null;
 function sichPlan(text){let x;try{x=JSON.parse(text)}catch{}if(!x||!Array.isArray(x.hist))throw Error('Das ist kein Export, den die App lesen kann.');
  const L=v=>Array.isArray(v)?v.filter(y=>y&&typeof y=='object'):[],O=v=>Object.entries(v&&typeof v=='object'?v:{}),z=v=>typeof v=='number'&&isFinite(v),id=v=>typeof v=='string'&&/^[\w~-]{1,60}$/.test(v)&&!(v in{}),tag=v=>typeof v=='string'&&/^\d{4}-\d\d-\d\d$/.test(v)&&iso(day(v))==v,str=v=>Array.isArray(v)?v.filter(m=>Object.hasOwn(ST,m)):[];
- const b=S,da=new Set(b.own.map(o=>o.id)),own=L(x.own).filter(o=>id(o.id)&&typeof o.n=='string'&&o.n.trim()&&Object.hasOwn(TYPES,o.t)&&!ex0(o.id)).map(o=>({id:o.id,n:o.n.trim().slice(0,NMAX),g:GR.includes(o.g)?o.g:'Athletik',k:Object.hasOwn(GRT,o.k)?o.k:'',t:o.t,uni:o.uni?1:0,z:Array.isArray(o.z)&&o.z.length==2&&o.z.every(z)?o.z:o.t=='iso'?[30,60]:[8,12],st:z(o.st)&&o.st>0?o.st:2.5,tips:[],v:[],P:str(o.P),Q:str(o.Q),...(o.weg&&{weg:1}),...(ex0(o.bild)&&{bild:o.bild})}));
+ const b=S,da=new Set(b.own.map(o=>o.id)),own=L(x.own).filter(o=>id(o.id)&&typeof o.n=='string'&&o.n.trim()&&Object.hasOwn(TYPES,o.t)&&!ex0(o.id)).map(o=>({id:o.id,n:o.n.trim().slice(0,NMAX),g:GR.includes(o.g)?o.g:'Athletik',k:Object.hasOwn(GRT,o.k)?o.k:'',t:o.t,uni:o.uni?1:0,z:Array.isArray(o.z)&&o.z.length==2&&o.z.every(z)?o.z:o.t=='iso'?[30,60]:[8,12],st:z(o.st)&&o.st>0?o.st:2.5,tips:[],v:[],P:str(o.P),Q:str(o.Q),...(o.T&&{T:str(o.T)}),...(o.weg&&{weg:1}),...(ex0(o.bild)&&{bild:o.bild})})).map(stufe3);
  const E=i=>ex0(ohne(i))||b.own.concat(own).find(o=>o.id==ohne(i)),satz=(e,s)=>{const n={k:['w','d','p'].includes(s.k)?s.k:'a'};for(const f of['kg','kgR','r','rR','rT','rW','s','sR','cm','min','km','rir','h'])if(z(s[f]))n[f]=s[f];for(const[f]of fields(e))if(f==bs(f))n[f]??=0;return n};
  let weg=0;const W=L(x.hist).filter(h=>!istDemo(h)).flatMap(h=>{const items=L(h.items).filter(i=>id(i.e)&&L(i.sets).length);if(!id(h.id)||!tag(h.d)||!items.length){weg++;return[]}
   if(items.some(i=>!E(i.e)))throw Error('Die Datei enthält Übungen, die diese Version nicht kennt. Bitte zuerst die App aktualisieren.');
@@ -787,7 +790,7 @@ const KW=new Map;let kwT=0;
 function kNach(){kwT=0;for(const[id,f]of KW){KW.delete(id);const b=document.querySelector(`img[data-kn="${id}"]`);if(!b)continue;b.src=f();b.removeAttribute('data-kn');break}if(KW.size)kwT=setTimeout(kNach)}
 let kwN=0;
 function bodyMap(fill,act,label,plain){const cls=plain?'':` class="karte" role="img" aria-label="${label}"${act?` data-karte="${act}"`:''}`,box=`viewBox="0 0 880 960"`;if(!KB)return`<svg ${box}${plain?' aria-hidden="true"':cls}></svg>`;
- const cs=KARTE.muskeln.map(m=>fill(m)||''),art=getComputedStyle(document.documentElement).getPropertyValue('--mus')+matchMedia('(prefers-color-scheme:dark)').matches+document.documentElement.dataset.theme,key=plain+cs.join()+art;
+ const cs=KARTE.muskeln.map(m=>fill(m)||''),art=getComputedStyle(document.documentElement).getPropertyValue('--m1')+matchMedia('(prefers-color-scheme:dark)').matches+document.documentElement.dataset.theme,key=plain+cs.join()+art;
  const mal=()=>{let u=KC.get(key);if(u)return u;const{f,m}=KB[plain?1:0],C=cs.map(c=>c&&rgb(c,art)),o=new ImageData(f.width,f.height),a=f.data,z=o.data;for(let p=0;p<z.length;p+=4){const n=m.data[p],c=C[n],s=a[p]/255;z[p+3]=a[p+3];for(let d=0;d<3;d++)z[p+d]=c?c[d]*Math.min(1,s*1.12):a[p]}
   const c=document.createElement('canvas');c.width=f.width;c.height=f.height;c.getContext('2d').putImageData(o,0,0);u=c.toDataURL('image/webp',.92);const V=[...KC.keys()].filter(k=>k.startsWith('true')==!!plain);if(V.length>=(plain?400:20))KC.delete(V[0]);KC.set(key,u);return u};
  if(plain&&!KC.has(key)){KW.set(++kwN,mal);kwT||=setTimeout(kNach);return`<img data-kn="${kwN}" width="70" height="76" alt="">`}
@@ -802,20 +805,22 @@ function kWahl(b,m){const w=b.parentNode,t=$('#mn');w._t??=t.innerHTML;w.querySe
  /* Form glätten, damit der Rand nicht ausfranst */
  const[form,y]=neu();y.filter='blur(3px)';y.drawImage(roh,0,0);const G=y.getImageData(0,0,B,H);for(let p=0;p<G.data.length;p+=4){for(let d=0;d<3;d++)G.data[p+d]=F[d];G.data[p+3]=Math.max(0,Math.min(255,(G.data[p+3]-90)*6))}y.filter='none';y.putImageData(G,0,0);
  const[c,z]=neu();for(let i=0;i<24;i++)z.drawImage(form,7*Math.cos(i*Math.PI/12),7*Math.sin(i*Math.PI/12));z.globalCompositeOperation='destination-out';z.drawImage(form,0,0);z.globalCompositeOperation='source-over';z.globalAlpha=.35;z.drawImage(form,0,0);w.append(c)}
-function muscles(e){const A=e.P||[],B=e.Q||[];
+function muscles(e){const A=e.P||[],B=e.Q||[],C=e.T||[];
  const g=(a,l,c)=>a.length?`<div class="mg"><span class="lab">${l}</span><div>${a.map(x=>`<button class="${c}" data-a="mwahl:${x}" data-m="${x}">${ST[x]}</button>`).join('')}</div></div>`:'';
- return bodyMap(m=>A.includes(m)?'var(--mus)':B.includes(m)?'var(--mus2)':'','mus','Muskelkarte: '+A.concat(B).map(x=>ST[x]).join(', '))+`<p id="mn" class="sm mut" style="text-align:center" aria-live="polite">Muskel antippen, um den Namen zu sehen</p>${g(A,'Hauptmuskeln','m1')||'<p class="mut">Keine Muskeln angegeben</p>'}${g(B,'Unterstützend','m2')}`}
-/* Sätze pro Muskel im laufenden Workout: p direkt, q unterstützend (zählt halb) */
+ return bodyMap(m=>A.includes(m)?'var(--m1)':B.includes(m)?'var(--m2)':C.includes(m)?'var(--m3)':'','mus','Muskelkarte: '+A.concat(B,C).map(x=>ST[x]).join(', '))+`<p id="mn" class="sm mut" style="text-align:center" aria-live="polite">Muskel antippen, um den Namen zu sehen</p>${g(A,'Hauptmuskeln','m1')||'<p class="mut">Keine Muskeln angegeben</p>'}${g(B,'Unterstützend','m2')}${g(C,'Stabilisierend','m3')}`}
+/* Sätze pro Muskel im laufenden Workout: p Hauptmuskel, q unterstützend, t stabilisierend. ANT: so viel zählt ein Satz jeweils */
+const ANT={p:1,q:.5,t:.2};
 function effort(items=doneItems()){const o={};items.forEach(it=>{const e=ex(it.e),n=it.sets.filter(s=>s.k!='w').length;if(!n)return;
- for(const[l,f]of[[e.P,'p'],[e.Q,'q']])(l||[]).forEach(m=>{const x=o[m]??={p:0,q:0,by:[]};x[f]+=n;x.by.push([e.n,n,f])})});return o}
-/* Farbe und Balken folgen den Sätzen: gleichmäßig von fast weiß bis voll bei VOLL Sätzen */
-const VOLL=8,wm=x=>x.p+x.q/2,heat=o=>m=>o[m]?`color-mix(in srgb,var(--mus) ${Math.round(100*Math.min(1,wm(o[m])/VOLL))}%,#fff)`:'';
-const nS=n=>n==1?'1 Satz':n+' Sätze';
-/* Muskelkarte eines Workouts mit Liste: direkt trainierte als Balken, nur unterstützende klein darunter */
+ for(const[l,f]of[[e.P,'p'],[e.Q,'q'],[e.T,'t']])(l||[]).forEach(m=>{const x=o[m]??={p:0,q:0,t:0,by:[]};x[f]+=n;x.by.push([e.n,n,f])})});return o}
+/* Farbe und Balken folgen den Sätzen: von hellem Orange über Orange bis Dunkelrot bei VOLL Sätzen. Schon wenig Arbeit beginnt bei --m3 und hebt sich so von der grauen Figur ab */
+const VOLL=8,wm=x=>Math.round(10*(x.p*ANT.p+x.q*ANT.q+x.t*ANT.t))/10,
+ heat=o=>m=>{if(!o[m])return'';const w=2*Math.min(1,wm(o[m])/VOLL);return`color-mix(in srgb,var(--m${w>1?1:2}) ${Math.round(100*(w>1?w-1:w))}%,var(--m${w>1?2:3}))`};
+const nS=n=>n==1?'1 Satz':num(n)+' Sätze';
+/* Muskelkarte eines Workouts mit Liste: direkt trainierte als Balken, die anderen klein darunter. Zahlen sind umgerechnete Sätze */
 function mKarte(o){const L=Object.entries(o).sort((a,b)=>wm(b[1])-wm(a[1])),top=Math.max(VOLL,...L.map(x=>wm(x[1]))),A1=L.filter(x=>x[1].p),A2=L.filter(x=>!x[1].p),i=n=>`<i style="width:${100*n/top}%"></i>`;
- return bodyMap(heat(o),'mset','Muskeln nach Sätzen in diesem Workout')+`<div id="mn" class="sm" style="text-align:center;min-height:44px" aria-live="polite"><span class="mut">${L.length?'Muskel antippen, um die Übungen zu sehen':'Noch keine Sätze abgehakt. Aufwärmsätze zählen nicht.'}</span></div>`+(L.length?`<div class="row sm mut" style="margin:6px 0 10px">wenig<span class="scale"></span>ab ${VOLL} Sätzen</div><p class="sm mut">Unterstützende Sätze zählen halb.</p>`:'')
- +(A1.length?`<div class="mg"><span class="lab">Direkt trainiert, Sätze direkt + unterstützend</span>${A1.map(([m,x])=>`<button class="mz" data-a="mwahl:${m}" data-m="${m}"><span class="row"><b>${ST[m]}</b><span class="sm mut">${x.q?x.p+' + '+x.q:nS(x.p)}</span></span><span class="bal">${i(x.p)}${i(x.q/2)}</span></button>`).join('')}</div>`:'')
- +(A2.length?`<div class="mg"><span class="lab">Nur unterstützend, mit Anzahl Sätze</span><div>${A2.map(([m,x])=>`<button class="m2" data-a="mwahl:${m}" data-m="${m}">${ST[m]} · ${x.q}</button>`).join('')}</div></div>`:'')}
+ return bodyMap(heat(o),'mset','Muskeln nach Sätzen in diesem Workout')+`<div id="mn" class="sm" style="text-align:center;min-height:44px" aria-live="polite"><span class="mut">${L.length?'Muskel antippen, um die Übungen zu sehen':'Noch keine Sätze abgehakt. Aufwärmsätze zählen nicht.'}</span></div>`+(L.length?`<div class="row sm mut" style="margin:6px 0 10px">nichts<span class="scale null"></span>wenig<span class="scale"></span>ab ${VOLL} Sätzen</div><p class="sm mut">${`Ein Satz zählt für Hauptmuskeln 1, unterstützend ${num(ANT.q)}, stabilisierend ${num(ANT.t)}.`}</p>`:'')
+ +(A1.length?`<div class="mg"><span class="lab">Direkt trainiert, umgerechnete Sätze</span>${A1.map(([m,x])=>`<button class="mz" data-a="mwahl:${m}" data-m="${m}"><span class="row"><b>${ST[m]}</b><span class="sm mut">${nS(wm(x))}</span></span><span class="bal">${i(x.p)}${i(x.q*ANT.q)}${i(x.t*ANT.t)}</span></button>`).join('')}</div>`:'')
+ +(A2.length?`<div class="mg"><span class="lab">Nur mitgearbeitet, umgerechnete Sätze</span><div>${A2.map(([m,x])=>`<button class="${x.q?'m2':'m3'}" data-a="mwahl:${m}" data-m="${m}">${ST[m]} · ${num(wm(x))}</button>`).join('')}</div></div>`:'')}
 /* Zeitraum der Diagramme: jeder Punkt ist der Durchschnitt der Einträge darin, gilt für alle Diagramme (S.per). e = ohne Durchschnitt */
 const PER=[['e','Einzeln'],['w','Woche'],['m','Monat']],perL=(d,p)=>p=='w'?'Woche ab '+fd(d,{day:'numeric',month:'short'}):p=='m'?fd(d,{month:'long',year:'numeric'}):'am '+fd(d);
 function mitteln(pts,p){if(p=='e')return pts;const g=new Map;pts.forEach(({d,v})=>{const x=day(d);if(p=='m')x.setDate(1);else x.setDate(x.getDate()-(x.getDay()+6)%7);const k=iso(x);g.set(k,[...g.get(k)||[],v])});return[...g].map(([d,l])=>({d,v:l.reduce((a,b)=>a+b,0)/l.length}))}
@@ -1182,7 +1187,7 @@ wo:({id,neu})=>{const h=S.hist.find(x=>x.id==id),rec=prs(h),o=effort(h.items);
  return head(neu?'Workout geschafft':'Workout')+`<div class="db"><span class="ct" style="font-size:26px">${wName(h)}</span><span class="cd" style="margin-bottom:16px">${fd(h.d,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</span><div class="big">${kpis(h)}</div>${ohneKg(h.items)?`<p class="sm mut" style="margin-top:8px">${KGFEHLT}</p>`:''}${btn('edit:'+h.id,'Workout bearbeiten','sec','style="width:100%;margin-top:14px"')}
  <h2>Rekorde</h2>${rec.length?rec.map(x=>`<div class="pr1"><span>${IC.cup.replace('width="15" height="15"','width="30" height="30"')}</span><span><b>${esc(x.e.n)}</b><span class="sm mut">${x.l}</span></span><span class="r"><b>${dNum(x.v)} ${x.u}</b><span class="sm mut">bisher ${dNum(x.old)}</span></span></div>`).join(''):'<p class="mut">Diesmal keine neuen Bestwerte.</p>'}
  ${Object.keys(o).length?`<h2>Trainierte Muskeln</h2>${mKarte(o)}`:''}
- <h2>Übungen</h2>${h.items.map(i=>{const e=ex(i.e);return e?`<div class="card" data-m="${[...e.P||[],...e.Q||[]].join(' ')}"><button class="row" data-a="info:${e.id}" style="margin-bottom:8px;text-align:left;width:100%">${klein(e)}<b class="ct" style="font-size:18px">${esc(e.n)}</b></button>${i.sets.map((s,j)=>setLine(e,i,j)).join('')}</div>`:''}).join('')}</div>${neu?`<div class="df">${btn('back','Fertig','pri')}</div>`:''}`}
+ <h2>Übungen</h2>${h.items.map(i=>{const e=ex(i.e);return e?`<div class="card" data-m="${[...e.P||[],...e.Q||[],...e.T||[]].join(' ')}"><button class="row" data-a="info:${e.id}" style="margin-bottom:8px;text-align:left;width:100%">${klein(e)}<b class="ct" style="font-size:18px">${esc(e.n)}</b></button>${i.sets.map((s,j)=>setLine(e,i,j)).join('')}</div>`:''}).join('')}</div>${neu?`<div class="df">${btn('back','Fertig','pri')}</div>`:''}`}
 };
 const D=$('#dlg');
 const toastPl=()=>{(D.open?D:document.body).append($('#toast'));place()};
@@ -1261,7 +1266,7 @@ bild:(id,i)=>open('bild',{id,i:+i}),stufe:st=>open('stufe',{st}),gvz:i=>gvZeig(+
 fs:(k,v)=>{if(k=='sort'){S.sort=v;save()}else FI[k]=FI[k]==v?'':v;filtNeu()},fs0:()=>{FI={mus:FI.mus};S.sort='oft';save();filtNeu()},
 mus:m=>{$('#mn').innerHTML='<b style="color:var(--ink)">'+ST[m]+'</b>'},
 mwahl:m=>{const k=$('#dlg [data-karte]');kWahl(k,m);k.parentNode.scrollIntoView({block:'nearest',behavior:calm.matches?'auto':'smooth'})},
-mset:m=>{const h=S.hist.find(h=>h.id==stack.at(-1).id),x=effort(h?.items)[m];$('#mn').innerHTML=`<b>${ST[m]}</b><br>${x?x.by.map(([n,c,f])=>`${esc(n)}: ${nS(c)}${f=='q'?' unterstützend':''}`).join('<br>'):'<span class="mut">in diesem Workout '+(h?'':'noch ')+'nicht trainiert</span>'}`;$('#mn').scrollIntoView({block:'nearest'})},
+mset:m=>{const h=S.hist.find(h=>h.id==stack.at(-1).id),x=effort(h?.items)[m];$('#mn').innerHTML=`<b>${ST[m]}</b><br>${x?x.by.map(([n,c,f])=>`${esc(n)}: ${nS(c)}${{q:' unterstützend',t:' stabilisierend'}[f]||''}`).join('<br>'):'<span class="mut">in diesem Workout '+(h?'':'noch ')+'nicht trainiert</span>'}`;$('#mn').scrollIntoView({block:'nearest'})},
 body:()=>open('body'),
 tab:k=>{if(tab!=k)hn=10;tab=k;leer();render()},
 start:()=>{undo=null;$('#toast').hidden=true;S.w={t:Date.now(),items:[],act:0};pick.clear();leer();render();open('pick');wach()},notif:()=>TIMER?.openSettings(),

@@ -17,8 +17,8 @@ const figur = async offen => {
   await ev(`for(let i=0;i<100&&!window.FIGUR?.kann('bank');i++)await new Promise(r=>setTimeout(r,100));window.neu=(b,h)=>{const c=document.createElement('canvas');c.width=b;c.height=h;return{c,f:FIGUR.neu(c)}};
    window.klein=(c,b,h,grund)=>{const z=document.createElement('canvas');z.width=b;z.height=h;const x=z.getContext('2d',{willReadFrequently:true});if(grund){x.fillStyle=grund;x.fillRect(0,0,b,h)}x.imageSmoothingQuality='high';x.drawImage(c,0,0,b,h);return z}`); return ev;
 };
-// Welche Muskeln arbeiten, steht nur in der App (P und Q der Übung)
-const app = await seite(url(join(ZIEL, 'index.html'))), alle = await app(`const s=[...document.scripts].at(-1).textContent;(0,eval)(s.replace(/}\\s*$/,';window.__EX=EX}'));return Object.fromEntries(__EX.map(e=>[e.id,[e.P||[],e.Q||[]]]))`);
+// Welche Muskeln arbeiten, steht nur in der App (P, Q und T der Übung)
+const app = await seite(url(join(ZIEL, 'index.html'))), alle = await app(`const s=[...document.scripts].at(-1).textContent;(0,eval)(s.replace(/}\\s*$/,';window.__EX=EX}'));return Object.fromEntries(__EX.map(e=>[e.id,[e.P||[],e.Q||[],e.T||[]]]))`);
 const ev = await figur(false), posen = await ev(`return Object.fromEntries(Object.entries(FIGUR.posen).map(([i,p])=>[i,[!!p.offen,p.zeig.map(z=>z[0]).join(''),p.zeig.map(z=>z[1])]]))`);
 for (const i in posen) if (i.includes('_')) alle[i] = alle[i.split('_')[0]]; // Stufen einer Steigerung: Übung_stufe, Muskeln wie die Übung
 const ohne = Object.keys(alle).filter(i => !posen[i]); if (ohne.length) console.log('Ohne Stellung in posen.js:', ohne.join(', '));
@@ -26,7 +26,7 @@ const liste = Object.keys(alle).filter(i => posen[i] && (!wahl.length || wahl.in
 const datei = u => Buffer.from(u.split(',')[1], 'base64'), foto = {}; let summe = 0; mkdirSync(join(ZIEL, 'bilder'), { recursive: true });
 // Alle Bilder einer Übung gleich zuschneiden, damit die Figur groß ist und nicht springt. Dazu ein kleines quadratisches Vorschaubild
 const zeichnen = async (ev, i) => {
-  const [h, k, ...z] = await ev(`window.G??=neu(1680,2100);const g=G;g.f.uebung('${i}',${JSON.stringify(alle[i][0])},${JSON.stringify(alle[i][1])});const kasten=L=>{let x0=9e9,y0=9e9,x1=0,y1=0;for(const c of L){const d=c.getContext('2d').getImageData(0,0,1680,2100).data;for(let y=0;y<2100;y+=3)for(let x=0;x<1680;x+=3)if(d[(y*1680+x)*4]<238){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}}return[x0-24,y0-24,x1-x0+48,y1-y0+48]};
+  const [h, k, ...z] = await ev(`window.G??=neu(1680,2100);const g=G;g.f.uebung('${i}',${JSON.stringify(alle[i][0])},${JSON.stringify(alle[i][1])},${JSON.stringify(alle[i][2])});const kasten=L=>{let x0=9e9,y0=9e9,x1=0,y1=0;for(const c of L){const d=c.getContext('2d').getImageData(0,0,1680,2100).data;for(let y=0;y<2100;y+=3)for(let x=0;x<1680;x+=3)if(d[(y*1680+x)*4]<238){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}}return[x0-24,y0-24,x1-x0+48,y1-y0+48]};
    const L=${JSON.stringify([...new Set(posen[i][1])])}.map(u=>{g.f.bild(u);return klein(g.c,1680,2100,'#fff')}),aus=(c,x0,y0,b,B,H)=>{const z=document.createElement('canvas');z.width=B;z.height=H;const x=z.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,B,H);x.imageSmoothingQuality='high';x.drawImage(c,-x0*B/b,-y0*B/b,1680*B/b,2100*B/b);return z.toDataURL('image/webp',.86)};
    let[x0,y0,b,h]=kasten(L);const m=h*.62;if(b<m){x0-=(m-b)/2;b=m}const H=Math.round(840*h/b);const q=kasten([L[0]]),s=Math.max(q[2],q[3]);return[H,aus(L[0],q[0]-(s-q[2])/2,q[1]-(s-q[3])/2,s,132,132),...L.map(c=>aus(c,x0,y0,b,840,H))]`);
   foto[i] = [h, posen[i][1], posen[i][2]]; const F = [...new Set(posen[i][1])]; [k, ...z].forEach((u, n) => { if (!n && i.includes('_')) return; const d = datei(u); writeFileSync(join(ZIEL, 'bilder', `${i}${n ? '-' + F[n - 1] : ''}.webp`), d); summe += d.length; });
