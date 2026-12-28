@@ -249,3 +249,12 @@ Beschlossen und **umgesetzt** am 28.12.2026 (Branch `iphone-web`). Geprüft in E
 - Export auf dem iPhone über das Teilen-Menü, eine automatische Sicherung gibt es nicht
 - Braucht iOS 17.5 (Farben mit `light-dark()`), ältere Browser zeigen einen Hinweis. Bildschirm anlassen klappt vom Home-Bildschirm laut WebKit ab iOS 18.4
 - Am iPhone zu prüfen: Glocke (auch im Lautlos-Modus und neben laufender Musik), Export und Einlesen, Abstände oben und unten, Start ohne Netz
+
+### Sicherheit von Import und Eingaben
+
+Geprüft am 28.12.2026 mit präparierten Dateien und Texten in Edge, deutsch und englisch: Es ließ sich kein Code einschleusen.
+
+- Namen von Übungen haben höchstens 80 Zeichen, auch aus Dateien. Die englische Übersetzung hing sonst bei sehr langen Namen
+- Kennungen wie `__proto__` oder `constructor` nimmt "Export einlesen" nicht an, gleichnamige Übungen aus Strong bekommen Anführungszeichen
+- Die Web-App lässt nur eigene Skripte und nur Verbindungen zur eigenen Adresse zu (Content-Security-Policy aus `web-app.mjs`). Neue eigene Skripte in `index.html` nimmt `npm run web` von selbst auf, fremde Adressen müssten dort eingetragen werden. Die Android-App hat diese Regel nicht
+- Texte aus Dateien oder Eingaben immer mit `esc()` in die Seite schreiben

@@ -43,6 +43,14 @@ const html = String(lies('index.html')), titel = /<title>[^<]*<\/title>/;
 if (!titel.test(html)) throw new Error('Titel im Prototyp nicht gefunden');
 writeFileSync(join(web, 'index.html'), html.replace(titel, () => kopf).replace(/<meta name="claude:search"[^>]*>\n?/, ''));
 
+// Der Browser erlaubt nur eigene Skripte (über ihren Hash) und Verbindungen zur eigenen Adresse. Eingeschleuster Code könnte so weder laufen noch Daten abrufen oder senden
+const seite = String(lies('index.html')).replaceAll('\r\n', '\n');
+const hashes = [...seite.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => `'sha256-${createHash('sha256').update(m[1]).digest('base64')}'`);
+if (hashes.length < 2) throw new Error('Skripte für die Sicherheitsregel nicht gefunden');
+const regel = `default-src 'none'; script-src 'self' ${hashes.join(' ')}; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'`;
+if (!seite.includes('<meta charset="utf-8">')) throw new Error('Kopf der Seite nicht gefunden');
+writeFileSync(join(web, 'index.html'), seite.replace('<meta charset="utf-8">', m => `${m}\n<meta http-equiv="Content-Security-Policy" content="${regel}">`));
+
 const kern = ['index.html', 'en.js', 'koerper.js', 'hanken.woff2', 'manifest.webmanifest', ...symbole];
 const bilder = Object.fromEntries(readdirSync(join(web, 'bilder'), { recursive: true, withFileTypes: true }).filter(d => d.isFile())
   .map(d => join(d.parentPath, d.name).slice(web.length + 1).replaceAll('\\', '/')).sort().map(p => [p, hash(lies(p))]));

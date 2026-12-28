@@ -426,6 +426,7 @@ Offline bereit: Alles ist auf diesem Gerät gespeichert. = Ready for offline use
 Lädt für offline: {} %. Bitte mit Internet geöffnet lassen. = Downloading for offline use: {}%. Please keep the app open with internet access.
 Kopie weitergegeben = Copy shared
 Der Export ist deine Sicherung. Beim Einlesen kommt dazu, was hier fehlt, Vorhandenes bleibt unverändert. = The export is your backup. Restoring adds what is missing here and leaves existing data unchanged.
+Die Datei ist beschädigt oder unvollständig. Nichts wurde übernommen. = The file is damaged or incomplete. Nothing was imported.
 Das ist kein Export, den die App lesen kann. = This is not an export the app can read.
 Die Datei enthält Übungen, die diese Version nicht kennt. Bitte zuerst die App aktualisieren. = The file contains exercises this version doesn't know. Please update the app first.
 Körperwerte = Body entries
@@ -849,8 +850,10 @@ Muskelkarte: {} = Muscle map: {}
 const ex={},wort=new Map,muster=[],memo=new Map,L=s=>s.split(' / ').map(x=>x.trim()).filter(Boolean);
 EX.split('\n').forEach(l=>{const[id,n,t,v]=l.split(' | ');ex[id]={n,tips:L(t),v:L(v)}});
 TXT.split('\n').forEach(l=>{const i=l.indexOf(' = '),a=l.slice(0,i),b=l.slice(i+3);if(!a.includes('{}'))wort.set(a,b);else muster.push([RegExp('^'+a.split('{}').map(x=>x.replace(/[.*+?^$()|[\]\\]/g,'\\$&')).join('(.*?)')+'$','s'),b])});
+const LANG=600;
 /* Deutsch nach Englisch: erst ganze Texte, dann Muster in der Reihenfolge oben. Unbekanntes bleibt stehen */
 function t(s){if(!/[A-Za-zÄÖÜäöü]/.test(s))return s;let r=memo.get(s);if(r!=null)return r;const m=s.match(/^(\s*)(.*?)(\s*)$/s),k=m[2];r=wort.get(k);
+ if(r==null&&k.length>LANG)return s; /* länger als jeder eigene Text: von außen, und die Muster würden sehr langsam */
  if(r==null&&/^\d\. ./.test(k))r=k.slice(0,3)+t(k.slice(3));
  if(r==null)for(const[p,b]of muster){const x=p.exec(k);if(x){let i=1;r=b.replace(/\{\}/g,()=>t(x[i++]));break}}
  r=m[1]+(r??k)+m[3];if(memo.size>5e3)memo.clear();memo.set(s,r);return r}
