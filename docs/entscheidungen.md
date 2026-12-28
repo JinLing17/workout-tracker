@@ -176,7 +176,12 @@ Beschlossen und **umgesetzt** am 28.12.2026 (Branch `ablaufbilder`), im Browser 
 - Jeder der 39 Muskeln (auch jeder Teil) hat mindestens drei Übungen, bei denen er Hauptmuskel ist (28.12.2026). Dafür kamen 101 Übungen dazu
 - Varianten mit anderer Ausführung, Haltung oder anderem Gerät sind eigene Übungen, mit eigenem Verlauf. Sie stehen in der Ausführung unter "Varianten" mit Bild und lassen sich antippen. `FAM` in `index.html` legt fest, welche Übungen aufeinander verweisen
 - Jede Übung hat drei bis vier Hinweise unter "So geht es": Einrichten, Bewegen, häufigster Fehler. Quellen und wie gut jede Übung belegt ist stehen in [ausfuehrung.md](ausfuehrung.md). Neue oder geänderte Hinweise dort eintragen.
-- Was nur eine Kleinigkeit ändert (Pause, Halten, Zusatzgewicht, Griffbreite), bleibt Text unter "Kleine Abwandlungen"
+- Was nur eine Kleinigkeit ändert (Halten, Griffbreite), bleibt Text unter "Kleine Abwandlungen"
+- Jeder der 39 Muskeln hat mindestens zwei Steigerungen, bei denen er Hauptmuskel ist (28.12.2026). Sie stehen in der Ausführung unter "Steigerung", von leicht nach schwer, die aktuelle Übung ist markiert. `STEIG` und `STUFE` in `index.html`
+  - Gleiche Bewegung mit Last, Hilfe oder anderem Hebel (Cossack Squat mit Gewicht) ist eine Stufe derselben Übung: eigenes Bild (`Übung_stufe` in `posen.js`) und Anleitung, wo das Gewicht hinkommt. Eingetragen wird sie bei der Übung, damit der Verlauf zusammenbleibt
+  - Eine andere Bewegung (Pistol Squat) ist eine eigene Übung und lässt sich antippen
+  - Bei Muskeln, die vor allem mit Gewichten trainiert werden, ist die nächste Stufe eine schwerere Art derselben Übung (langsam ablassen, Pause). Sie nutzt ein vorhandenes Bild
+  - Wann es weitergeht, steht bei jeder der 225 Übungen, auch ohne eigene Stufen. Wiederholungen aus dem Zielbereich der Übung
 - Übungen filtern nach Gerät und ob schon trainiert, zusätzlich zu Suche und Gruppe. Sortieren: Meine zuerst (Standard), Zuletzt gemacht, Lange nicht gemacht, Am häufigsten, Name. Die Sortierung bleibt gespeichert, Filter gelten bis zur nächsten Auswahl. Eigene Übungen können ein Gerät bekommen
 
 ## Einstellungen und Sprache

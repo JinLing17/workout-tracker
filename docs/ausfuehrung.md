@@ -72,6 +72,18 @@ Die Bilder aller 225 Übungen wurden mit den Hinweisen verglichen, nach Augenma�
 - Superman: nur wenige Zentimeter hoch
 - Medizinball-Slam seitlich: Ball neben dem Fuß
 
+## Steigerungen
+
+- Wann steigern: ACSM empfiehlt 2 bis 10 % mehr Last, sobald 1 bis 2 Wiederholungen mehr als geplant gelingen ([Positionspapier 2009](https://pubmed.ncbi.nlm.nih.gov/19204579/), inzwischen durch ein [neueres](https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823) ersetzt, dieses nur im Überblick gelesen)
+- Mehr Wiederholungen oder mehr Last: für den Muskelaufbau über 8 Wochen etwa gleich gut ([Plotkin 2022](https://pubmed.ncbi.nlm.nih.gov/36199287/))
+- Langsam ablassen macht eine Übung schwerer, aber nicht nachweislich besser: Wiederholungen von 0,5 bis 8 s bauen ähnlich viel Muskel auf ([Schoenfeld 2015](https://pubmed.ncbi.nlm.nih.gov/25601394/))
+- Halbe Wiederholungen in der Dehnung: etwa so gut wie ganze ([Wolf 2025](https://peerj.com/articles/18904)). Dort zitiert: nach dem letzten ganzen Versuch angehängt wohl etwas mehr Zuwachs. Für Seitheben gibt es keine eigene Studie, das ist übertragen
+- Copenhagen Plank: erst auf dem Knie, dann auf dem Fuß ([Polglass 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6797385), [Universität Calgary](https://ucalgary.ca/shred-injuries/all-sports/ice-hockey/copenhagen-hip-adduction-knee-supported))
+- Nordic Curl: Stufen zum Erleichtern sind üblich ([Fallbericht 2023](https://nata.kglmeridian.com/view/journals/attr/58/4/article-p329.xml)), eine belegte Schwelle für den nächsten Schritt fand sich nicht
+- Cossack Squat: Festhalten, ohne Gewicht, Gewicht vor der Brust ([BarBend](https://barbend.com/cossack-squat/), [BoxLife](https://boxlifemagazine.com/cossack-squat-strength-mobility-progressions/)). Pistol Squat: Kiste immer niedriger, dann frei ([BarBend](https://barbend.com/pistol-squat-progression-for-beginners/)). Trainerwissen, keine Studien
+- Liegestütze mit Scheibe: zwischen die Schulterblätter, nicht auf den unteren Rücken ([MasterClass](https://www.masterclass.com/articles/weighted-push-ups-guide)). Quellen sind sich nicht einig
+- Alle übrigen Leitern (Reihenfolge und Anleitung) folgen allgemeinem Trainerwissen und wurden nicht einzeln belegt
+
 ## Offen
 
 - Niemand vom Fach (Physiotherapie, Training) hat die Texte gegengelesen.

@@ -341,5 +341,31 @@ zeig('klimmneu ruderring','Hängen|Hochziehen|Oben|Ablassen','amba');zeig('thrus
 zeig('ausfallg','Links|Durchziehen|Rechts','acb');zeig('zottman','Start|Oben|Drehen|Ablassen','abcd');zeig('bicycle russian','Rechts|Links','ab');zeig('hollowrock','Hinten|Vorn','ab');
 zeig('cleanh','Start|Strecken|Auffangen','adb');zeig('jerk','Start|Einknicken|Auffangen|Stehen','cabd');zeig('swing1','Hinten|Hüfte strecken|Oben|Zurück','amba');zeig('swingus','Hinten|Hüfte strecken|Schulterhöhe|Über Kopf','amcb');
 zeig('boxsitz','Sitzen|Flug|Landen|Aufrichten','acbd');zeig('box1','Absprung|Flug|Landen|Aufrichten','acbd');zeig('slams','Über Kopf|Boden','ab');zeig('rotwurf','Ausholen|Werfen','ab');
+/* ---------- Stufen einer Steigerung ---------- Übung_stufe: ein Bild (a) für die Steigerung in der Ausführung, gleiche Übung mit Last, Hilfe oder anderem Hebel */
+{const UMARMT={...GEKREUZT,oa:[-.22,-1,.60],ua:[-1,.62,.12],R:{...GEKREUZT.R,oa:[-.22,-1,.76],ua:[-1,.62,.22]}},an=(T,teil,v)=>T.add(T.q[teil],T.app(T.R[teil],v)),aufBrust=(v,r)=>T=>T.scheibe(an(T,'brust',v),T.app(T.R.brust,[0,0,1]),r),
+  gurt=(ab,vor)=>T=>{const c=T.add(T.q.becken,[0,-ab,vor]);T.beide(s=>T.seil(an(T,'becken',[.13*s,.06,.06]),T.add(c,[0,.12,0])));T.scheibe(c,[0,0,1],.13)},
+  pfosten=(x,z,h=1.6)=>T=>{T.stab([x,0,z],[x,h,z],.025);T.quader([x,.02,z],[.18,.02,.18])},st=(id,o,a)=>({...P[id],zeig:null,b:undefined,m:undefined,c:undefined,d:undefined,...o,a});
+ const kette=(id,ph,mehr,o={},a={})=>st(id,{...o,ger:[...(o.ger||P[id].ger||[]),...mehr]},{...P[id][ph],...a});
+ P.cossack_fest=st('cossack',{hand:'st',cam:[30,8],ger:[pfosten(.32,.50)]},{...P.cossack.b,L:{...P.cossack.b.L,g:[.32,1.02,.50],e:[1,-1,0]},R:{...P.cossack.b.R,g:[-.32,.92,.50],e:[1,-1,0]}});
+ P.cossack_last=st('cossack',{hand:'st',ger:[khSenk(0)]},{...P.cossack.b,L:{...P.cossack.b.L,g:[.375,.76,.24],e:[.3,-1,-.1]},R:{...P.cossack.b.R,g:[-.265,.76,.24],e:[.3,-1,-.1]}});
+ P.liege_last=kette('liege','a',[aufBrust([0,.10,-.105],.16)]);
+ P.dip_last=kette('dip','a',[gurt(.50,.12)],{cam:[20,8]});
+ P.klimm_last=kette('klimm','a',[gurt(.50,.14)],{cam:[78,4]});
+ P.hang_last=kette('hang','a',[gurt(.50,.14)],{cam:[78,4]});
+ P.invrow_knie=st('invrow',{},{h:[.33,.02],n:-80,k:6,f:[.12,.075,.50],kn:[.1,1,0],g:[.36,.98,-.36],e:[1,-.4,.2]});
+ P.invrow_hoch=st('invrow',{ger:[P.invrow.ger[0],kiste(.86,.42)]},{h:[.52,.05],n:-88,k:6,f:[.09,.51,.86],kn:[0,1,0],fp:-20,g:[.36,1.08,-.42],e:[1,-.4,.2]});
+ P.pistol_box=st('pistol',{ger:[kiste(-.44,.40,.2)]},{...P.pistol.b,h:[.50,-.36],n:30,L:{f:[.07,.075,0],kn:[.2,0,1]},R:{f:[.08,.24,.42],kn:[0,1,.2],am:1}});
+ P.pistol_last=st('pistol',{offen:0,hand:'st',ger:[khSenk(0)]},{...P.pistol.b,oa:undefined,ua:undefined,g:[.055,.67,.35],e:[.4,-1,-.1]});
+ P.nordic_band=kette('nordic','b',[pfosten(0,-1.05,1.75),T=>T.beide(s=>{const v=an(T,'brust',[.15*s,.12,.10]),h=an(T,'brust',[.15*s,.12,-.12]);band(T,v,h);band(T,h,[0,1.65,-1.05]);if(s>0)band(T,v,an(T,'brust',[-.15,.12,.10]))})]);
+ P.hyper_last=kette('hyper','b',[aufBrust([0,.05,.165],.15)],{cam:[70,8]},UMARMT);
+ P.sissy_last=st('sissy',{cam:[12,8],ger:[...P.sissy.ger,aufBrust([-.03,.06,.172],.14)]},{...P.sissy.b,R:{rel:1,oa:[.05,-1,.60],ua:[-1,.32,.38],hf:[-1,.25,-.15],hq:[-.2,-1,0]}});
+ P.tibsitz_last=st('tibsitz',{ger:[sitz([.78,0],0,0),T=>{const f=T.lerp(T.q.fussL,T.q.zehenL,.75),c=T.add(f,[0,-.17,.01]);T.kugel(c,.085);T.beide(s=>{T.stab(T.add(c,[.035*s,.05,0]),T.add(f,[.062*s,.0,0]),.013,T.GUMMI);T.stab(T.add(f,[.062*s,0,0]),T.add(f,[.045*s,.05,0]),.013,T.GUMMI)});T.stab(T.add(f,[-.05,.05,0]),T.add(f,[.05,.05,0]),.013,T.GUMMI)}]},{...P.tibsitz.a,h:[.78,0],f:[.13,.37,.40],fp:-14,g:[.15,.89,.22]});
+ P.slraussen_last=kette('slraussen','b',[T=>{const d=T.nrm(T.sub(T.q.usL,T.q.fussL));T.stab(T.add(T.q.fussL,d,.035),T.add(T.q.fussL,d,.115),.056,T.GUMMI)}]);
+ P.scappush_hoch=st('scappush',{ger:[kiste(-.92,.40,.24,.3)]},kipp(P.scappush.b,-19.4,.40));
+ P.seitst_knie=st('seitst',{},{...P.seitst.a,h:[.27,0],n:62,L:{...P.seitst.a.L,f:[.34,.06,-.54],kn:[-1,-.6,-1]},R:{...P.seitst.a.R,f:[-.34,.16,-.54],kn:[1,-.4,-1]}});
+ P.seitst_bein=st('seitst',{},{...P.seitst.a,R:{...P.seitst.a.R,f:[0,.70,-.76],kn:[1,0,0],fk:0,am:1}});
+ P.crunchball_last=kette('crunchball','b',[aufBrust([0,.05,.165],.15)],{},UMARMT);
+ P.copen_knie=st('copen',{ger:[matte(-.60,.75),bankquer(-.44,.40,.35)]},{...P.copen.a,R:{...P.copen.a.R,f:[-.34,.50,-.56],kn:[1,0,-1]}});
+ P.lsit_knie=st('lsit',{},{...P.lsit.a,f:[.06,.30,.34],kn:[0,1,.6],fp:35});}
 for(const p of Object.values(P))p.zeig??=p.b?[['a','Start'],['b','Ende']]:[['a','']];
 })();

@@ -17,7 +17,7 @@ bss | Bulgarian Split Squat | Rear foot on the bench, whole front foot stays on 
 presse | Leg Press | Feet about shoulder width in the middle of the platform, heels stay down / Go as deep as your pelvis stays on the pad / Knees follow your toes, do not lock them out hard at the top | Feet high or low
 curl | Biceps Curl | Elbows stay beside your body, turn your palms up / Straighten your arms fully at the bottom / Lower slowly, do not swing from your back / Enter the weight of one dumbbell | 
 triz | Triceps Pushdown | Elbows at your sides, upper arms stay still / Straighten your arms fully at the bottom / Return slowly until your forearms are above horizontal / Add an overhead exercise for the long head | 
-hang | Dead Hang | Grip about shoulder width, thumbs around the bar / Let your shoulders stretch under control, without pain / Keep breathing calmly, do not swing / Enter added weight with plus, assistance with minus | With added weight
+hang | Dead Hang | Grip about shoulder width, thumbs around the bar / Let your shoulders stretch under control, without pain / Keep breathing calmly, do not swing / Enter added weight with plus, assistance with minus | 
 hocke | Deep Squat Hold | Feet about shoulder width, heels stay on the floor / Chest up, push your knees gently outwards / If your heels lift, put something flat under them or hold on to something | With a weight in front of the chest / Heels elevated
 hueft | Hip Flexor Stretch | Half-kneel with something soft under your back knee / Tuck your pelvis and squeeze the glute of the back leg / Only then shift your pelvis forward, do not arch your back | With added weight
 plank | Plank | Elbows under your shoulders, body in one line / Tuck your pelvis slightly, squeeze glutes and abs hard / Keep breathing, stop when your hips sag / More tension beats a longer hold | With added weight
@@ -36,7 +36,7 @@ dipm | Dip Machine | Keep your shoulders down, back on the pad / Almost straight
 liege | Push-up | Hands slightly wider than your shoulders / Keep a straight line from head to heels / Elbows about 45 degrees to your body / Lower your chest to just above the floor, push the floor away at the top | 
 liegegr | Push-up on Handles | Wrists straight, grip the handles firmly / Lower your chest below your hands, only as far as your shoulders allow / Keep your body in a straight line | Handles close / Feet elevated
 chin | Chin-up | Grip at shoulder width, palms facing you / From a controlled hang, pull your shoulder blades down first / Chin over the bar, then lower slowly all the way / Enter assistance as negative weight | Close / Pause at the top
-invrow | Inverted Row | Keep your body straight from head to heels, squeeze your glutes / Pull your chest to the bar, shoulder blades together / Straighten your arms fully at the bottom / More upright makes it easier | Feet elevated / Knees bent
+invrow | Inverted Row | Keep your body straight from head to heels, squeeze your glutes / Pull your chest to the bar, shoulder blades together / Straighten your arms fully at the bottom / More upright makes it easier | 
 klimmband | Band-Assisted Pull-up | Place the band securely under your foot or knee, a thicker band helps more / Start from a controlled hang, shoulder blades down first / Lower slowly, do not bounce out of the band | Thinner band / Underhand grip
 latm | Lat Pulldown Machine | Thighs firmly under the pad / Pull the handles beside your shoulders, elbows down / Let your arms straighten fully at the top | Single arm / Underhand grip
 latein | Single-Arm Lat Pulldown | Let your shoulder and arm lengthen at the top / Pull your elbow to your hip / Do not tilt or twist your torso | Kneeling / Neutral grip
@@ -46,7 +46,7 @@ tbar | T-Bar Row | Hinge at the hips, brace, keep your back stable / Pull the ha
 brustrud | Chest-Supported Row | Chest stays on the pad, this takes load off your lower back / Drive your elbows back, hold briefly / Let your arms and shoulder blades lengthen at the bottom / Enter the weight of one dumbbell | Wide grip
 latdr | Straight-Arm Pulldown | Lean forward slightly, keep your arms almost straight / Pull from your shoulders in an arc to your thighs / Go into the stretch at the top, do not flare your ribs | With rope / Single arm
 shrug | Shrug | Use a slightly wide grip so your arms are a little away from your body / Pull your shoulders straight up, do not roll them / Hold briefly at the top, lower slowly all the way | Trap bar
-hyper | Back Extension | Pad just below your hip bones so your hips can bend freely / Raise to a straight line, do not overextend / Squeeze your glutes at the top, lower slowly | With weight / Single leg
+hyper | Back Extension | Pad just below your hip bones so your hips can bend freely / Raise to a straight line, do not overextend / Squeeze your glutes at the top, lower slowly | Single leg
 front | Front Squat | Bar rests on your front shoulders, keep your elbows high / Keep your torso as upright as possible / Knees may travel past your toes, heels stay on the floor | Crossed arms / With straps
 goblet | Goblet Squat | Hold the weight close to your chest / Lower between your knees, elbows pass inside them / Whole foot stays on the floor, chest up | Pause at the bottom / Heels elevated
 hack | Hack Squat | Feet in the middle of the platform, heels stay down / Back and pelvis stay on the pad / Go deep under control, knees follow your toes | Narrow stance / Feet low
@@ -61,9 +61,9 @@ wadest | Standing Calf Raise | Balls of your feet on the edge, knees stay straig
 wadesi | Seated Calf Raise | Balls of your feet on the edge, pad just above your knees / Lower your heels slowly into the stretch / Mainly trains the soleus, add a standing version for the gastrocnemius | Single leg
 addukt | Hip Adduction Machine | Choose a starting width that stretches but does not hurt / Press your legs together slowly, pelvis stays in the seat / Return under control into the stretch | 
 abdukt | Hip Abduction Machine | Back on the pad, feet relaxed / Push your knees outwards, keep your pelvis still / Hold briefly at the outside, return slowly | Leaning forward
-nordic | Nordic Curl | Anchor your feet firmly, something soft under your knees / Stay straight from head to knees, glutes tight / Lower as slowly as possible, catch yourself with your hands / Start with few reps, it makes you very sore | Band assisted / Lowering only
-pistol | Pistol Squat | Whole foot stays on the floor, knee follows your toes / Reach your arms forward as a counterweight / To start, sit down onto a bench or hold on to something | To a box / Holding on
-cossack | Cossack Squat | Wide stance, shift your weight onto one leg, the other stays straight / Heel of the bent leg stays down, knee follows your toes / Only as deep as you stay stable | Holding on / With kettlebell
+nordic | Nordic Curl | Anchor your feet firmly, something soft under your knees / Stay straight from head to knees, glutes tight / Lower as slowly as possible, catch yourself with your hands / Start with few reps, it makes you very sore | Lowering only
+pistol | Pistol Squat | Whole foot stays on the floor, knee follows your toes / Reach your arms forward as a counterweight / To start, sit down onto a bench or hold on to something | Holding on
+cossack | Cossack Squat | Wide stance, shift your weight onto one leg, the other stays straight / Heel of the bent leg stays down, knee follows your toes / Only as deep as you stay stable | 
 knieheb | Standing Knee Raise | Stand tall, hold on to something if needed / Pull your knee above hip height, hold briefly / Do not lean back, lower slowly | With band / With weight on the foot
 wandsitz | Wall Sit | Back flat against the wall, thighs about horizontal / Knees over your feet, heels stay on the floor / Higher is easier and kinder to sensitive knees | Single leg / With weight
 sumo | Sumo Deadlift | Wide stance, toes out, hands inside your legs / Push your knees in the direction of your toes, bring your hips close to the bar / Build tension, then push the floor away / Keep the back position you started with | Semi-sumo / With pause
@@ -98,11 +98,11 @@ situp | Decline Sit-up | Hook your feet in firmly, start easy / Keep your torso 
 negcrunch | Decline Crunch | Curl up vertebra by vertebra, ribs to pelvis / Lower back stays down / Lower slowly, do not pull on your head | With plate / Steeper bench
 crunchm | Crunch Machine | Set the seat so the pivot is level with your lower ribs / Curl from your abs, do not pull with your arms / Return slowly until your abs are stretched | Diagonal for the obliques
 kabelcr | Cable Crunch | Kneel and hold the rope beside your head / Hips stay still, your torso curls, ribs to pelvis / Return slowly, do not pull with your arms | Standing / Diagonal
-seitst | Side Plank | Elbow under your shoulder / Hips up, body in one line from head to feet / Push your shoulder away from your ear, keep breathing / Easier: knees on the floor | Knees on the floor / Top leg raised
+seitst | Side Plank | Elbow under your shoulder / Hips up, body in one line from head to feet / Push your shoulder away from your ear, keep breathing / Easier: knees on the floor | 
 hollow | Hollow Hold | Lower back stays pressed into the floor / Shoulders and legs only as low as you can keep that / Keep breathing, easier with bent knees | Knees bent
 abwheel | Ab Wheel | Kneel, tuck your pelvis slightly, tighten abs and glutes / Roll only as far as your back does not arch / Pull back with straight arms, practise in front of a wall at first | Shorter range / From standing
 pallof | Pallof Press | Stand side-on to the cable, handle at chest height, knees slightly bent / Press straight forward, your torso does not turn / Hold briefly with straight arms, keep breathing | Kneeling / With band
-lsit | L-Sit | Arms straight, push your shoulders down / Lift your pelvis slightly, legs horizontal in front of you / Easier: tuck your knees or extend only one leg | Knees tucked / Single leg / On the floor
+lsit | L-Sit | Arms straight, push your shoulders down / Lift your pelvis slightly, legs horizontal in front of you / Easier: tuck your knees or extend only one leg | Single leg / On the floor
 farmer | Farmer’s Walk | Pick up the weights with your legs and a flat back / Walk tall, ribs over your pelvis, short steps / Grip hard, set the weights down before your grip fails / Enter the weight of one hand | Trap bar
 hang1 | Single-Arm Dead Hang | Master the two-arm hang first / Keep your shoulder slightly active, do not sink into the joint / Stop right away if it hurts / Enter assistance as minus | Foot assisted / With band
 vorbeuge | Forward Fold Hold | Bend from your hips, knees may be slightly bent / Only until you feel a clear stretch in your hamstrings / Breathe calmly, do not bounce | Single leg / With weight
@@ -655,6 +655,64 @@ Absprung = Take-off
 Flug = Flight
 Landen = Landing
 Einstellungen = Settings
+Steigerung = Progression
+Diese Übung = This exercise
+Erst länger, dann schneller. Immer nur eins davon auf einmal steigern. = Go longer first, then faster. Only increase one of them at a time.
+Höher oder weiter springen statt mehr Wiederholungen. Aufhören, sobald die Sprünge schlechter werden. = Jump higher or further instead of doing more reps. Stop as soon as your jumps get worse.
+Wenn du in allen Sätzen {} s sauber hältst, nimm etwas Gewicht dazu oder geh eine Stufe weiter. Danach reichen wieder {} s. = Once you can hold {} s cleanly in every set, add a little weight or move up a step. After that, {} s is enough again.
+Wenn du in allen Sätzen {} saubere Wiederholungen schaffst und noch 1 bis 2 mehr gingen, nimm etwas mehr Gewicht oder geh eine Stufe weiter. Danach reichen wieder {}. = Once you manage {} clean reps in every set and could still do 1 to 2 more, add a little weight or move up a step. After that, {} is enough again.
+Mit Gewicht = With weight
+Hantelscheibe zwischen die Schulterblätter legen lassen, nicht auf den unteren Rücken. Eine Gewichtsweste geht auch. = Have someone place a plate between your shoulder blades, not on your lower back. A weight vest works too.
+Scheibe an einen Dipgürtel hängen, sie bleibt vorn zwischen den Beinen. Klein anfangen und nicht tiefer gehen als ohne Gewicht. = Hang a plate from a dip belt so it stays in front between your legs. Start light and do not go deeper than without weight.
+Pause unten = Pause at the bottom
+Unten in der Dehnung 2 Sekunden stillhalten, Spannung behalten, dann ohne Schwung hochdrücken. = Hold still for 2 seconds in the stretch, stay tight, then press up without bouncing.
+Scheibe an einen Dipgürtel hängen oder eine Kurzhantel zwischen die Füße klemmen. Weiter ganz aushängen und bis über die Stange ziehen. = Hang a plate from a dip belt or hold a dumbbell between your feet. Keep using the full hang and pull your chin over the bar.
+Knie gebeugt = Knees bent
+Füße näher ans Gesäß stellen, Knie gebeugt. Eine höhere Stange macht es noch leichter. = Bring your feet closer to your hips with bent knees. A higher bar makes it easier still.
+Füße erhöht = Feet elevated
+Fersen auf eine Bank oder Kiste legen, der Körper bleibt eine gerade Linie. Danach mit Gewichtsweste. = Put your heels on a bench or box and keep your body in a straight line. After that, add a weight vest.
+Hantelscheibe mit verschränkten Armen vor der Brust halten. Oben nur bis zur geraden Linie, nicht ins Hohlkreuz. = Hug a plate to your chest with crossed arms. Only come up to a straight line, do not arch your back.
+Scheibe an einen Dipgürtel hängen. Erst danach einarmig, am Anfang mit der anderen Hand helfen. = Hang a plate from a dip belt. Move on to one arm only after that, and help with the other hand at first.
+Oben halten = Hold at the top
+Arme oben 2 Sekunden halten, Schultern bleiben weg von den Ohren. Gewicht dafür verringern. = Hold your arms at the top for 2 seconds, keep your shoulders away from your ears. Use less weight for this.
+Schultern oben 2 bis 3 Sekunden halten, dann langsam ganz ablassen. = Hold your shoulders at the top for 2 to 3 seconds, then lower slowly all the way.
+Auf Schulterhöhe 2 Sekunden halten, ohne die Schultern hochzuziehen. Gewicht dafür verringern. = Hold at shoulder height for 2 seconds without shrugging. Use less weight for this.
+Halbe Wiederholungen anhängen = Add half reps
+Wenn keine ganze Wiederholung mehr geht, noch einige halbe in der unteren Hälfte machen. Nur im letzten Satz. = When you cannot do another full rep, add a few half reps in the lower half. Last set only.
+Arme oben 2 Sekunden halten, der Rücken bleibt still. Gewicht dafür verringern. = Hold your arms at the top for 2 seconds and keep your back still. Use less weight for this.
+Langsam zurück = Slow return
+Den Arm in 3 bis 4 Sekunden zurücklassen, der Ellbogen bleibt am Körper. Gewicht erst danach erhöhen. = Take 3 to 4 seconds to let your arm return, elbow stays at your side. Only then add weight.
+Füße auf eine Kiste, dadurch liegt mehr Gewicht auf den Schultern. Arme bleiben gestreckt, nur die Schulterblätter bewegen sich. = Put your feet on a box so your shoulders carry more weight. Arms stay straight, only your shoulder blades move.
+Langsam ablassen = Slow lowering
+In 3 bis 4 Sekunden ablassen, bis die Arme ganz gestreckt sind. Oberarme bleiben hinten. = Take 3 to 4 seconds to lower until your arms are fully straight. Upper arms stay back.
+In 3 bis 4 Sekunden ablassen, unten nicht in die Streckung fallen lassen. = Take 3 to 4 seconds to lower, do not drop into the bottom position.
+In 3 bis 4 Sekunden ablassen, die Handgelenke bleiben gerade. = Take 3 to 4 seconds to lower and keep your wrists straight.
+Unten in der Dehnung 2 Sekunden halten, die Ellbogen zeigen weiter nach oben. = Hold the stretch at the bottom for 2 seconds, elbows keep pointing up.
+Den Handrücken in 3 bis 4 Sekunden sinken lassen, beim Heben darf die andere Hand helfen. = Take 3 to 4 seconds to lower the back of your hand, the other hand may help on the way up.
+Mit Festhalten = Holding on
+An einem Pfosten oder Türrahmen festhalten. Die Hände sichern nur das Gleichgewicht, sie ziehen dich nicht hoch. = Hold on to a post or door frame. Your hands are only there for balance, they do not pull you up.
+Kurzhantel oder Kettlebell mit beiden Händen eng vor der Brust halten, Ellbogen nach unten. Leicht anfangen, das Gewicht hilft beim Gleichgewicht und der Oberkörper bleibt aufrechter. = Hold a dumbbell or kettlebell close to your chest with both hands, elbows down. Start light. The weight helps you balance and stay more upright.
+Auf die Kiste = To a box
+Langsam auf eine Kiste setzen und mit einem Bein wieder aufstehen. Die Kiste nach und nach niedriger wählen. = Sit down slowly onto a box and stand up again on one leg. Use a lower box over time.
+Kurzhantel oder Kettlebell mit beiden Händen eng vor der Brust halten. Erst wenn die Ferse unten sicher am Boden bleibt. = Hold a dumbbell or kettlebell close to your chest with both hands. Only once your heel stays safely on the floor at the bottom.
+Hantelscheibe mit einer Hand vor die Brust drücken, mit der anderen festhalten. Nur, wenn die Knie dabei schmerzfrei sind. = Press a plate to your chest with one hand and hold on with the other. Only if your knees stay pain-free.
+Mit Bandhilfe = Band-assisted
+Band hinter dir hoch befestigen und vor der Brust herumführen, es trägt dich unten am meisten. Mit der Zeit ein dünneres Band nehmen. = Fix a band high up behind you and loop it around your chest, it helps most at the bottom. Use a thinner band over time.
+Auf dem Knie = On the knee
+Das obere Knie statt des Fußes auf die Bank legen. Der kürzere Hebel macht es deutlich leichter. = Rest your top knee on the bench instead of your foot. The shorter lever makes it much easier.
+Leichte Gewichtsmanschette ans Fußgelenk. Das Knie bleibt gestreckt und der Fuß nach außen gedreht. = Use a light ankle weight. Keep your knee straight and your foot turned out.
+Unten in der Dehnung 2 Sekunden halten, dann ohne Schwung hoch. Am Ende noch halbe Wiederholungen unten anhängen. = Hold the stretch at the bottom for 2 seconds, then rise without bouncing. Finish with a few half reps at the bottom.
+Erhöht sitzen und eine leichte Kettlebell über den Fußrücken hängen, am besten mit Schuhen. Eine Seite nach der anderen. = Sit on something high and hang a light kettlebell over the top of your foot, preferably with shoes on. One side at a time.
+Hantelscheibe mit verschränkten Armen vor der Brust halten. Der untere Rücken bleibt am Ball. = Hug a plate to your chest with crossed arms. Your lower back stays on the ball.
+Knie angezogen = Knees tucked
+Knie zur Brust ziehen und halten. Dann erst ein Bein strecken, später beide. = Pull your knees to your chest and hold. Then straighten one leg, later both.
+Auf den Knien = On your knees
+Knie beugen und auf dem unteren Knie abstützen. Schulter, Hüfte und Knie bilden eine Linie. = Bend your knees and rest on the lower knee. Shoulder, hip and knee form a line.
+Oberes Bein angehoben = Top leg raised
+Oberes Bein gestreckt anheben und oben halten, das Becken sinkt dabei nicht ab. = Raise your top leg with the knee straight and hold it there, do not let your hips drop.
+Erst länger halten, dann etwas weiter in die Dehnung gehen. Sie darf ziehen, aber nicht wehtun. = Hold it longer first, then go a little further into the stretch. It may pull, but it must not hurt.
+Wenn du in allen Sätzen {} s sauber hältst, nimm etwas Gewicht dazu. Danach reichen wieder {} s. = Once you can hold {} s cleanly in every set, add a little weight. After that, {} s is enough again.
+Wenn du in allen Sätzen {} saubere Wiederholungen schaffst und noch 1 bis 2 mehr gingen, nimm etwas mehr Gewicht. Danach reichen wieder {}. = Once you manage {} clean reps in every set and could still do 1 to 2 more, add a little weight. After that, {} is enough again.
 Sprache = Language
 Willkommen = Welcome
 Über dich = About you
