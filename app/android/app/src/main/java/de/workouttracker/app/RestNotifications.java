@@ -5,6 +5,7 @@ import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.media.AudioAttributes;
 import android.net.Uri;
 import android.util.Log;
@@ -23,12 +24,25 @@ final class RestNotifications {
 
     private RestNotifications() {}
 
+    /** Merkt sich Sprache und Glocke aus den Einstellungen der App, der Alarm kommt auch ohne laufende App. */
+    static void remember(Context context, boolean english, boolean bell) {
+        settings(context).edit().putBoolean("english", english).putBoolean("bell", bell).apply();
+    }
+
+    private static SharedPreferences settings(Context context) {
+        return context.getSharedPreferences("rest", Context.MODE_PRIVATE);
+    }
+
+    private static String text(Context context, String german, String english) {
+        return settings(context).getBoolean("english", false) ? english : german;
+    }
+
     static void showCountdown(Context context, long endAt) {
         NotificationManager manager = manager(context);
         manager.cancel(ALARM_ID);
         manager.notify(COUNTDOWN_ID, new NotificationCompat.Builder(context, COUNTDOWN)
             .setSmallIcon(R.drawable.ic_rest_timer)
-            .setContentTitle("Pause läuft")
+            .setContentTitle(text(context, "Pause läuft", "Resting"))
             .setWhen(endAt)
             .setShowWhen(true)
             .setUsesChronometer(true)
@@ -47,8 +61,9 @@ final class RestNotifications {
         manager.cancel(COUNTDOWN_ID);
         manager.notify(ALARM_ID, new NotificationCompat.Builder(context, ALARM)
             .setSmallIcon(R.drawable.ic_rest_timer)
-            .setContentTitle("Pause vorbei")
-            .setContentText("Weiter mit dem nächsten Satz")
+            .setContentTitle(text(context, "Pause vorbei", "Rest is over"))
+            .setContentText(text(context, "Weiter mit dem nächsten Satz", "On to the next set"))
+            .setSilent(!settings(context).getBoolean("bell", true))
             .setCategory(NotificationCompat.CATEGORY_ALARM)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
@@ -83,8 +98,8 @@ final class RestNotifications {
         NotificationManager manager = context.getSystemService(NotificationManager.class);
         manager.deleteNotificationChannel(OLD_ALARM);
         manager.createNotificationChannel(
-            new NotificationChannel(COUNTDOWN, "Laufende Pause", NotificationManager.IMPORTANCE_LOW));
-        NotificationChannel alarm = new NotificationChannel(ALARM, "Pause vorbei", NotificationManager.IMPORTANCE_HIGH);
+            new NotificationChannel(COUNTDOWN, text(context, "Laufende Pause", "Current rest"), NotificationManager.IMPORTANCE_LOW));
+        NotificationChannel alarm = new NotificationChannel(ALARM, text(context, "Pause vorbei", "Rest is over"), NotificationManager.IMPORTANCE_HIGH);
         alarm.setSound(Uri.parse("android.resource://" + context.getPackageName() + "/" + R.raw.rest_bell),
             new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM)
                 .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build());

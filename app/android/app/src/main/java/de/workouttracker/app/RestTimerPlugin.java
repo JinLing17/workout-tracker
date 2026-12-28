@@ -8,6 +8,7 @@ import android.content.Context;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.Log;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.PermissionState;
 import com.getcapacitor.Plugin;
@@ -57,6 +58,8 @@ public class RestTimerPlugin extends Plugin {
             return;
         }
         Context context = getContext();
+        boolean ticks = call.getBoolean("impuls", true);
+        RestNotifications.remember(context, call.getBoolean("englisch", false), call.getBoolean("glocke", true));
         stop(context);
         long now = System.currentTimeMillis();
         if (endAt - now > MIN_ALARM) {
@@ -65,7 +68,9 @@ public class RestTimerPlugin extends Plugin {
             handler.postDelayed(() -> RestNotifications.showAlarm(context), Math.max(0, endAt - now));
         }
         long tickAt = endAt - RestTicks.LEAD;
-        if (tickAt - now > MIN_ALARM) {
+        if (!ticks) {
+            Log.i("RestTimer", "Impulse aus");
+        } else if (tickAt - now > MIN_ALARM) {
             setAlarm(tickAt, RestNotifications.tickIntent(context, endAt));
         } else {
             // Erst kurz vorher starten: Bildschirm aus bricht eine laufende Vibration ab

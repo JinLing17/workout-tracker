@@ -84,7 +84,7 @@ Annahmen von Claude, nicht einzeln abgefragt:
 - Zusätzlich standardmäßig getrennt: Unterarmcurl, Seitheben, Frontheben, Vorgebeugtes Seitheben. Kurzhanteldrücken bleibt zusammen
 - Volumen zählt beide Seiten, Rekorde nehmen die stärkere Seite
 - Körpergewicht zählt beim Volumen mit (28.12.2026): Anteil je Übung mal Körpergewicht plus Last, Hilfe wird abgezogen. Klimmzug und Dips 100 %, Liegestütz 64 % (gemessen, Wurm u. a. 2010), die übrigen geschätzt nach den Anteilen der Körperteile (Tabelle `ANTEIL`). Nur die Last zählt bei Bandübungen, Y-T-W und eigenen Übungen. Halteübungen auf Zeit und Cardio haben kein Volumen. Es gilt das Körpergewicht vom Tag des Workouts, vor dem ersten Eintrag der erste. Ohne Eintrag zählt nur die Last, mit Hinweis statt geratenem Wert. Das geschätzte 1RM bei Klimmzug und Dips rechnet ebenso mit dem Gewicht vom Tag des Workouts und fehlt ohne Eintrag
-- Körper & Daten: Körpergewicht und Größe mit Diagramm und Liste aller Einträge. Antippen ändert Datum und Wert oder löscht, "Anderer Tag" trägt nach. Je Tag ein Eintrag, Ersetzen und Löschen lassen sich rückgängig machen
+- Verlauf, Körper: Körpergewicht und Größe mit Diagramm und Liste aller Einträge. Antippen ändert Datum und Wert oder löscht, "Anderer Tag" trägt nach. Je Tag ein Eintrag, Ersetzen und Löschen lassen sich rückgängig machen
 - "Scottcurl" heißt jetzt "Preacher Curl" (Suche nach "Scott" findet ihn weiter), dazu neu "Preacher Curl mit SZ-Stange"
 
 ## Umbau Übungsdetails (Vorbild Hevy)
@@ -108,14 +108,14 @@ Beschlossen am 27.12.2026, **umgesetzt** am 27.12.2026 (Branch `uebungsdetails`)
 - Hauptmuskeln groß und gefüllt, unterstützende klein und nur umrandet, in getrennten Blöcken
 - Alle Diagramme (Verlauf, je Übung, Körpergewicht) zeigen den Durchschnitt je Zeitraum: Einzeln, Woche (Standard, ab Montag) oder Monat. Die Wahl gilt überall und bleibt gespeichert. Angezeigt werden die letzten 30 Punkte. Rekorde und die Workout-Karten zeigen weiter einzelne Werte
 - Bereich Training: unter dem Startknopf die letzten zehn Workouts, "Weitere anzeigen" lädt je 20 nach, wie im Verlauf
-- Bereich Verlauf: Diagramm oben (Volumen, Sätze oder Dauer), darunter alle Workouts. Kalender sowie Körper & Daten haben eigene Reiter
+- Bereich Verlauf: Diagramm oben (Volumen, Sätze oder Dauer), darunter alle Workouts. Kalender und Körper haben eigene Reiter
 - Nach dem Beenden: Zusammenfassung mit Dauer, Volumen, Sätzen, Rekorden (mit altem Wert), trainierten Muskeln und Übungen. Dieselbe Ansicht öffnet sich später aus dem Verlauf
 - Bilder der Übungen und Muskelkarte zeigen dieselbe Figur, Vorbild ist Strong (`docs/referenz/strong-*.png`): eine durchgehende helle Haut, unter der die Muskeln leicht sichtbar sind, kurzes dunkles Haar. Ohne Hose, damit Gesäß, Hüftbeuger, Adduktoren und untere Bauchmuskeln zu sehen sind; der Schritt ist glatt wie bei einer Puppe. In den Übungsbildern Hauptmuskeln orange, Hilfsmuskeln blassrot, Hintergrund immer weiß.
 - Muskelkarte (Übung, laufendes Workout, Zusammenfassung, Verlauf): die Figur von vorn und hinten. Die App färbt die Muskeln selbst ein. Antippen nennt den Namen und umrandet genau diesen Muskel (vorn und hinten, beide Seiten), kein Kasten um das ganze Bild. Dazu passende Einträge auf derselben Seite werden mit umrandet: Muskelnamen, Zeilen der Satzliste und die Übungen eines gespeicherten Workouts. Nochmal oder daneben tippen hebt die Auswahl auf
 - Trainierte Muskeln eines Workouts: Farbe und Balken folgen gleichmäßig den Sätzen, von fast weiß bis voll rot ab 8 Sätzen (vorher ab 5 und schon ein Satz kräftig, dadurch sah alles gleich aus). Unterstützende Sätze zählen halb, Aufwärmsätze nicht. Feste Skala, damit Workouts untereinander vergleichbar bleiben. Darunter die direkt trainierten Muskeln als Balken (kräftig = direkt, blass = unterstützend, "3 + 6"), nur unterstützende klein mit Anzahl. Dieselbe Ansicht im laufenden Workout und in der Zusammenfassung
 - Aufbau der Figur: Muskeln und Knochen aus Z-Anatomy (CC BY-SA 4.0, `modell/z-anatomy/`), kräftiger gemacht (`modell/kraeftig.py`, dort auch die Breite: 8 % schmaler als zuerst, der Hals auf die Breite des Kopfs gebracht, damit der Kopf zum Körper passt), darüber eine Haut gezogen (`modell/haut.py`). Kopf, Fäuste und Knochengewichte aus MakeHuman (CC0, `modell/mensch.py`). Verworfen: gezeichnete Muskelumrisse (wirkten wie Rüstungsplatten), aufgemalte Muskeln (flach), freiliegende Muskeln mit aufgesetztem Kopf (verstörend)
 - `python modell/bauen.py` erzeugt das Modell mit Fäusten, mit `HAND=offen` als Umgebungsvariable das mit flachen Händen (Liegestütz, Dehnen). `node modell/bilder.mjs` zeichnet daraus `prototype/bilder/` und `prototype/koerper.js` (beides nicht von Hand ändern). Stellungen und Geräte aller Übungen stehen in `modell/posen.js`. Die App selbst enthält kein 3D, nur die fertigen Bilder
-- Lizenz: Z-Anatomy und BodyParts3D müssen in der App genannt werden (Verlauf > Körper & Daten), die daraus erzeugte Figur steht unter derselben Lizenz. Bilder aus Strong und Hevy sind nur Stilmuster, nichts daraus wird übernommen
+- Lizenz: Z-Anatomy und BodyParts3D müssen in der App genannt werden (Einstellungen > Über die App), die daraus erzeugte Figur steht unter derselben Lizenz. Bilder aus Strong und Hevy sind nur Stilmuster, nichts daraus wird übernommen
 - Alle 124 Übungen haben Bilder der Figur, auch die kleinen Vorschaubilder. Halteübungen und Ausdauer (außer Rudergerät) haben ein Bild, kleine Übungen für ein Gelenk Start und Ende, die übrigen einen Ablauf aus drei oder vier Bildern (`zeig` am Ende von `modell/posen.js`). Übungen aus drei Teilen (`teile`) haben ein Bild je Teil. Neue Übung: Eintrag in `EX` und Stellung in `modell/posen.js`, dann `bilder.mjs`. Eigene Übungen zeigen den Anfangsbuchstaben oder mit `bild` die Bilder einer anderen Übung
 
 ## Technik
@@ -148,7 +148,7 @@ Beschlossen am 27.12.2026, **umgesetzt** am 27.12.2026 (Branch `uebungsdetails`)
 
 ## Import aus anderen Apps
 
-- Verlauf, Körper & Daten: CSV-Export aus Strong auswählen. Hevy und andere folgen
+- Einstellungen: CSV-Export aus Strong auswählen. Hevy und andere folgen
 - Alle Übungen aus der Datei werden übernommen, nichts fällt still weg. Bekannte Namen werden zugeordnet (`IMPN` in `prototype/index.html`), jede Zuordnung ist vor dem Speichern änderbar
 - Unklare Übungen stehen oben unter "Bitte entscheiden", erst nach allen Antworten lässt sich speichern. Unklar sind: Halten ohne Zeit, Dips mit mehr als 60 kg, negatives Gewicht, selbst benannte und unbekannte Übungen
 - Für jede Übung aus dem Export gibt es eine Übung mit Bildern, dafür kamen 20 dazu. Kabel, Maschine und einarmig bleiben getrennt, weil die Gewichte nicht vergleichbar sind
@@ -158,7 +158,7 @@ Beschlossen am 27.12.2026, **umgesetzt** am 27.12.2026 (Branch `uebungsdetails`)
 - Schon übernommene Workouts werden beim nächsten Mal übersprungen, die Zuordnung wird gemerkt. Die Beispieldaten fallen beim ersten Import weg
 - Übungen je Seite: Strong kennt nur einen Wert, er gilt für beide Seiten. Pausenzeiten kommen mit, wenn hier noch keine eingestellt ist. Notizen werden nicht übernommen
 - Exportdateien enthalten persönliche Daten und gehören nicht ins Git (`.gitignore`)
-- Export: Verlauf, Körper & Daten, "Export speichern" legt alles als JSON-Datei ab, den Ort wählt man im Dialog von Android. Die gewählten Zuordnungen stehen darin unter `impz`
+- Export: Einstellungen, "Export speichern" legt alles als JSON-Datei ab, den Ort wählt man im Dialog von Android. Die gewählten Zuordnungen stehen darin unter `impz`
 
 ## Ablaufbilder, Großansicht und Filter
 
@@ -170,3 +170,14 @@ Beschlossen und **umgesetzt** am 28.12.2026 (Branch `ablaufbilder`), im Browser 
 - In der Übung öffnet Tippen auf ein Bild die Großansicht: wischen blättert, doppelt tippen oder zwei Finger vergrößern. Bilder dafür 840 statt 560 Punkte breit
 - Muskelnamen unter der Muskelkarte sind antippbar und markieren den Muskel im Bild, das dabei ins Sichtfeld rollt. Gilt für Übungen und Workouts
 - Übungen filtern nach Gerät, Muskel (Hauptmuskel vor unterstützend) und ob schon trainiert, zusätzlich zu Suche und Gruppe. Sortieren: Meine zuerst (Standard), Zuletzt gemacht, Lange nicht gemacht, Am häufigsten, Name. Die Sortierung bleibt gespeichert, Filter gelten bis zur nächsten Auswahl. Eigene Übungen können ein Gerät bekommen
+
+## Einstellungen und Sprache
+
+Beschlossen und **umgesetzt** am 28.12.2026 (Branch `einstellungen`).
+
+- Reglersymbol oben rechts auf allen drei Hauptseiten öffnet die Einstellungen: Sprache, Aussehen (wie das Handy, hell, dunkel), Standardpause, Glocke, Impulse, Bildschirm anlassen, Daten (Export, leer anfangen, Beispieldaten), Import aus Strong, Quellen der Figur. Der Reiter "Körper & Daten" im Verlauf heißt dafür nur noch "Körper"
+- Sprachen: Deutsch (Standard, damit sich für niemanden ungefragt etwas ändert), Englisch oder wie das Handy. Andere Handysprachen als Deutsch ergeben dann Englisch
+- Alle Texte bleiben in `index.html` auf Deutsch. `prototype/en.js` enthält die Übersetzung: Übungen mit Tipps und Variationen je Zeile, sonstige Texte als "Deutsch = English" mit {} für wechselnde Teile. Ein Beobachter übersetzt alles, was auf die Seite kommt. Neuer Text braucht dort eine Zeile, sonst erscheint er auf Englisch weiter deutsch
+- Gespeichert wird immer dasselbe, unabhängig von der Sprache (Kennungen, deutsche Gruppennamen). Die Suche findet auf Englisch auch die deutschen Übungsnamen. Zahlen auf Englisch mit Punkt, Gewichte bleiben in kg
+- Die Benachrichtigungen der Pause folgen der Sprache der App. Ohne Glocke kommt die Benachrichtigung am Ende lautlos
+- "Leer anfangen" und "Beispieldaten laden" behalten die Einstellungen
