@@ -23,7 +23,7 @@ RUNDEN = 60  # Dicke der Hautschicht
 BILD, FEIN, DUNKEL = 2048, .42, .22  # Kantenlänge der Bilder, wie stark Fasern und Furchen durch die Haut scheinen
 KOPF = 1.06  # Größe des Kopfs gegenüber der Vorlage
 start = time.time(); sag = lambda *a: print(f'{time.time() - start:5.1f}s', *a, flush=True)
-D = np.load(Path(__file__).parent / 'z-anatomy' / 'figur.npz'); mp, mf, mi = haut.hals(D['mp'].astype(float)), D['mf'], D['mi']; spiegel = np.array([-1, 1, 1])
+D = np.load(Path(__file__).parent / 'z-anatomy' / 'figur.npz'); mp, mf, mi = haut.unterarm(haut.hals(D['mp'].astype(float))), D['mf'], D['mi']; spiegel = np.array([-1, 1, 1])
 ME = np.concatenate([mp, mp * spiegel]); MF = np.concatenate([mf, mf[:, ::-1] + len(mp)]); MI = np.concatenate([mi, mi]); w = haut.geschlossen(ME[MF].mean(1)) < .9; MF_, MI_ = MF[w], MI[w]
 tausch = np.array([KNOCHEN.index(k[:-1] + {'L': 'R', 'R': 'L'}[k[-1]]) if k[-1] in 'LR' else i for i, k in enumerate(KNOCHEN)])
 
@@ -32,6 +32,12 @@ def kopf_(p): return np.stack([p[..., 0] * KOPF, 1.4936 + (p[..., 1] - .72) * KO
 
 
 def rahmen(d, s): d = einh(d); s = einh(s - d * (s @ d)); return np.stack([d, s, np.cross(d, s)], 1)
+
+
+def fussgewicht(p):
+    """Fuß am Fußknochen, die Zehen ab dem Ballen am Zehenknochen: im Zehenstand knicken sie ab statt im Boden zu stecken"""
+    z = glocke((p[:, 2] - .070) / .035); w = np.zeros((len(p), len(KNOCHEN))); i = np.arange(len(p)); links = p[:, 0] > 0
+    w[i, np.where(links, KNOCHEN.index('fussL'), KNOCHEN.index('fussR'))] = 1 - z; w[i, np.where(links, KNOCHEN.index('zehenL'), KNOCHEN.index('zehenR'))] = z; return w
 
 
 def bauchmuskeln(code, Q):
@@ -51,11 +57,11 @@ def dicht():
     for s, m in (('L', 1), ('R', -1)):
         g = lambda k, e=0: kn[f'{k}.{s}'][e]
         spk = np.array([m, 1, 1]); f0, f1 = g('finger3-1') - g('wrist'), (M['hand'] - M['ellbogen']) * spk; q0 = g('finger5-1') - g('finger2-1'); R = rahmen(f1, np.array([0, 0, -1.])) @ rahmen(f0, q0).T; ziel = M['hand'] * spk
-        a = KNOCHEN.index('hand' + s); b = KNOCHEN.index('ua2' + s); w = (W[:, a] + W[:, b] > .6) & ((h.v - g('wrist')) @ einh(f0) > -.05); F = h.tri[w[h.tri].all(1)]; u, k = np.unique(F, return_inverse=True); p = (h.v[u] - g('wrist')) @ R.T + ziel
+        a = KNOCHEN.index('hand' + s); b = KNOCHEN.index('ua2' + s); w = (W[:, a] + W[:, b] > .6) & ((h.v - g('wrist')) @ einh(f0) > -.05); F = h.tri[w[h.tri].all(1)]; u, k = np.unique(F, return_inverse=True); p = haut.handgelenk((h.v[u] - g('wrist')) @ R.T + ziel)
         teile.append(('hand' + s, p, k.reshape(-1, 3), na[u] @ R.T, W[u], None)); gel['quer' + s] = R @ q0
-    u, k = np.unique(D['ff'], return_inverse=True); p, F = D['fp'][u].astype(float), k.reshape(-1, 3); fw = np.zeros((len(p), len(KNOCHEN))); fw[np.arange(len(p)), [KNOCHEN.index('fussL' if x > 0 else 'fussR') for x in p[:, 0]]] = 1; teile.append(('fuss', p, F, haut.normalen(p, F), fw, None))
+    u, k = np.unique(D['ff'], return_inverse=True); p, F = D['fp'][u].astype(float), k.reshape(-1, 3); fw = fussgewicht(p); teile.append(('fuss', p, F, haut.normalen(p, F), fw, None))
     koerper = [(haut.raender(p, haut.geschlossen(p), .10), F[haut.geschlossen(p)[F].min(1) > .02]) for _, p, F, *_ in teile]
-    v, f = haut.ziehhaut((ME, MF), (haut.hals(D['kp'].astype(float)), D['kf']), koerper); sag('Haut gezogen', len(f))
+    v, f = haut.ziehhaut((ME, MF), (haut.unterarm(haut.hals(D['kp'].astype(float))), D['kf']), koerper); sag('Haut gezogen', len(f))
     zk = [haut.geschlossen(p) > .02 for _, p, *_ in teile]; QP, QN = (np.concatenate([t[i][z] for t, z in zip(teile, zk)]) for i in (1, 3)); v, f = haut.anschmiegen(v, f, haut.geschlossen(v), QP, QN)
     u, k = np.unique(f, return_inverse=True); v, f = v[u], k.reshape(-1, 3)
     # Form: genau auf die Muskeln legen, schmale Spalten überbrücken, Hals beruhigen, Schritt glatt
@@ -80,7 +86,7 @@ def dicht():
     li = (h.v[:, 0] > -.001) & (h.gilt > .3); flagge = lambda x, y, a: a * .12 * glocke((1.36 - y) / .05); QO = np.concatenate([h.ORT[li, :3], teile[0][1], teile[1][1], teile[3][1]]); QW = np.concatenate([W[li], *(teile[i][4] for i in (0, 1, 3))]); QA = np.concatenate([h.ORT[li, 6], np.zeros(len(teile[0][1])), np.ones(len(teile[1][1])), np.zeros(len(teile[3][1]))])
     o = QO[:, 0] > -.001; baum = cKDTree(np.concatenate([QO, flagge(*QO.T[:2], QA)[:, None]], 1)[o]); QW = QW[o]; a = np.abs(v[:, 0]); arm = glocke((a - np.interp(v[:, 1], [.70, 1.06, 1.25, 1.33], [.198, .168, .158, .150])) / .006 + .5)
     d, k = baum.query(np.concatenate([a[:, None], v[:, 1:], flagge(a, v[:, 1], arm)[:, None]], 1), 12, workers=-1); g = 1 / (d + .004) ** 2; g /= g.sum(1, keepdims=True); VW = (QW[k] * g[..., None]).sum(1); VW[v[:, 0] < 0] = VW[v[:, 0] < 0][:, tausch]
-    fs = glocke((.125 - v[:, 1]) / .05)[:, None]; fw = np.zeros_like(VW); fw[np.arange(len(v)), np.where(v[:, 0] > 0, KNOCHEN.index('fussL'), KNOCHEN.index('fussR'))] = 1; VW = VW * (1 - fs) + fw * fs
+    fs = glocke((.125 - v[:, 1]) / .05)[:, None]; fw = fussgewicht(v); VW = VW * (1 - fs) + fw * fs
     # Achsel: am Rumpf zieht der Arm nur oben mit, am Arm der Rumpf ebenso. Sonst spannt sich beim Heben eine Flughaut
     rs = np.where(v[:, 0] > 0, KNOCHEN.index('brust'), KNOCHEN.index('brust')); ob = np.isin(np.arange(len(KNOCHEN)), [i for i, k in enumerate(KNOCHEN) if k[:2] in ('oa', 'ua') or k[:4] == 'hand']); o1 = np.where(v[:, 0] > 0, KNOCHEN.index('oa1L'), KNOCHEN.index('oa1R')); y = v[:, 1]; i = np.arange(len(v))
     s = VW[:, ob].sum(1); lass = np.minimum(s, .45 * glocke((y - 1.19) / .11)); nur = (arm < .5) & (y < 1.30) & (y > .70); g = np.where(nur, lass / np.maximum(s, 1e-9), 1); VW[:, ob] *= g[:, None]; VW[i, rs] += np.where(nur, s - lass, 0)
@@ -89,6 +95,11 @@ def dicht():
     ba, be = KNOCHEN.index('bauch'), KNOCHEN.index('becken'); ab = VW[:, ba] * (1 - glocke((v[:, 1] - .86) / .16)); VW[:, ba] -= ab; VW[:, be] += ab  # Gesäß und Schritt gehören zum Becken, sonst reißt die Haut beim Vorbeugen
     mi_ = .65 * (glocke((.075 - np.abs(v[:, 0])) / .05) * glocke((.92 - v[:, 1]) / .07) * glocke((v[:, 1] - .72) / .04))[:, None]; paar = np.zeros(len(KNOCHEN)); paar[[KNOCHEN.index('os1L'), KNOCHEN.index('os1R')]] = .5; VW = VW * (1 - mi_) + paar * mi_  # Mitte zwischen den Beinen geht mit beiden mit
     for _ in range(12): VW = .4 * VW + .6 * (G @ VW)
+    # Der Fuß zieht nur am Knöchel mit, nicht bis in die Wade. Sonst knickt der Unterschenkel ab, wenn das Schienbein sich über den flachen Fuß neigt
+    def knoechel(p, w):
+        fz = [i for i, k in enumerate(KNOCHEN) if k[:4] in ('fuss', 'zehe')]; s = w[:, fz].sum(1); lass = np.minimum(s, glocke((.140 - p[:, 1]) / .075)); unten = p[:, 1] < .5; w = w.copy()
+        g = np.where(unten, lass / np.maximum(s, 1e-9), 1); w[:, fz] *= g[:, None]; w[np.arange(len(p)), np.where(p[:, 0] > 0, KNOCHEN.index('us2L'), KNOCHEN.index('us2R'))] += np.where(unten, s - lass, 0); return w
+    VW = knoechel(v, VW); teile = [(name, p, F, n, knoechel(p, w), roh) for name, p, F, n, w, roh in teile]
     # Kopf, Faust und Fuß bewegen sich an der Naht genau wie die Haut darunter
     baum = cKDTree(v); teile2 = []
     for name, p, F, n, w, roh in teile: d, k = baum.query(p, 4, workers=-1); g = glocke((.022 - d[:, 0]) / .016)[:, None]; teile2.append((name, p, F, n, w * (1 - g) + VW[k].mean(1) * g, roh))
@@ -164,9 +175,10 @@ wert -= 9 * (nf @ A.T < .08); ri = wert.argmax(1)
 def stuecke(): e = (ri[na] == ri[nb_]) & (gf[na] == gf[nb_]); return connected_components(coo_matrix((np.ones(e.sum()), (na[e], nb_[e])), (len(F),) * 2))[1]
 
 
+fein = np.where(teil[F[:, 0]] > 1, 12, 80)  # Hände und Füße haben enge Falten: große Stücke lägen dort im Bild übereinander und bekämen dunkle Zacken
 for runde in range(24):  # Splitter dem größten Nachbarn geben
-    st = stuecke(); gr = np.bincount(st); klein = gr[st] < 80
-    for a, b in ((na, nb_), (nb_, na)): w = klein[a] & (gr[st[b]] > gr[st[a]]) & (gf[a] == gf[b]) & ((nf[a] * A[ri[b]]).sum(1) > (.03 if runde < 12 else -.35)); ri[a[w]] = ri[b[w]]
+    st = stuecke(); gr = np.bincount(st); klein = gr[st] < fein
+    for a, b in ((na, nb_), (nb_, na)): w = klein[a] & (gr[st[b]] > gr[st[a]]) & (gf[a] == gf[b]) & ((nf[a] * A[ri[b]]).sum(1) > np.where(teil[F[:, 0]][a] > 1, .03, .03 if runde < 12 else -.35)); ri[a[w]] = ri[b[w]]
 st = stuecke(); quer = {0: (2, 1), 1: (0, 2), 2: (0, 1), 3: (2, 1), 4: (0, 2), 5: (0, 1)}; ax = np.array([quer[r] for r in ri]); UV = np.take_along_axis(P[F], np.repeat(ax[:, None], 3, 1), 2); ns = st.max() + 1; lo = np.full((ns, 2), 9.); hi = np.full((ns, 2), -9.)
 for a in range(3): np.minimum.at(lo, st, UV[:, a]); np.maximum.at(hi, st, UV[:, a])
 

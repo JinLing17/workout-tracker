@@ -48,7 +48,7 @@ latdr | Straight-Arm Pulldown | Lean forward slightly, keep your arms almost str
 shrug | Shrug | Use a slightly wide grip so your arms are a little away from your body / Pull your shoulders straight up, do not roll them / Hold briefly at the top, lower slowly all the way | Trap bar
 hyper | Back Extension | Pad just below your hip bones so your hips can bend freely / Raise to a straight line, do not overextend / Squeeze your glutes at the top, lower slowly | Single leg
 front | Front Squat | Bar rests on your front shoulders, keep your elbows high / Keep your torso as upright as possible / Knees may travel past your toes, heels stay on the floor | Crossed arms / With straps
-goblet | Goblet Squat | Hold the weight close to your chest / Lower between your knees, elbows pass inside them / Whole foot stays on the floor, chest up | Pause at the bottom / Heels elevated
+goblet | Goblet Squat | Hold the weight close to your chest: kettlebell by the sides of its handle, dumbbell with both palms under its top end / Lower between your knees, elbows pass inside them / Whole foot stays on the floor, chest up | Pause at the bottom / Heels elevated
 hack | Hack Squat | Feet in the middle of the platform, heels stay down / Back and pelvis stay on the pad / Go deep under control, knees follow your toes | Narrow stance / Feet low
 ausfall | Lunge | Take a step about as long as your leg / Back knee sinks towards the floor, whole front foot stays down / Knee follows your toes, torso leans slightly forward / Enter the weight of one dumbbell | 
 stepup | Step-up | Whole foot on the platform / Push with your upper leg, do not push off the floor / Step down under control, knee does not cave in / Enter the weight of one dumbbell | Higher box / Without weight
@@ -87,7 +87,7 @@ scottsz | EZ-Bar Preacher Curl | Armpits at the top edge of the pad, upper arms 
 kabelcurl | Cable Curl | Pulley at the bottom, take a small step away / Elbows stay at your sides / Straighten your arms fully at the bottom, keep tension on the cable | Both arms / With rope
 hammerk | Cable Hammer Curl | Hold the rope with a neutral grip, pulley at the bottom / Elbows stay beside your body / Lower slowly, straighten your arms at the bottom | Single arm
 skull | Skull Crusher | Tilt your upper arms slightly back and keep them still / Lower the bar to your forehead or behind it, behind stretches more / Elbows point up, not out | Incline bench
-ueberkopf | Overhead Triceps Extension | Upper arms beside your head, elbows point forward / Go deep into the stretch at the bottom / Keep your ribs down, do not arch your back | Single arm
+ueberkopf | Overhead Triceps Extension | Both palms against the underside of the dumbbell’s top end, the handle hangs between them / Upper arms beside your head, elbows point forward / Go deep into the stretch at the bottom / Keep your ribs down, do not arch your back | Single arm
 trizk | Overhead Cable Triceps Extension | Stand with your back to the cable machine, feet staggered / Upper arms stay still beside your head / Stretch deep behind your head, then straighten your arms fully | With bar / Single arm
 engbank | Close-Grip Bench Press | Grip about shoulder width, not narrower, or your wrists suffer / Shoulder blades back and down, elbows close to your body / Lower the bar to your lower chest / With pain at the top of the shoulder, grip slightly wider | Smith machine / Board press
 unterarm | Wrist Curl | Forearm rests on your thigh, palm up / Lower your hand slowly all the way, then curl up / Only your wrist moves | 
@@ -691,10 +691,10 @@ Unten in der Dehnung 2 Sekunden halten, die Ellbogen zeigen weiter nach oben. = 
 Den Handrücken in 3 bis 4 Sekunden sinken lassen, beim Heben darf die andere Hand helfen. = Take 3 to 4 seconds to lower the back of your hand, the other hand may help on the way up.
 Mit Festhalten = Holding on
 An einem Pfosten oder Türrahmen festhalten. Die Hände sichern nur das Gleichgewicht, sie ziehen dich nicht hoch. = Hold on to a post or door frame. Your hands are only there for balance, they do not pull you up.
-Kurzhantel oder Kettlebell mit beiden Händen eng vor der Brust halten, Ellbogen nach unten. Leicht anfangen, das Gewicht hilft beim Gleichgewicht und der Oberkörper bleibt aufrechter. = Hold a dumbbell or kettlebell close to your chest with both hands, elbows down. Start light. The weight helps you balance and stay more upright.
+Gewicht eng vor der Brust halten, Ellbogen nach unten. Kettlebell seitlich am Griff fassen, Kurzhantel mit beiden Handflächen unter dem oberen Ende. Leicht anfangen, das hilft beim Gleichgewicht. = Hold the weight close to your chest, elbows down. Grip a kettlebell by the sides of its handle, or hold a dumbbell with both palms under its top end. Start light, it helps you balance.
 Auf die Kiste = To a box
 Langsam auf eine Kiste setzen und mit einem Bein wieder aufstehen. Die Kiste nach und nach niedriger wählen. = Sit down slowly onto a box and stand up again on one leg. Use a lower box over time.
-Kurzhantel oder Kettlebell mit beiden Händen eng vor der Brust halten. Erst wenn die Ferse unten sicher am Boden bleibt. = Hold a dumbbell or kettlebell close to your chest with both hands. Only once your heel stays safely on the floor at the bottom.
+Gewicht eng vor der Brust halten. Kettlebell seitlich am Griff fassen, Kurzhantel mit beiden Handflächen unter dem oberen Ende. Erst wenn die Ferse unten sicher am Boden bleibt. = Hold the weight close to your chest. Grip a kettlebell by the sides of its handle, or hold a dumbbell with both palms under its top end. Only once your heel stays safely on the floor at the bottom.
 Hantelscheibe mit einer Hand vor die Brust drücken, mit der anderen festhalten. Nur, wenn die Knie dabei schmerzfrei sind. = Press a plate to your chest with one hand and hold on with the other. Only if your knees stay pain-free.
 Mit Bandhilfe = Band-assisted
 Band hinter dir hoch befestigen und vor der Brust herumführen, es trägt dich unten am meisten. Mit der Zeit ein dünneres Band nehmen. = Fix a band high up behind you and loop it around your chest, it helps most at the bottom. Use a thinner band over time.
