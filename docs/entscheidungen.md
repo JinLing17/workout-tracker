@@ -202,6 +202,7 @@ Beschlossen und **umgesetzt** am 28.12.2026 (Branch `einstellungen`), im Browser
 - Gespeichert wird immer dasselbe, unabhängig von der Sprache (Kennungen, deutsche Gruppennamen). Die Suche findet auf Englisch auch die deutschen Übungsnamen. Zahlen auf Englisch mit Punkt, Gewichte bleiben in kg
 - Die Benachrichtigungen der Pause folgen der Sprache der App. Ohne Glocke kommt die Benachrichtigung am Ende lautlos
 - "Alles löschen" behält die Einstellungen
+- "Hinweis zu KI" unter "Über die App": was mit KI entstanden ist, was nicht, und dass Fachleute die Inhalte nicht geprüft haben. Bei neuen Inhalten oder einer Prüfung durch Fachleute anpassen
 - Die Streifen hinter Status- und Navigationsleiste übernehmen die Farbe der Seite (`AppearancePlugin`), sonst wären die Symbole unsichtbar, wenn App und Handy verschieden hell sind
 
 ## Einrichtung beim ersten Start
