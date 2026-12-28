@@ -15,8 +15,8 @@ const kurz=(a,b)=>{a=nrm(a);b=nrm(b);const v=cross(a,b),c=dot(a,b);if(c<-.9999)r
 const dirMix=(a,b,u)=>app(slerp(EINS,kurz(a,b),u),nrm(a));
 
 /* ---------- Skelett ---------- */
-/* Abstand vom Handgelenk zum Griff: bei der flachen Hand zwischen den Fingern, bei der Faust dort, wo sich die Finger schließen, HOHL zur Handfläche hin */
-const J=K.gelenke,HOHL=.020,L={};for(const s of'LR'){L['oa'+s]=len(sub(J['ua'+s],J['oa'+s]));L['ua'+s]=len(sub(J['hand'+s],J['ua'+s]));L['os'+s]=len(sub(J['us'+s],J['os'+s]));L['us'+s]=len(sub(J['fuss'+s],J['us'+s]))}
+/* Abstand vom Handgelenk zum Griff: bei der flachen Hand zwischen den Fingern, bei der Faust dort, wo sich die Finger schließen, HOHL zur Handfläche hin und SEIT entlang der Stange. Die Werte misst modell/faust.py */
+const J=K.gelenke,HOHL=.0364,SEIT=-.0072,L={};for(const s of'LR'){L['oa'+s]=len(sub(J['ua'+s],J['oa'+s]));L['ua'+s]=len(sub(J['hand'+s],J['ua'+s]));L['os'+s]=len(sub(J['us'+s],J['os'+s]));L['us'+s]=len(sub(J['fuss'+s],J['us'+s]))}
 const zwei=(S,T,a,b,pol)=>{const v=sub(T,S),d=Math.min(len(v),(a+b)*.9985),x=nrm(v),c=(a*a+d*d-b*b)/(2*d),h=Math.sqrt(Math.max(0,a*a-c*c)),p=nrm(add(pol,x,-dot(pol,x)));return{m:add(add(S,x,c),p,h),e:add(S,x,d)}};
 /* Stellung aus posen.js: u = 0 ist Start, u = 1 Ende. L und R überschreiben Angaben für eine Seite */
 /* Haltung zwischen A und B, t von 0 bis 1. Fehlt eine Angabe auf einer Seite, gilt die der anderen, bei Winkeln 0 */
@@ -31,18 +31,21 @@ function stellung(P,u='a'){const A=P[u]||(u=='m'?misch(P.a,P.b,.5):P.a),w=(s,k,d
  R.becken=dr(0);R.bauch=dr(r*.5);R.brust=dr(r);R.hals=dr(r+k*.5);R.kopf=dr(r+k);
  const kette=(c,p)=>q[c]=add(q[p],app(R[p],sub(J[c],J[p])));kette('bauch','becken');kette('brust','bauch');kette('hals','brust');kette('kopf','hals');q.scheitel=add(q.kopf,app(R.kopf,sub(J.scheitel,J.kopf)));
  let last=A.auf&&A.auf!='hand'?add(q.brust,app(R.brust,sub(A.auf,J.brust))):A.schoss?add(q.becken,app(R.becken,sub(A.schoss,J.becken))):null,hz=[];
- const GRIFF=P.offen?.085:.075,innen=(f,q,m)=>P.offen?[0,0,0]:mul(nrm(cross(f,q)),-m*HOHL);
+ const GRIFF=.085,innen=(f,q,m)=>P.offen?[0,0,0]:add(mul(nrm(cross(f,q)),-m*HOHL),nrm(add(q,f,-dot(q,f))),SEIT),
+  /* Das Handgelenk gleicht aus, damit die Stange nicht mit dem Unterarm kippt: bis 25° */
+  gerade=(f,q)=>{if(P.offen)return f;const z=add(f,nrm(q),-dot(f,nrm(q)));if(len(z)<.1)return f;const g=nrm(z),w=Math.acos(Math.min(1,dot(f,g))),r=Math.PI/180*25;return w<=r?g:nrm(add(mul(f,Math.sin(w-r)),g,Math.sin(r)))};
  for(const s of'LR'){const m=s=='L'?1:-1,sp=v=>[v[0]*m,v[1],v[2]],sch='schulter'+s,oa='oa'+s,ua='ua'+s,ha='hand'+s;
   /* Gilt für diese Seite ein Ziel (g, gx) oder eine Richtung (oa, ua)? */
-  const X=A[s]||{},ziel=X.g?true:X.oa?false:!!(A.g||A.gx!=null),rel=v=>w(s,'rel')?app(R.brust,sp(v)):sp(v),hf=w(s,'hf'),pol=w(s,'e',[1,-1,-.3]),offen=hf&&ziel,hq=w(s,'hq'),quer=hq?rel(hq):{ob:[m,0,0],un:[-m,0,0],ne:[0,0,-1],st:[0,-1,0]}[w(s,'hand')||P.hand||'ob'];let weg=[0,0,0]; /* weg = vom Unterarm zum Hohlraum der Faust */
+  const X=A[s]||{},ziel=X.g?true:X.oa?false:!!(A.g||A.gx!=null),rel=v=>w(s,'rel')?app(R.brust,sp(v)):sp(v),hf=w(s,'hf'),pol=w(s,'e',[1,-1,-.3]),offen=hf&&ziel,hq=w(s,'hq'),quer0=hq?rel(hq):{ob:[m,0,0],un:[-m,0,0],ne:[0,0,-1],st:[0,-1,0]}[w(s,'hand')||P.hand||'ob'],
+   qr=f=>P.sz?add(quer0,nrm([0,f[2],-f[1]]),-.44):quer0; /* SZ-Stange: Griff quer zum Unterarm geneigt */let weg=[0,0,0]; /* weg = vom Unterarm zum Hohlraum der Faust */
   q[sch]=add(q.brust,app(R.brust,add(sub(J[sch],J.brust),[0,A.hub||0,0])));R[sch]=R.brust;const d0=nrm(sub(J[ua],J[oa])),f0=nrm(sub(J[ha],J[ua])),ach0=nrm(cross(d0,f0));let E,H,d,f;
   for(let i=0;i<6;i++){q[oa]=add(q[sch],app(R[sch],sub(J[oa],J[sch])));
    if(!ziel){d=nrm(rel(w(s,'oa')));f=nrm(rel(w(s,'ua')));E=add(q[oa],d,L[oa]);H=add(E,f,L[ua])}
-   else{const G=sub(last&&A.gx!=null?[A.gx*m,last[1],last[2]]:sp(w(s,'g')),weg),t=zwei(q[oa],G,L[oa],L[ua]+(offen?0:GRIFF),sp(pol));E=t.m;d=nrm(sub(E,q[oa]));f=nrm(sub(t.e,E));H=add(E,f,L[ua]);if(!offen)weg=innen(f,quer,m)}
+   else{const G=sub(last&&A.gx!=null?[A.gx*m,last[1],last[2]]:sp(w(s,'g')),weg),t=zwei(q[oa],G,L[oa],L[ua]+(offen?0:GRIFF),sp(pol));E=t.m;d=nrm(sub(E,q[oa]));f=nrm(sub(t.e,E));H=add(E,f,L[ua]);if(!offen){const quer=qr(f),g=gerade(f,quer);weg=add(mul(add(g,f,-1),GRIFF),innen(g,quer,m))}}
    R[sch]=mm(slerp(EINS,kurz(app(R.brust,d0),d),.24),R.brust)}
   let ach=cross(d,f);if(len(ach)<.12){const v=!ziel?cross(d,add(f,R.brust[2],.5)):cross(d,sub(d,nrm(sp(pol))));ach=add(ach,nrm(v),.12-len(ach))}
   q[ua]=E;q[ha]=H;const voll=von(d0,ach0,d,ach),mini=mm(kurz(app(R[sch],d0),d),R[sch]);R['oa1'+s]=slerp(mini,voll,.45);R['oa2'+s]=voll;
-  const F2=hf?nrm(rel(hf)):f,hr=von(f0,J['quer'+s],f,quer);R['ua1'+s]=slerp(von(f0,ach0,f,ach),hr,.25);R['ua2'+s]=slerp(von(f0,ach0,f,ach),hr,.7);R[ha]=von(f0,J['quer'+s],F2,quer);
+  const quer=qr(f),F2=hf?nrm(rel(hf)):gerade(f,quer),hr=von(f0,J['quer'+s],f,quer);R['ua1'+s]=slerp(von(f0,ach0,f,ach),hr,.25);R['ua2'+s]=slerp(von(f0,ach0,f,ach),hr,.7);R[ha]=von(f0,J['quer'+s],F2,quer);
   hz.push({p:add(add(H,F2,GRIFF),innen(F2,quer,m)),q:nrm(add(quer,F2,-dot(quer,F2))),f:F2});
   /* Bein */
   const os='os'+s,us='us'+s,fu='fuss'+s;q[os]=add(q.becken,app(R.becken,sub(J[os],J.becken)));
@@ -53,7 +56,7 @@ function stellung(P,u='a'){const A=P[u]||(u=='m'?misch(P.a,P.b,.5):P.a),w=(s,k,d
   const fp=w(s,'fp',0),aus=w(s,'aus',P.aus||0)*m,fuss=x=>w(s,'fk')?mm(R.becken,rx(x)):w(s,'am')||w(s,'frel')?mm(R['us2'+s],rx(x)):mm(ry(aus),rx(x));
   R[fu]=fuss(fp);R['zehen'+s]=fuss(fp-w(s,'zh',0));q['zehen'+s]=add(q[fu],app(R[fu],sub(J['zehen'+s],J[fu])))}
  /* auf:'hand' = die Stange liegt in den nach oben gedrehten Handflächen, passt so zu jeder Figur */
- if(A.auf=='hand'){last=mul(add(...hz.map(h=>{const n=nrm(cross(h.f,h.q));return add(add(h.p,n,n[1]<0?-.011:.011),h.f,.010)})),.5);last[0]=0}
+ if(A.auf=='hand'){last=mul(add(hz[0].p,hz[1].p),.5);last[0]=0}
  return{q,R,hz,last,A}}
 /* Knierichtung senkrecht zum Knochen */
 const x3=(k,d)=>nrm(add(k,d,-dot(k,d)));
@@ -82,7 +85,7 @@ const STAHL=[.17,.18,.19,.5],GUMMI=[.10,.12,.135,.25],POLSTER=[.11,.12,.13,.2],R
 const scheibe=(x,r,d)=>{const s=Math.sign(x);return[[x-s*d,.0],[x-s*d,r*.93],[x-s*d*.6,r],[x+s*d*.6,r],[x+s*d,r*.93],[x+s*d,r*.72],[x+s*d*.55,r*.70],[x+s*d*.55,r*.30],[x+s*d*1.1,r*.27],[x+s*d*1.1,0]]};
 /* Werkzeug für die Geräte in posen.js */
 function geraete(P,st){const g=koerper(),fl=(a,b)=>{const d=sub(b,a);return basis(d,Math.abs(nrm(d)[1])>.9?[1,0,0]:[0,1,0])};
- const T={...st,add,sub,mul,nrm,cross,lerp,app,rx,K,J,STAHL,GUMMI,POLSTER,RAHMEN,HELL,mitte:mul(add(st.hz[0].p,st.hz[1].p),.5),
+ const T={...st,un:P.hand=='un',add,sub,mul,nrm,cross,lerp,app,rx,K,J,STAHL,GUMMI,POLSTER,RAHMEN,HELL,mitte:mul(add(st.hz[0].p,st.hz[1].p),.5),
   profil(c,achse,prof,far,n=28){const b=basis(achse,Math.abs(nrm(achse)[1])>.9?[1,0,0]:[0,1,0]);g.dreh(v=>add(c,app(b,v)),prof,far,n)},
   stab(a,b,r=.02,far=RAHMEN){const l=len(sub(b,a));T.profil(a,sub(b,a),[[0,0],[0,r],[l,r],[l,0]],far,18)},
   quader(c,h,far=RAHMEN,neig=0,r=.008,gier=0){const M=mm(ry(gier),rx(neig));g.quader(v=>add(c,app(M,v)),h,far,Math.min(r,...h.map(x=>x*.95)))},

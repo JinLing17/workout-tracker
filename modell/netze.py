@@ -69,6 +69,8 @@ def verringern(P, N, F, ziel, streng=4e-6):
                 else:
                     k0 = np.cross(P[b] - P[a], P[c_] - P[a]); a, b, c_ = (u if a == v else a), (u if b == v else b), (u if c_ == v else c_); k1 = np.cross(P[b] - P[a], P[c_] - P[a])
                     if (k0 * k1).sum() < .25 * np.sqrt((k0 * k0).sum() * (k1 * k1).sum()) or (k1 * k1).sum() < 1e-20: gut = False; break
+                    nn = N[a] + N[b] + N[c_]  # nicht Schritt für Schritt umklappen: auch gegen die echte Haut prüfen
+                    if (k1 * nn).sum() < .25 * np.sqrt((k1 * k1).sum() * (nn * nn).sum()): gut = False; break
             i = nx[i]
         if not gut: continue
         i = kopf[v]

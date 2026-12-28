@@ -18,6 +18,7 @@ from netze import sichtbar, verringern
 from gestalt import gestalt, weichheit
 from kraeftig import glocke
 from lesen import KNOCHEN
+from faust import richtung
 
 RUNDEN = 60  # Dicke der Hautschicht
 BILD, FEIN, DUNKEL = 2048, .42, .22  # Kantenlänge der Bilder, wie stark Fasern und Furchen durch die Haut scheinen
@@ -56,7 +57,7 @@ def dicht():
     # Fäuste: starr vom Handgelenk des einen ans Handgelenk des anderen Körpers, Daumen nach vorn
     for s, m in (('L', 1), ('R', -1)):
         g = lambda k, e=0: kn[f'{k}.{s}'][e]
-        spk = np.array([m, 1, 1]); f0, f1 = g('finger3-1') - g('wrist'), (M['hand'] - M['ellbogen']) * spk; q0 = g('finger5-1') - g('finger2-1'); R = rahmen(f1, np.array([0, 0, -1.])) @ rahmen(f0, q0).T; ziel = M['hand'] * spk
+        spk = np.array([m, 1, 1]); f0, f1 = g('finger3-1') - g('wrist') if h.OFFEN else richtung(kn, s), (M['hand'] - M['ellbogen']) * spk; q0 = g('finger5-1') - g('finger2-1'); R = rahmen(f1, np.array([0, 0, -1.])) @ rahmen(f0, q0).T; ziel = M['hand'] * spk
         a = KNOCHEN.index('hand' + s); b = KNOCHEN.index('ua2' + s); w = (W[:, a] + W[:, b] > .6) & ((h.v - g('wrist')) @ einh(f0) > -.05); F = h.tri[w[h.tri].all(1)]; u, k = np.unique(F, return_inverse=True); p = haut.handgelenk((h.v[u] - g('wrist')) @ R.T + ziel)
         teile.append(('hand' + s, p, k.reshape(-1, 3), na[u] @ R.T, W[u], None)); gel['quer' + s] = R @ q0
     u, k = np.unique(D['ff'], return_inverse=True); p, F = D['fp'][u].astype(float), k.reshape(-1, 3); fw = fussgewicht(p); teile.append(('fuss', p, F, haut.normalen(p, F), fw, None))
@@ -132,7 +133,7 @@ def dicht():
     return grob, hoch, gel
 
 
-schluessel = hashlib.md5(b''.join((Path(__file__).parent / n).read_bytes() for n in ('haut.py', 'mensch.py', 'lesen.py', 'anatomie.py', 'netze.py')) + (str(mensch.OFFEN) + Path(__file__).read_text('utf-8').split('# ---------- Verein')[0]).encode()).hexdigest()[:10]; ablage = Path(tempfile.gettempdir()) / f'figur-dicht-{schluessel}.npy'
+schluessel = hashlib.md5(b''.join((Path(__file__).parent / n).read_bytes() for n in ('haut.py', 'mensch.py', 'lesen.py', 'anatomie.py', 'netze.py', 'faust.py')) + (str(mensch.OFFEN) + Path(__file__).read_text('utf-8').split('# ---------- Verein')[0]).encode()).hexdigest()[:10]; ablage = Path(tempfile.gettempdir()) / f'figur-dicht-{schluessel}.npy'
 if ablage.exists(): grob, hoch, gel = np.load(ablage, allow_pickle=True)
 else: grob, hoch, gel = dicht(); o = np.empty(3, object); o[:] = [grob, hoch, gel]; np.save(ablage, o, allow_pickle=True)
 sag('dichte Haut fertig')
@@ -179,8 +180,7 @@ fein = np.where(teil[F[:, 0]] > 1, 12, 80)  # Hände und Füße haben enge Falte
 for runde in range(24):  # Splitter dem größten Nachbarn geben
     st = stuecke(); gr = np.bincount(st); klein = gr[st] < fein
     for a, b in ((na, nb_), (nb_, na)): w = klein[a] & (gr[st[b]] > gr[st[a]]) & (gf[a] == gf[b]) & ((nf[a] * A[ri[b]]).sum(1) > np.where(teil[F[:, 0]][a] > 1, .03, .03 if runde < 12 else -.35)); ri[a[w]] = ri[b[w]]
-st = stuecke(); quer = {0: (2, 1), 1: (0, 2), 2: (0, 1), 3: (2, 1), 4: (0, 2), 5: (0, 1)}; ax = np.array([quer[r] for r in ri]); UV = np.take_along_axis(P[F], np.repeat(ax[:, None], 3, 1), 2); ns = st.max() + 1; lo = np.full((ns, 2), 9.); hi = np.full((ns, 2), -9.)
-for a in range(3): np.minimum.at(lo, st, UV[:, a]); np.maximum.at(hi, st, UV[:, a])
+quer = {0: (2, 1), 1: (0, 2), 2: (0, 1), 3: (2, 1), 4: (0, 2), 5: (0, 1)}; ax = np.array([quer[r] for r in ri])
 
 
 def legen(m):
@@ -191,11 +191,6 @@ def legen(m):
         if g[i, 0] > BILD or y + g[i, 1] > BILD: return None
         platz[i] = x + 4, y + 4; x += g[i, 0]; h = max(h, g[i, 1])
     return platz
-
-
-m = 2000
-while (platz := legen(m)) is None: m *= .985
-UV = (UV - lo[st][:, None]) * m + platz[st][:, None]; sag('Stücke', ns, 'Bildpunkte je Meter', int(m))
 
 
 @nb.njit(cache=True)
@@ -210,7 +205,19 @@ def fuellen(UV, nr, baryz):
                 if u >= -.01 and w >= -.01 and u + w <= 1.01: nr[y, x] = f; baryz[y, x, 0] = 1 - u - w; baryz[y, x, 1] = u; baryz[y, x, 2] = w
 
 
-nr = np.full((BILD, BILD), -1); by = np.zeros((BILD, BILD, 3)); fuellen(UV, nr, by); da = nr >= 0; f = F[nr[da]]; g = by[da][..., None]; tp = (P[f] * g).sum(1); tn = einh((N[f] * g).sum(1)); ta = (ao[f] * g[..., 0]).sum(1); tt = teil[f[:, 0]]
+# Wo Haut im selben Stück übereinander liegt (Daumen vor den Fingern), bekommt die verdeckte Stelle samt Rand ein eigenes Stück
+for runde in range(8):
+    st = stuecke(); ns = st.max() + 1; UV = np.take_along_axis(P[F], np.repeat(ax[:, None], 3, 1), 2); lo = np.full((ns, 2), 9.); hi = np.full((ns, 2), -9.)
+    for a in range(3): np.minimum.at(lo, st, UV[:, a]); np.maximum.at(hi, st, UV[:, a])
+    m = 2000
+    while (platz := legen(m)) is None: m *= .985
+    UV = (UV - lo[st][:, None]) * m + platz[st][:, None]; nr = np.full((BILD, BILD), -1); by = np.zeros((BILD, BILD, 3)); fuellen(UV, nr, by)
+    x, y = np.rint(UV.mean(1)).astype(int).T; o = nr[y, x]; ort = (P[F[o]] * by[y, x][..., None]).sum(1); weg = (o >= 0) & (teil[F[:, 0]] > 1) & (np.linalg.norm(ort - P[F].mean(1), axis=1) > .003); e1, e2 = UV[:, 1] - UV[:, 0], UV[:, 2] - UV[:, 0]; soll = np.abs(e1[:, 0] * e2[:, 1] - e1[:, 1] * e2[:, 0]) / 2
+    falte = (soll > 4) & (np.bincount(nr[nr >= 0], minlength=len(F)) < .4 * soll) & ~weg; sag('Stücke', ns, 'Bildpunkte je Meter', int(m), 'verdeckt', weg.sum(), 'in Falten', falte.sum())
+    if not (weg | falte).any() or runde == 7: break
+    for _ in range(3): q = weg.copy(); e = (st[na] == st[nb_]); np.logical_or.at(q, na[e], weg[nb_[e]]); np.logical_or.at(q, nb_[e], weg[na[e]]); weg = q
+    gf = gf + (weg | falte) * 100 * (runde + 1)
+da = nr >= 0; f = F[nr[da]]; g = by[da][..., None]; tp = (P[f] * g).sum(1); tn = einh((N[f] * g).sum(1)); ta = (ao[f] * g[..., 0]).sum(1); tt = teil[f[:, 0]]
 d, k = cKDTree(HP).query(tp, 8, workers=-1); g = 1 / (d + .0004) ** 2 * np.clip((HN[k] * tn[:, None]).sum(2) - .1, 1e-4, 1) * np.where(ht[k] == tt[:, None], 1, .02); g /= g.sum(1, keepdims=True); bn = einh((HN[k] * g[..., None]).sum(1)); bx = (HX[k] * g[..., None]).sum(1); code = HX[np.take_along_axis(k, g.argmax(1)[:, None], 1)[:, 0], 1]
 nah = tuple(ndimage.distance_transform_edt(~da, return_distances=False, return_indices=True)); sag('Bilder gefüllt', round(da.mean(), 2))
 

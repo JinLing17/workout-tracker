@@ -6,6 +6,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).parent))
 from lesen import KNOCHEN, laden, ziel
 import anatomie
+from faust import faust
 from anatomie import AT, MUSKELN, einh, rauschen
 
 v, quads, kn, gew, vt, uvq, KOERPER = laden()
@@ -25,13 +26,15 @@ for b, l in gew.items():
     for i, w in l:
         if i < n: W[i, KNOCHEN.index(ziel(b))] += w
 
-# ---------- Hand: Fingerglieder beugen. Faust zum Greifen, HAND=offen für flache Hände (Liegestütz, Dehnen) ----------
+# ---------- Hand: Faust zum Greifen (faust.py), leicht gebeugte Finger mit HAND=offen für flache Hände (Liegestütz, Dehnen) ----------
 OFFEN = os.environ.get('HAND') == 'offen'
 for s in 'LR':
+    if not OFFEN:
+        v, stange = faust(v, kn, gew, s); print('Griff', s, stange.round(4)); continue  # diese Lage steht als GRIFF, HOHL und SEIT in figur.js
     quer = kn[f'finger5-1.{s}'][0] - kn[f'finger2-1.{s}'][0]
     for f in range(1, 6):
         A, neu = [], np.zeros_like(v); summe = np.zeros(n); R, t = np.eye(3), np.zeros(3)
-        for g, grad in zip((1, 2, 3), ((2, 4, 3) if OFFEN else (12, 25, 30) if f == 1 else (62, 78, 50))):
+        for g, grad in zip((1, 2, 3), (2, 4, 3)):
             kopf, ende, _ = kn[f'finger{f}-{g}.{s}']
             if f == 1:
                 achse = np.cross(ende - kopf, kn[f'finger3-1.{s}'][1] - kopf)

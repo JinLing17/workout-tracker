@@ -119,9 +119,9 @@ def durchschauen(P, N, muskeln, VN, vor=.012, weite=.035):
 
 
 def anschmiegen(P, F, zu, Q, QN):
-    """Im Übergang die gezogene Haut genau auf das feine Netz von Kopf, Hand und Fuß legen (Q, QN), dann dort abschneiden: keine sichtbare Naht"""
+    """Im Übergang die gezogene Haut genau auf das feine Netz von Kopf, Hand und Fuß legen (Q, QN), dann dort abschneiden: keine sichtbare Naht. Sie reicht ein gutes Stück unter die Hand, sonst klafft beim Vereinfachen ein Loch"""
     w = zu > .02; d, k = cKDTree(Q).query(P[w], 5, workers=-1); g = 1 / (d + .001); g /= g.sum(1, keepdims=True); n = einh((QN[k] * g[..., None]).sum(1)); q = (Q[k] * g[..., None]).sum(1); z = np.einsum('ij,ij->i', q - P[w], n).clip(-.025, .025)
-    P = P.copy(); P[w] += n * (z * glocke(zu[w] * 2))[:, None]; return P, F[zu[F].min(1) < .97]
+    P = P.copy(); P[w] += n * (z * glocke(zu[w] * 2))[:, None]; return P, F[zu[F].min(1) < .9995]
 
 
 def glaetten(P, F):
