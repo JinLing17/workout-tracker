@@ -185,10 +185,23 @@ Beschlossen und **umgesetzt** am 28.12.2026 (Branch `einstellungen`), im Browser
 
 ## Aus der UX-Prüfung
 
-Beschlossen und **umgesetzt** am 28.12.2026 (Branch `ux-top-fuenf`), im Browser geprüft, noch nicht auf einem echten Handy. Grundlage und übrige Befunde: [ux-review.md](ux-review.md), dort sind es die Befunde 1, 2, 4, 5 und 7.
+Beschlossen und **umgesetzt** am 28.12.2026 (Branch `ux-top-fuenf`), im Browser und im Emulator geprüft, noch nicht auf einem echten Handy. Grundlage mit allen 17 Befunden: [ux-review.md](ux-review.md).
 
 - Kurze Dialoge (Menü, Satzart, Timer, Beenden) sind nur so hoch wie ihr Inhalt und sitzen unten am Daumen
 - Die App startet leer. Beispieldaten kommen nur auf Wunsch dazu, stehen dann sichtbar gekennzeichnet über der Liste und lassen sich entfernen, ohne eigene Daten anzufassen. "Alles löschen" (früher "Leer anfangen") fragt vorher und nennt die Anzahl
 - "Export einlesen" macht aus dem Export eine Sicherung. Es kommt dazu, was fehlt; was schon da ist, bleibt unverändert. Vorher Übersicht, danach rückgängig machbar. Sprache, Aussehen und Pausen-Einstellungen werden nicht übernommen, ein laufendes Workout auch nicht
 - Suche: alle Wörter müssen vorkommen, Reihenfolge egal, "ue" gleich "ü". Durchsucht werden auch englische Namen, Namen aus Strong und Kürzel wie RDL. Gibt es höchstens zwei genaue Treffer, folgen "Ähnliche Treffer" mit Tippfehlern (einer ab 4 Buchstaben, zwei ab 8). Die Fundstelle steht fett in voller Schriftfarbe, der Rest grau. Passt nicht der Name, steht darunter, was gepasst hat. Beste Treffer oben, die gewählte Sortierung gilt bei Gleichstand
 - Unglaubwürdiges Gewicht (mehr als das Doppelte des bisherigen Bestwerts, ohne Verlauf ab 500 kg, bei Körpergewichtsübungen ab 150 kg Zusatz): Rückfrage unter dem Satz, "82,5 kg nehmen" oder "Stimmt so". Sperrt nichts, die Pause läuft. Offene Rückfragen stehen auch im Dialog zum Beenden
+- Workouts lassen sich unten beim Bearbeiten löschen, mit Rückgängig. Eigene Übungen haben in ihrer Ansicht "Übung bearbeiten". Unbenutzte werden gelöscht, benutzte nur ausgeblendet: Sie fehlen in der Auswahl, alte Workouts und Verlauf bleiben, "Wieder einblenden" steht in der Ansicht der Übung. Die Art (Gewicht, Zeit, ...) ist fest, sobald eine Übung benutzt ist. Gleicher Name: Hinweis, sperrt nichts
+- Ist beim Beenden der letzte Satz über 30 Minuten her, wählt man das Ende: beim letzten Satz oder jetzt. "Alle abhaken und speichern" zählt dann bis zum letzten Satz
+- Beenden mit offenen Sätzen bietet zusätzlich "Alle abhaken und speichern". Ohne erledigten Satz heißt der Hauptknopf "Weiter trainieren"
+- Meldungen mit Rückgängig bleiben 10 Sekunden. Meldungen ohne Knopf verdrängen sie nicht, sie erscheinen als Zeile darüber
+- Android fragt nach Benachrichtigungen erst beim Start der ersten Pause, und nur einmal. Ohne Erlaubnis läutet die Glocke trotzdem, im Timer steht dann ein Hinweis mit Weg in die Android-Einstellungen
+- Die Pausenzeit zwischen den Sätzen ist nur noch Anzeige, geändert wird sie über den Knopf neben dem Übungsnamen. Sie ist nach erledigten Sätzen nicht mehr abgeblendet
+- "Links und rechts zusammen loggen" hat Rückgängig. Angetippte Übungen bleiben in der Auswahl markiert, bis man sie hinzufügt oder das Workout endet
+- Unlesbare Daten werden nicht überschrieben, sondern als Kopie aufgehoben (Hinweis auf der Startseite, als Datei speicherbar). Klappt das Speichern nicht, steht oben dauerhaft eine Warnung mit "Export speichern"
+- Nach dem Öffnen stellt die App den Alarm einer laufenden Pause neu
+- Vorlesefunktion: Der zuletzt benutzte Knopf behält nach dem Neuzeichnen den Fokus, Dialoge tragen ihren Titel als Namen. Mit TalkBack selbst noch nicht geprüft
+- RIR wird beim ersten Mal mit einem Satz erklärt. Uhr, Reiter und Dialogtitel brechen bei sehr großer Schrift um
+
+Offen: Soll Android die Daten zusätzlich automatisch im Google-Konto sichern (Auto Backup)? Das widerspricht "kein Server" nur teilweise und ist nicht entschieden.

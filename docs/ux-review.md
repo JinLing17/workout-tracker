@@ -1,5 +1,7 @@
 # UX-Prüfung: Blick von außen
 
+**Alle 17 Befunde sind entschieden und umgesetzt**, siehe [entscheidungen.md](entscheidungen.md). Der Text unten beschreibt den Stand davor.
+
 Stand: 28.12.2026. Geprüft wurde `prototype/index.html` auf dem Stand von `ablaufbilder` (e888fba) im Browser bei 375 × 812 mit Berührung, hell und dunkel. Einzelne Punkte liefen im Emulator (Android 16) mit `app/workout-tracker-test.apk`. **Diese APK ist neuer als `ablaufbilder`:** Sie enthält schon einen Zwischenstand der Einstellungen. Befunde aus dem Emulator sind deshalb eigens markiert.
 
 Belege: **nachgestellt** = in der laufenden App ausgelöst, **gemessen** = mit Zahl, **Code** = nur gelesen, **vermutet** = nicht geprüft.
