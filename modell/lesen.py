@@ -34,6 +34,9 @@ def ziel(name):
     return 'kopf'
 
 
+GESICHT = {}  # was die Vorlage am Kopf männlich macht, je Punkt
+
+
 def laden():
     v, quads, gruppe, vt, uvq, auge, augeuv = [], [], '', [], [], [], []
     for l in open(Q / 'base.obj', encoding='utf-8'):
@@ -42,12 +45,12 @@ def laden():
         elif l.startswith('g '): gruppe = l[2:].strip()
         elif l.startswith('f ') and gruppe in ('helper-l-eye', 'helper-r-eye'): auge.append([int(x.split('/')[0]) - 1 for x in l.split()[1:]]); augeuv.append([int(x.split('/')[1]) - 1 for x in l.split()[1:]])
         elif l.startswith('f ') and gruppe == 'body': quads.append([int(x.split('/')[0]) - 1 for x in l.split()[1:]]); uvq.append([int(x.split('/')[1]) - 1 for x in l.split()[1:]])
-    v = np.array(v)
+    v = np.array(v); mann = np.zeros_like(v)
     for name, anteil in FORM.items():
         for datei in ([f'{s}-{name[2:]}' for s in 'lr'] if name.startswith('x-') else [name]):
             for l in open(Q / f'{datei}.target', encoding='utf-8'):
                 if l.strip() and l[0] != '#':
-                    i, *d = l.split(); v[int(i)] += [anteil * float(x) for x in d]
+                    i, *d = l.split(); d = [anteil * float(x) for x in d]; v[int(i)] += d; mann[int(i)] += d if name == 'caucasian-male-young' else 0
     v *= .1  # Meter
     skel = json.load(open(Q / 'default.mhskel', encoding='utf-8'))
     gel = {k: v[idx].mean(0) for k, idx in skel['joints'].items()}
@@ -55,5 +58,5 @@ def laden():
     gew = json.load(open(Q / 'default_weights.mhw', encoding='utf-8'))['weights']
     # Augäpfel gehören bei MakeHuman nicht zum Körper: hinten anhängen
     n = max(max(f) for f in quads) + 1; alt = sorted({i for f in auge for i in f}); neu = {a: n + k for k, a in enumerate(alt)}
-    v = np.concatenate([v[:n], v[alt]]); quads += [[neu[i] for i in f] for f in auge]; gew = {k: [(i, w) for i, w in l if i < n] for k, l in gew.items()}; gew['head'] += [(i, 1.) for i in neu.values()]
+    v = np.concatenate([v[:n], v[alt]]); GESICHT['mann'] = .1 * np.concatenate([mann[:n], mann[alt]]); quads += [[neu[i] for i in f] for f in auge]; gew = {k: [(i, w) for i, w in l if i < n] for k, l in gew.items()}; gew['head'] += [(i, 1.) for i in neu.values()]
     return v, quads, kn, gew, np.array(vt), np.array(uvq + augeuv), n

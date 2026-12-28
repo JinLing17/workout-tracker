@@ -15,9 +15,11 @@ sys.path.insert(0, str(Path(__file__).parent))
 import anatomie, haut
 from anatomie import M, MUSKELN, einh
 from netze import sichtbar, verringern
-from kraeftig import glocke, kraeftig
+from gestalt import FRAU, gestalt, weichheit
+from kraeftig import glocke
 from lesen import KNOCHEN
 
+RUNDEN = 60  # Dicke der Hautschicht
 BILD, FEIN, DUNKEL = 2048, .42, .22  # Kantenlänge der Bilder, wie stark Fasern und Furchen durch die Haut scheinen
 KOPF = 1.06  # Größe des Kopfs gegenüber der Vorlage
 start = time.time(); sag = lambda *a: print(f'{time.time() - start:5.1f}s', *a, flush=True)
@@ -44,7 +46,9 @@ def dicht():
     kn, W = h.kn, h.W; na = haut.normalen(h.v, h.tri); teile = []; gel = {}; ton_ = np.full(len(h.v), .95)
     # Kopf: gröbere Punkte zweimal unterteilt, damit Haaransatz und Brauen scharf werden
     u, k = np.unique(h.tri[h.v[h.tri][:, :, 1].min(1) > .62], return_inverse=True); kp, kf, kn_, kw, ka = h.v[u], k.reshape(-1, 3), na[u], W[u], h.ist_auge[u].astype(float); ok = np.abs(kp[kf][:, :, 0]).max(1) < .13; kf = kf[ok]
-    teile.append(('kopf', kopf_(kp), kf, kn_, kw, np.concatenate([kp, ka[:, None]], 1)))
+    if FRAU: gp = h.GES[u]; haar = glocke((kp[:, 1] - np.interp(kp[:, 2], *h.HAAR)) / .03) * (kp[:, 1] > .78) * (1 - ka); gp = gp + haut.normalen(gp, kf) * (.007 * haar)[:, None]; kn_ = haut.normalen(gp, kf)
+    else: gp = kp
+    teile.append(('kopf', kopf_(gp), kf, kn_, kw, np.concatenate([kp, ka[:, None]], 1)))
     # Fäuste: starr vom Handgelenk des einen ans Handgelenk des anderen Körpers, Daumen nach vorn
     for s, m in (('L', 1), ('R', -1)):
         g = lambda k, e=0: kn[f'{k}.{s}'][e]
@@ -110,26 +114,41 @@ def dicht():
         for _ in range(2 if name == 'kopf' else 1): X, F = haut.verfeinern(X, F)
         ton = np.full(len(X), .95)
         if name == 'kopf':
-            x, y, zt = np.abs(X[:, 6]), X[:, 7], X[:, 8]; H, B = h.HAAR, h.BRAUE; k = np.clip((y - np.interp(zt, *H) + .10 * np.clip(x - .035, 0, 1) * (zt > .08)) / np.where(zt > .08, .012, .045) + .5, 0, 1) * (y > .78); ton = ton * (1 - k) + .17 * k
-            ton *= 1 - .65 * np.exp(-(((x - B[0]) / .017) ** 4 + ((y - B[1] + 9 * (x - B[0]) ** 2) / .0036) ** 2)) * (zt > .08); a = h.v[h.ist_auge & (h.v[:, 0] > 0)].mean(0); r = np.hypot(x - a[0], y - a[1]); ton = np.where(X[:, 9] > .99, np.where(r < .0026, .06, np.where(r < .0062, .32, .95)), ton)
+            x, y, zt = np.abs(X[:, 6]), X[:, 7], X[:, 8]; H, B = h.HAAR, h.BRAUE; k = np.clip((y - np.interp(zt, *H) + .10 * np.clip(x - .035, 0, 1) * np.clip((zt - .05) / .05, 0, 1)) / np.interp(zt, [.03, .10], [.045, .012]) + .5, 0, 1) * (y > .78); ton = ton * (1 - k) + .17 * k
+            ton *= 1 - .65 * np.exp(-(((x - B[0]) / .017) ** 4 + ((y - B[1] + 9 * (x - B[0]) ** 2) / (.0027 if FRAU else .0036)) ** 2)) * (zt > .08); a = h.v[h.ist_auge & (h.v[:, 0] > 0)].mean(0); r = np.hypot(x - a[0], y - a[1]); ton = np.where(X[:, 9] > .99, np.where(r < .0026, .06, np.where(r < .0062, .32, .95)), ton)
         n = einh(X[:, 3:6]); hoch.append((X[:, :3], F, n - haut.normalen(X[:, :3], F), np.zeros(len(X)), np.full(len(X), 63), ton))
     kn_y = lambda y: .905 + (y - kn['upperleg01.L'][0][1]) * 1.042
     gel |= dict(becken=[0, .905, -.015], bauch=[0, kn_y(kn['spine04'][0][1]), -.030], brust=[0, kn_y(kn['spine03'][1][1]), -.040], hals=kopf_(kn['neck01'][0]), kopf=kopf_(kn['head'][0]), scheitel=kopf_(kn['head'][1]))
     for s, m in (('L', 1), ('R', -1)): gel |= {k + s: np.array(q) * [m, 1, 1] for k, q in dict(schulter=(.022, 1.405, -.005), oa=M['schulter'], ua=M['ellbogen'], hand=M['hand'], os=M['huefte'], us=M['knie'], fuss=M['fuss'], zehen=(.085, .02, .085)).items()}
+    if FRAU:  # Haarknoten
+        a, b = np.meshgrid(np.linspace(0, np.pi, 33), np.linspace(0, 2 * np.pi, 48, endpoint=False), indexing='ij'); q = np.stack([np.sin(a) * np.cos(b), np.cos(a), np.sin(a) * np.sin(b)], -1).reshape(-1, 3); i = np.arange(32)[:, None] * 48 + np.arange(48); j = np.arange(32)[:, None] * 48 + (np.arange(48) + 1) % 48
+        F = np.concatenate([np.stack([i, j, i + 48], -1).reshape(-1, 3), np.stack([j, j + 48, i + 48], -1).reshape(-1, 3)]); F = F[(np.linalg.norm(np.cross(q[F[:, 1]] - q[F[:, 0]], q[F[:, 2]] - q[F[:, 0]]), axis=1)) > 1e-9]; sch = h.GES[(~h.ist_auge) & (np.abs(h.GES[:, 0]) < .13)]; oben = sch[sch[:, 1].argmax()]
+        p = kopf_(np.array([0, oben[1] - .012, oben[2] - .055]) + q * [.036, .030, .036] * (1 + .03 * np.sin(5 * b.reshape(-1) + 6 * a.reshape(-1)))[:, None]); w = np.zeros((len(p), len(KNOCHEN))); w[:, KNOCHEN.index('kopf')] = 1
+        n = haut.normalen(p, F); F = F if (n * (p - p.mean(0))).sum() > 0 else F[:, ::-1]; grob.append((p, F, w)); hoch.append((p, F, np.zeros_like(p), np.zeros(len(p)), np.full(len(p), 63), np.full(len(p), .17)))
     return grob, hoch, gel
 
 
-schluessel = hashlib.md5(b''.join((Path(__file__).parent / n).read_bytes() for n in ('haut.py', 'mensch.py', 'anatomie.py', 'netze.py')) + (str(mensch.OFFEN) + Path(__file__).read_text('utf-8').split('# ---------- Verein')[0]).encode()).hexdigest()[:10]; ablage = Path(tempfile.gettempdir()) / f'figur-dicht-{schluessel}.npy'
+schluessel = hashlib.md5(b''.join((Path(__file__).parent / n).read_bytes() for n in ('haut.py', 'mensch.py', 'lesen.py', 'anatomie.py', 'netze.py')) + (str(mensch.OFFEN) + str(FRAU) + Path(__file__).read_text('utf-8').split('# ---------- Verein')[0]).encode()).hexdigest()[:10]; ablage = Path(tempfile.gettempdir()) / f'figur-dicht-{schluessel}.npy'
 if ablage.exists(): grob, hoch, gel = np.load(ablage, allow_pickle=True)
 else: grob, hoch, gel = dicht(); o = np.empty(3, object); o[:] = [grob, hoch, gel]; np.save(ablage, o, allow_pickle=True)
 sag('dichte Haut fertig')
 
 # ---------- Vereinfachen ----------
-def buff(p, F): q = kraeftig(p); return q, haut.normalen(q, F)
+def weich(p, F, runden):
+    """Hautschicht: Muskelstränge vor allem an Brust und Bauch glätten, Übergänge zu Kopf, Hand und Fuß bleiben"""
+    g = (weichheit(p) * (1 - np.clip(haut.geschlossen(p) * 4, 0, 1)))[:, None]; G = haut.mitteln(F, len(p))
+    for _ in range(runden): p = p + .6 * g * (G @ p - p); p = p - .55 * g * (G @ p - p)
+    return p
+
+
+grob[0] = (weich(grob[0][0], grob[0][1], RUNDEN), *grob[0][1:]); p, F, nz, *r = hoch[0]; g = weichheit(p); hoch[0] = (weich(p, F, RUNDEN * 4), F, nz * (1 - .75 * g)[:, None], *r); sag('Hautschicht')
+
+
+def buff(p, F): q = gestalt(p); return q, haut.normalen(q, F)
 
 
 P, N, W, FF, o = [], [], [], [], 0
-for (p, F, w), ziel in zip(grob, (68000, 15000, 5000, 5000, 7000)):
+for (p, F, w), ziel in zip(grob, (68000, 15000, 5000, 5000, 7000, 1500)):
     q, n = buff(p, F)
     if len(F) < 100000: F = F[sichtbar(q, F, (q[:0], F[:0]), n=60)[0][F].max(1) >= 2]  # Mundhöhle und andere verdeckte Flächen weglassen
     F = verringern(q, n, F, ziel)
@@ -199,8 +218,8 @@ b_n = bild(bn * .5 + .5, 'JPEG', quality=86, subsampling=0); b_f = bild(np.stack
 # ---------- Punkte an den Schnittkanten verdoppeln und ablegen ----------
 eck = np.concatenate([F.reshape(-1, 1), np.repeat(st, 3)[:, None]], 1); _, i, k = np.unique(eck, axis=0, return_index=True, return_inverse=True); u = F.reshape(-1)[i]; I = k.reshape(-1, 3); I = I[np.argsort(I.min(1), kind='stable')]; assert len(u) < 65536, len(u)
 bi = np.argsort(-W[u], 1, kind='stable')[:, :4]; bw = np.take_along_axis(W[u], bi, 1); bw /= bw.sum(1, keepdims=True); skala = float(np.abs(P).max()); b64 = lambda a: base64.b64encode(a if isinstance(a, bytes) else a.tobytes()).decode()
-g = {k: (np.array(q) if k.startswith('quer') else kraeftig(np.array([q], float))[0]) for k, q in gel.items()}; rumpf = P[(np.abs(P[:, 0]) < .12) & (P[:, 1] > .85) & (P[:, 1] < 1.40)]
+g = {k: (np.array(q) if k.startswith('quer') else gestalt(np.array([q], float))[0]) for k, q in gel.items()}; rumpf = P[(np.abs(P[:, 0]) < .12) & (P[:, 1] > .85) & (P[:, 1] < 1.40)]
 aus = dict(n=len(u), skala=skala, knochen=KNOCHEN, muskeln=MUSKELN, gelenke={k: [round(float(x), 4) for x in q] for k, q in g.items()}, ruecken=round(float(g['becken'][2] - rumpf[:, 2].min()), 3), pos=b64(np.round(P[u] / skala * 32767).astype('<i2')), nor=b64(np.round(N[u] * 127).astype(np.int8)), bi=b64(bi.astype(np.uint8)), bw=b64(np.round(bw * 255).astype(np.uint8)), uv=b64(np.round((UV.reshape(-1, 2)[i] + .5) / BILD * 65535).astype('<u2')), drei=b64(I.astype('<u2')), richtung=b64(b_n), flaeche=b64(b_f), muskel=b64(b_m))
-ziel_ = Path(__file__).parent / ('figur-modell-offen.js' if mensch.OFFEN else 'figur-modell.js')
+ziel_ = Path(__file__).parent / f"figur-modell{'-frau' if FRAU else ''}{'-offen' if mensch.OFFEN else ''}.js"
 ziel_.write_text('/* Erzeugt von modell/bauen.py, nicht von Hand ändern. Kopf, Fäuste und Knochengewichte: MakeHuman (CC0). Körper: BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The open source atlas of anatomy - CC-BY-SA 4.0. Diese Datei steht unter CC-BY-SA 4.0. */\nwindow.KOERPER=' + json.dumps(aus, separators=(',', ':')) + ';\n', encoding='utf-8')
 sag(ziel_.stat().st_size // 1024, 'KB, Bilder', [len(b) // 1024 for b in (b_n, b_f, b_m)], 'Punkte', len(u), 'Dreiecke', len(I), 'Rücken', aus['ruecken'], 'ohne Fläche:', [q for j, q in enumerate(MUSKELN) if not (code == j).any()])

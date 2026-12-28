@@ -12,7 +12,7 @@ if (!online.test(html)) throw new Error('Schrift-Link im Prototyp nicht gefunden
 rmSync(www, { recursive: true, force: true });
 mkdirSync(www, { recursive: true });
 copyFileSync(join(app, 'node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2'), join(www, 'hanken.woff2'));
-copyFileSync(join(app, '..', 'prototype', 'koerper.js'), join(www, 'koerper.js'));
+for (const f of ['koerper.js', 'koerper-frau.js']) copyFileSync(join(app, '..', 'prototype', f), join(www, f));
 copyFileSync(join(app, '..', 'prototype', 'en.js'), join(www, 'en.js'));
 cpSync(join(app, '..', 'prototype', 'bilder'), join(www, 'bilder'), { recursive: true });
 writeFileSync(join(www, 'index.html'), html.replace(online,

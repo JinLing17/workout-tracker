@@ -29,7 +29,7 @@ function stellung(P,u='a'){const A=P[u]||(u=='m'?misch(P.a,P.b,.5):P.a),w=(s,k,d
  const n=A.n||0,r=A.r||0,k=A.k||0,W=ry(A.w||0),dr=x=>mm(W,mm(rx(n),mm(ry(A.ro||0),rx(x))));q.becken=[A.hx||0,...A.h];
  R.becken=dr(0);R.bauch=dr(r*.5);R.brust=dr(r);R.hals=dr(r+k*.5);R.kopf=dr(r+k);
  const kette=(c,p)=>q[c]=add(q[p],app(R[p],sub(J[c],J[p])));kette('bauch','becken');kette('brust','bauch');kette('hals','brust');kette('kopf','hals');q.scheitel=add(q.kopf,app(R.kopf,sub(J.scheitel,J.kopf)));
- const last=A.auf?add(q.brust,app(R.brust,sub(A.auf,J.brust))):A.schoss?add(q.becken,app(R.becken,sub(A.schoss,J.becken))):null,hz=[];
+ let last=A.auf&&A.auf!='hand'?add(q.brust,app(R.brust,sub(A.auf,J.brust))):A.schoss?add(q.becken,app(R.becken,sub(A.schoss,J.becken))):null,hz=[];
  for(const s of'LR'){const m=s=='L'?1:-1,sp=v=>[v[0]*m,v[1],v[2]],sch='schulter'+s,oa='oa'+s,ua='ua'+s,ha='hand'+s;
   /* Gilt für diese Seite ein Ziel (g, gx) oder eine Richtung (oa, ua)? */
   const X=A[s]||{},ziel=X.g?true:X.oa?false:!!(A.g||A.gx!=null),rel=v=>w(s,'rel')?app(R.brust,sp(v)):sp(v),hf=w(s,'hf'),pol=w(s,'e',[1,-1,-.3]),offen=hf&&ziel;
@@ -50,6 +50,8 @@ function stellung(P,u='a'){const A=P[u]||(u=='m'?misch(P.a,P.b,.5):P.a),w=(s,k,d
   /* Fuß: am = folgt dem Schienbein, fk = folgt dem Becken, sonst flach am Boden. fp = Spitze nach unten, zh = Zehen dagegen angehoben */
   const fp=w(s,'fp',0),aus=w(s,'aus',P.aus||0)*m,fuss=x=>w(s,'fk')?mm(R.becken,rx(x)):w(s,'am')||w(s,'frel')?mm(R['us2'+s],rx(x)):mm(ry(aus),rx(x));
   R[fu]=fuss(fp);R['zehen'+s]=fuss(fp-w(s,'zh',0));q['zehen'+s]=add(q[fu],app(R[fu],sub(J['zehen'+s],J[fu])))}
+ /* auf:'hand' = die Stange liegt in den nach oben gedrehten Handflächen, passt so zu jeder Figur */
+ if(A.auf=='hand'){last=mul(add(...hz.map(h=>{const n=nrm(cross(h.f,h.q));return add(h.p,n,n[1]<0?-.031:.031)})),.5);last[0]=0}
  return{q,R,hz,last,A}}
 /* Knierichtung senkrecht zum Knochen */
 const x3=(k,d)=>nrm(add(k,d,-dot(k,d)));

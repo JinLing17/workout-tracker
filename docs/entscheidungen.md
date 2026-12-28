@@ -114,7 +114,8 @@ Beschlossen am 27.12.2026, **umgesetzt** am 27.12.2026 (Branch `uebungsdetails`)
 - Muskelkarte (Übung, laufendes Workout, Zusammenfassung, Verlauf): die Figur von vorn und hinten. Die App färbt die Muskeln selbst ein. Antippen nennt den Namen und umrandet genau diesen Muskel (vorn und hinten, beide Seiten), kein Kasten um das ganze Bild. Dazu passende Einträge auf derselben Seite werden mit umrandet: Muskelnamen, Zeilen der Satzliste und die Übungen eines gespeicherten Workouts. Nochmal oder daneben tippen hebt die Auswahl auf
 - Trainierte Muskeln eines Workouts: Farbe und Balken folgen gleichmäßig den Sätzen, von fast weiß bis voll rot ab 8 Sätzen (vorher ab 5 und schon ein Satz kräftig, dadurch sah alles gleich aus). Unterstützende Sätze zählen halb, Aufwärmsätze nicht. Feste Skala, damit Workouts untereinander vergleichbar bleiben. Darunter die direkt trainierten Muskeln als Balken (kräftig = direkt, blass = unterstützend, "3 + 6"), nur unterstützende klein mit Anzahl. Dieselbe Ansicht im laufenden Workout und in der Zusammenfassung
 - Aufbau der Figur: Muskeln und Knochen aus Z-Anatomy (CC BY-SA 4.0, `modell/z-anatomy/`), kräftiger gemacht (`modell/kraeftig.py`, dort auch die Breite: 8 % schmaler als zuerst, der Hals auf die Breite des Kopfs gebracht, damit der Kopf zum Körper passt), darüber eine Haut gezogen (`modell/haut.py`). Kopf, Fäuste und Knochengewichte aus MakeHuman (CC0, `modell/mensch.py`). Verworfen: gezeichnete Muskelumrisse (wirkten wie Rüstungsplatten), aufgemalte Muskeln (flach), freiliegende Muskeln mit aufgesetztem Kopf (verstörend)
-- `python modell/bauen.py` erzeugt das Modell mit Fäusten, mit `HAND=offen` als Umgebungsvariable das mit flachen Händen (Liegestütz, Dehnen). `node modell/bilder.mjs` zeichnet daraus `prototype/bilder/` und `prototype/koerper.js` (beides nicht von Hand ändern). Stellungen und Geräte aller Übungen stehen in `modell/posen.js`. Die App selbst enthält kein 3D, nur die fertigen Bilder
+- Zwei Figuren, Mann und Frau (28.12.2026), wählbar in den Einstellungen und bei der Einrichtung, Vorgabe Mann. Beide aus demselben Anatomiemodell und mit denselben Stellungen (`modell/gestalt.py`): Der Mann ist etwas weniger muskulös als zuerst, die Muskelstränge an Brust und Bauch sind unter einer glatten Haut verschwunden. Die Frau hat schmalere Schultern und Taille, breitere Hüfte, eigenes Gesicht und Haarknoten. Die Wahl ändert nur die Bilder, keine Berechnung. Die APK wächst dadurch von 22 auf 36 MB
+- `python modell/bauen.py` erzeugt das Modell mit Fäusten, mit `HAND=offen` als Umgebungsvariable das mit flachen Händen (Liegestütz, Dehnen), mit `FIGUR=frau` jeweils die Frau. `node modell/bilder.mjs` zeichnet daraus `prototype/bilder/` und `prototype/koerper.js`, mit `FIGUR=frau` `prototype/bilder/frau/` und `prototype/koerper-frau.js` (alles nicht von Hand ändern). Nach Änderungen an Stellungen beide zeichnen. Stellungen und Geräte aller Übungen stehen in `modell/posen.js`. Die App selbst enthält kein 3D, nur die fertigen Bilder
 - Lizenz: Z-Anatomy und BodyParts3D müssen in der App genannt werden (Einstellungen > Über die App), die daraus erzeugte Figur steht unter derselben Lizenz. Bilder aus Strong und Hevy sind nur Stilmuster, nichts daraus wird übernommen
 - Alle 225 Übungen haben Bilder der Figur, auch die kleinen Vorschaubilder. Halteübungen und Ausdauer (außer Rudergerät) haben ein Bild, kleine Übungen für ein Gelenk Start und Ende, die übrigen einen Ablauf aus drei oder vier Bildern (`zeig` am Ende von `modell/posen.js`). Übungen aus drei Teilen (`teile`) haben ein Bild je Teil. Neue Übung: Eintrag in `EX` und Stellung in `modell/posen.js`, dann `bilder.mjs`. Eigene Übungen zeigen den Anfangsbuchstaben oder mit `bild` die Bilder einer anderen Übung
 
@@ -188,6 +189,15 @@ Beschlossen und **umgesetzt** am 28.12.2026 (Branch `einstellungen`), im Browser
 - Die Benachrichtigungen der Pause folgen der Sprache der App. Ohne Glocke kommt die Benachrichtigung am Ende lautlos
 - "Alles löschen" behält die Einstellungen
 - Die Streifen hinter Status- und Navigationsleiste übernehmen die Farbe der Seite (`AppearancePlugin`), sonst wären die Symbole unsichtbar, wenn App und Handy verschieden hell sind
+
+## Einrichtung beim ersten Start
+
+Beschlossen und **umgesetzt** am 28.12.2026 (Branch `figur-und-einrichtung`), im Browser und im Emulator geprüft, noch nicht auf einem echten Handy.
+
+- Drei kurze Schritte: Sprache und Figur; Größe und Körpergewicht; Aussehen, Pause, Glocke, Vibration, Bildschirm, Import aus Strong. Alles freiwillig, "Überspringen" beendet sie
+- Größe und Gewicht werden als heutiger Eintrag im Verlauf gespeichert, nicht als eigene Einstellung
+- Erscheint nur, wenn noch nichts gespeichert ist. Wer schon Daten hat, sieht sie nach dem Update nicht. Auch nach "Alles löschen" kommt sie nicht wieder
+- Zurück geht einen Schritt zurück. Sprachwechsel lädt die Seite neu und bleibt in der Einrichtung
 
 ## Aus der UX-Prüfung
 
