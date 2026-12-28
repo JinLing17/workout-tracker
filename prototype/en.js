@@ -314,13 +314,14 @@ Alle Einträge zu Körpergewicht und Größe werden gelöscht. Auch das laufende
 Eigene Übungen, Pausenzeiten und Einstellungen bleiben. = Custom exercises, rest times and settings stay.
 Einträge löschen = Delete entries
 Vorher Export speichern = Save export first
+Android sichert deine Daten zusätzlich verschlüsselt im Google-Konto, wenn die Sicherung am Handy eingeschaltet ist und eine Displaysperre eingerichtet ist. = Android also backs up your data, encrypted, to your Google account if backup is turned on and a screen lock is set.
 Der Export ist deine Sicherung. Beim Einlesen kommt dazu, was hier fehlt, Vorhandenes bleibt unverändert. = The export is your backup. Restoring adds what is missing here and leaves existing data unchanged.
 Das ist kein Export, den die App lesen kann. = This is not an export the app can read.
 Die Datei enthält Übungen, die diese Version nicht kennt. Bitte zuerst die App aktualisieren. = The file contains exercises this version doesn't know. Please update the app first.
 Körperwerte = Body entries
 Alles aus dieser Datei ist schon da. = Everything in this file is already here.
 Export übernommen = Export restored
-Nach dem ersten Workout siehst du hier Volumen, Rekorde und trainierte Muskeln. Eingaben bleiben nur auf diesem Gerät. = After your first workout you'll see volume, records and trained muscles here. Your entries stay on this device only.
+Nach dem ersten Workout siehst du hier Volumen, Rekorde und trainierte Muskeln. Deine Eingaben werden auf diesem Gerät gespeichert. = After your first workout you'll see volume, records and trained muscles here. Your entries are saved on this device.
 Treffer = Matches
 Ähnliche Treffer = Similar matches
 Kein genauer Treffer. = No exact match.

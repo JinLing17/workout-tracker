@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12 und neuer. In app_webview liegt der gesamte Zustand der App. Alles andere bleibt weg, damit Android nach
+     einer Wiederherstellung wieder nach der Erlaubnis für Benachrichtigungen fragt. Unverschlüsselt wird nichts hochgeladen. -->
+<data-extraction-rules>
+    <cloud-backup disableIfNoEncryptionCapabilities="true">
+        <include domain="root" path="app_webview" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="root" path="app_webview" />
+    </device-transfer>
+</data-extraction-rules>

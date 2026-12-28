@@ -11,7 +11,7 @@ Stand: 27.12.2026, aus dem gemeinsamen Durchgang. Hintergrund: [recherche.md](re
 | Nutzer | ich und Freunde, jeder für sich |
 | Plattform | Android nativ. iOS vorerst draußen |
 | Pausen-Alarm | muss auch bei gesperrtem Handy kommen |
-| Daten | lokal auf dem Gerät, kein Konto, kein Server, Export als Datei |
+| Daten | lokal auf dem Gerät, kein Konto, kein eigener Server, Export als Datei, dazu die verschlüsselte Android-Sicherung (siehe unten) |
 
 ## Tracking
 
@@ -204,6 +204,10 @@ Beschlossen und **umgesetzt** am 28.12.2026 (Branch `ux-top-fuenf`), im Browser 
 - Vorlesefunktion: Der zuletzt benutzte Knopf behält nach dem Neuzeichnen den Fokus, Dialoge tragen ihren Titel als Namen. Mit TalkBack selbst noch nicht geprüft
 - RIR wird beim ersten Mal mit einem Satz erklärt. Uhr, Reiter und Dialogtitel brechen bei sehr großer Schrift um
 
-Offen: Soll Android die Daten zusätzlich automatisch im Google-Konto sichern (Auto Backup)? Das widerspricht "kein Server" nur teilweise und ist nicht entschieden.
+### Android-Sicherung
 
-**Offen: automatische Android-Sicherung.** Im Emulator (Android 16, lokaler Transport) am 28.12.2026 ausprobiert: Mit `allowBackup="true"` waren nach Deinstallation und Neuinstallation 300 Workouts und die Einstellungen unverändert zurück, mit dem heutigen `false` nichts. Eingebaut ist sie nicht, weil die Daten dann auch im Google-Konto des Nutzers liegen. Nicht geprüft: echter Weg über Google und ein zweites Handy.
+Beschlossen und **umgesetzt** am 28.12.2026, im Emulator (Android 16) geprüft: Nach Deinstallation und Neuinstallation sind Workouts und Einstellungen unverändert da. Nicht geprüft: der echte Weg über Google und der Umzug auf ein anderes Handy.
+
+- Android legt die Daten automatisch im Google-Konto des Nutzers ab, etwa einmal pro Nacht, wenn die Sicherung am Handy eingeschaltet ist. Einen eigenen Server gibt es weiterhin nicht, der Export bleibt
+- Nur verschlüsselt: Ohne Displaysperre und unter Android 8 wird nichts hochgeladen
+- Gesichert wird nur der Speicher der Oberfläche (`backup_rules.xml`). Ob schon nach der Erlaubnis für Benachrichtigungen gefragt wurde, merkt sich Android je Gerät, nach einer Wiederherstellung fragt die App also neu

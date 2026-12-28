@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 9 bis 11: nur verschlüsselt in die Cloud oder direkt von Handy zu Handy. -->
+<full-backup-content>
+    <include domain="root" path="app_webview" requireFlags="clientSideEncryption" />
+    <include domain="root" path="app_webview" requireFlags="deviceToDeviceTransfer" />
+</full-backup-content>

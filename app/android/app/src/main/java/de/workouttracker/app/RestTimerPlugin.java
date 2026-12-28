@@ -64,6 +64,8 @@ public class RestTimerPlugin extends Plugin {
     private void resolvePermission(PluginCall call, boolean granted) {
         JSObject result = new JSObject();
         result.put("notifications", granted);
+        // Noch nie gefragt. Steht nur auf diesem Gerät, nach einer Wiederherstellung wird also neu gefragt
+        result.put("neu", Build.VERSION.SDK_INT >= 33 && getPermissionState("notifications") == PermissionState.PROMPT);
         call.resolve(result);
     }
 
