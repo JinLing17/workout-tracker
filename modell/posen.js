@@ -198,4 +198,26 @@ negcrunch:{offen:1,cam:[62,10],ger:[schraegab],a:{h:[.60,0],n:-112,k:6,f:[.12,.4
 situp:{hand:'ne',cam:[62,10],ger:[schraegab],a:{h:[.60,0],n:-112,k:6,f:[.12,.40,.42],kn:[.1,1,.2],am:1,...GEKREUZT},b:{h:[.60,0],n:-24,k:0,f:[.12,.40,.42],kn:[.1,1,.2],am:1,...GEKREUZT}},
 crunchm:{hand:'ne',cam:[62,8],ger:[sitz([.56,0],-6),T=>{griffe(T);T.hz.forEach((h,i)=>{const s=i?-1:1,o=[.34*s,h.p[1],h.p[2]],u=[.34*s,.74,-.02];T.stab(h.p,o,.016,T.STAHL);T.stab(o,u,.022);T.quader([.34*s,.37,-.02],[.025,.37,.025]);T.quader([.34*s,.025,-.02],[.025,.025,.22])})}],a:{...SITZ,n:-6,rel:1,oa:[.35,.35,1],ua:[-.10,1,-.35]},b:{...SITZ,n:4,r:44,k:10,rel:1,oa:[.35,.35,1],ua:[-.10,1,-.35]}}});
 function maschineKnie(T,seite){T.beide(s=>{const k=T.q[s>0?'usL':'usR'],o=T.q[s>0?'osL':'osR'],d=T.nrm(T.sub(k,o)),n=T.nrm(T.cross([0,1,0],d)),v=T.mul(n,(n[0]*s>0?1:-1)*seite),p=T.add(T.add(k,d,-.05),v,.095);T.stab(T.add(p,d,-.10),T.add(p,d,.08),.045,T.POLSTER);const u=[p[0],.30,p[2]];T.stab(p,u,.02);T.stab(u,[.10*s,.30,.0],.022)})}
+/* ---------- Ablauf: welche Haltungen die App in welcher Reihenfolge zeigt ----------
+   a, b und c, d stehen oben oder hier, m ist die Mitte. Eine Haltung darf mehrfach vorkommen, etwa am Ende wieder der Start.
+   Ohne Eintrag: Start und Ende, bei nur einer Haltung ein Bild ohne Beschriftung */
+const P=window.POSEN,zeig=(ids,namen,folge)=>ids.split(' ').forEach(id=>{P[id].zeig=namen.split('|').map((n,i)=>[folge[i],n])});
+P.clean.c={h:[.80,-.20],n:42,k:-20,f:[.13,.075,0],kn:[.2,0,1],g:[.27,.52,.04],e:[1,0,-1]};
+P.clean.d={h:[.97,.02],n:-4,f:[.13,.13,-.02],fp:28,zh:28,g:[.25,1.08,.15],e:[1,.55,-.1],hub:.04};
+P.pushp.c={...P.pushp.a,h:[.885,0],n:0,kn:[.2,0,1]};
+P.swing.m={h:[.85,-.10],n:24,k:-12,f:[.22,.075,0],kn:[.35,0,1],g:[.045,.72,.34],e:[1,-.2,-.2]};
+P.slam.m={h:[.76,-.14],n:26,k:-8,f:[.19,.075,0],kn:[.35,0,1],oa:[.08,.12,1],ua:[-.12,.05,1],hq:[0,-.3,1]};
+P.box.c={h:[1.18,.20],n:26,k:-10,f:[.13,.60,.28],kn:[.2,.2,1],fp:22,oa:[.12,.45,1],ua:[-.04,.55,1]};
+P.box.d={h:[1.38,.80],n:0,f:[.14,.575,.80],kn:[.2,0,1],oa:[.12,-1,.05],ua:[.06,-1,.15]};
+P.weit.c={h:[.56,1.02],n:40,k:-20,f:[.14,.075,1.22],kn:[.25,0,1],oa:[.12,-.30,1],ua:[-.05,-.10,1]};
+P.vert.c={h:[.68,-.18],n:34,k:-16,f:[.14,.075,-.02],kn:[.25,0,1],oa:[.14,-.45,1],ua:[-.05,-.10,1]};
+zeig('bank schraeg khbank khschraeg engbank liege liegegr pike dip knie front goblet hack presse ausfall bss pistol cossack rdl','Start|Ablassen|Unten|Wieder hoch','amba');
+zeig('jeff','Start|Abrollen|Unten|Aufrollen','amba');zeig('nordic','Start|Ablassen|Unten|Zurück','amba');zeig('abwheel','Start|Ausrollen|Weit vorn|Zurückrollen','amba');
+zeig('klimm chin klimmband invrow','Hängen|Hochziehen|Oben|Ablassen','amba');
+zeig('kreuz sumo trapbar','Start|Anheben|Stehen|Absetzen','amba');zeig('thrust bridge beinheb','Start|Anheben|Oben|Ablassen','amba');
+zeig('press khpress','Start|Drücken|Oben|Ablassen','amba');zeig('situp','Start|Aufrichten|Oben|Ablassen','amba');zeig('stepup','Aufsetzen|Hochdrücken|Oben|Absteigen','amba');
+zeig('ruderg','Vorn|Beine drücken|Hinten|Vorrollen','amba');
+zeig('clean','Start|Ziehen|Strecken|Auffangen','acdb');zeig('pushp','Start|Einknicken|Hochdrücken|Ablassen','cabc');zeig('swing','Hinten|Hüfte strecken|Oben|Zurück','amba');
+zeig('slam','Über Kopf|Schleudern|Boden','amb');zeig('box','Absprung|Flug|Landen|Aufrichten','acbd');zeig('weit vert','Absprung|Flug|Landen','abc');zeig('ytw','Y|T|W','abc');
+for(const p of Object.values(P))p.zeig??=p.b?[['a','Start'],['b','Ende']]:[['a','']];
 })();

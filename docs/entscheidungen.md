@@ -93,7 +93,7 @@ Beschlossen am 27.12.2026, **im Prototyp umgesetzt** am 27.12.2026 (Branch `uebu
 
 - Drei Reiter: Übersicht (Bilder, Rekorde, Muskeln), Verlauf (Diagramm oben, darunter jedes Workout als Karte), Ausführung (Bilder, Tipps, Variationen). Keine Rangliste, da ohne Konto und Server
 - Tippen auf den Übungsnamen im Workout öffnet die Übersicht, bei noch nie gemachten Übungen die Ausführung
-- Nur Standbilder: Start und Ende nebeneinander. Animationen der Übungen sind vorerst gestrichen (27.12.2026), samt Umschalter und Pause-Knopf. Der Code dafür steht in der Git-Historie (bis `bec73b2`). Keine Bilder aus Hevy übernehmen
+- Nur Standbilder, zwei bis vier je Übung, siehe "Ablaufbilder, Großansicht und Filter". Animationen der Übungen sind vorerst gestrichen (27.12.2026), samt Umschalter und Pause-Knopf. Der Code dafür steht in der Git-Historie (bis `bec73b2`). Keine Bilder aus Hevy übernehmen
 - Zusätzliche Kennzahlen bei Gewicht × Wiederholungen: Volumen je Satz und je Einheit. Beide Seiten zählen zusammen, Aufwärmsätze zählen nicht. Rekorde zeigen das Datum, an dem der Wert zuerst erreicht wurde
 - Aussehen bleibt wie bisher (Farben, Schrift, hell/dunkel nach Handy), nur der Aufbau kommt von Hevy
 
@@ -116,7 +116,7 @@ Beschlossen am 27.12.2026, **umgesetzt** am 27.12.2026 (Branch `uebungsdetails`)
 - Aufbau der Figur: Muskeln und Knochen aus Z-Anatomy (CC BY-SA 4.0, `modell/z-anatomy/`), kräftiger gemacht (`modell/kraeftig.py`, dort auch die Breite: 8 % schmaler als zuerst, der Hals auf die Breite des Kopfs gebracht, damit der Kopf zum Körper passt), darüber eine Haut gezogen (`modell/haut.py`). Kopf, Fäuste und Knochengewichte aus MakeHuman (CC0, `modell/mensch.py`). Verworfen: gezeichnete Muskelumrisse (wirkten wie Rüstungsplatten), aufgemalte Muskeln (flach), freiliegende Muskeln mit aufgesetztem Kopf (verstörend)
 - `python modell/bauen.py` erzeugt das Modell mit Fäusten, mit `HAND=offen` als Umgebungsvariable das mit flachen Händen (Liegestütz, Dehnen). `node modell/bilder.mjs` zeichnet daraus `prototype/bilder/` und `prototype/koerper.js` (beides nicht von Hand ändern). Stellungen und Geräte aller Übungen stehen in `modell/posen.js`. Die App selbst enthält kein 3D, nur die fertigen Bilder
 - Lizenz: Z-Anatomy und BodyParts3D müssen in der App genannt werden (Verlauf > Körper & Daten), die daraus erzeugte Figur steht unter derselben Lizenz. Bilder aus Strong und Hevy sind nur Stilmuster, nichts daraus wird übernommen
-- Alle 124 Übungen haben Bilder der Figur, auch die kleinen Vorschaubilder. Halteübungen und Ausdauer (außer Rudergerät) haben ein Bild, alle anderen Start und Ende. Übungen aus drei Teilen (`teile`) haben ein Bild je Teil. Neue Übung: Eintrag in `EX` und Stellung in `modell/posen.js`, dann `bilder.mjs`. Eigene Übungen zeigen den Anfangsbuchstaben oder mit `bild` die Bilder einer anderen Übung
+- Alle 124 Übungen haben Bilder der Figur, auch die kleinen Vorschaubilder. Halteübungen und Ausdauer (außer Rudergerät) haben ein Bild, kleine Übungen für ein Gelenk Start und Ende, die übrigen einen Ablauf aus drei oder vier Bildern (`zeig` am Ende von `modell/posen.js`). Übungen aus drei Teilen (`teile`) haben ein Bild je Teil. Neue Übung: Eintrag in `EX` und Stellung in `modell/posen.js`, dann `bilder.mjs`. Eigene Übungen zeigen den Anfangsbuchstaben oder mit `bild` die Bilder einer anderen Übung
 
 ## Technik
 
@@ -159,3 +159,14 @@ Beschlossen am 27.12.2026, **umgesetzt** am 27.12.2026 (Branch `uebungsdetails`)
 - Übungen je Seite: Strong kennt nur einen Wert, er gilt für beide Seiten. Pausenzeiten kommen mit, wenn hier noch keine eingestellt ist. Notizen werden nicht übernommen
 - Exportdateien enthalten persönliche Daten und gehören nicht ins Git (`.gitignore`)
 - Export: Verlauf, Körper & Daten, "Export speichern" legt alles als JSON-Datei ab, den Ort wählt man im Dialog von Android. Die gewählten Zuordnungen stehen darin unter `impz`
+
+## Ablaufbilder, Großansicht und Filter
+
+Beschlossen und **umgesetzt** am 28.12.2026 (Branch `ablaufbilder`), im Browser geprüft, noch nicht auf einem echten Handy.
+
+- Ablauf statt nur Start und Ende: Übungen, die oben beginnen (Liegestütz, Kniebeuge, Bankdrücken), zeigen auch den Weg zurück: Start, Ablassen, Unten, Wieder hoch. Komplexe Bewegungen (Power Clean, Push Press, Box Jump, Sprünge, Medizinball-Slam) haben eigene Zwischenhaltungen und sprechende Namen. Kleine Übungen für ein Gelenk bleiben bei zwei Bildern, weil ein drittes nichts Neues zeigt
+- Technik: Haltung `m` ist die berechnete Mitte zwischen `a` und `b` oder eigens angegeben. Eine Haltung darf im Ablauf mehrfach vorkommen und wird nur einmal gespeichert
+- Tippen auf das Bild einer Übung öffnet überall die Übung: Übungsliste, Auswahl, gespeichertes Workout, auch bei zugeklappten Übungen im laufenden Workout. In der Auswahl wählt der Name weiter aus
+- In der Übung öffnet Tippen auf ein Bild die Großansicht: wischen blättert, doppelt tippen oder zwei Finger vergrößern. Bilder dafür 840 statt 560 Punkte breit
+- Muskelnamen unter der Muskelkarte sind antippbar und markieren den Muskel im Bild, das dabei ins Sichtfeld rollt. Gilt für Übungen und Workouts
+- Übungen filtern nach Gerät, Muskel (Hauptmuskel vor unterstützend) und ob schon trainiert, zusätzlich zu Suche und Gruppe. Sortieren: Meine zuerst (Standard), Zuletzt gemacht, Lange nicht gemacht, Am häufigsten, Name. Die Sortierung bleibt gespeichert, Filter gelten bis zur nächsten Auswahl. Eigene Übungen können ein Gerät bekommen

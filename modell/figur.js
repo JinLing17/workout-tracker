@@ -18,7 +18,14 @@ const dirMix=(a,b,u)=>app(slerp(EINS,kurz(a,b),u),nrm(a));
 const J=K.gelenke,GRIFF=.085,L={};for(const s of'LR'){L['oa'+s]=len(sub(J['ua'+s],J['oa'+s]));L['ua'+s]=len(sub(J['hand'+s],J['ua'+s]));L['os'+s]=len(sub(J['us'+s],J['os'+s]));L['us'+s]=len(sub(J['fuss'+s],J['us'+s]))}
 const zwei=(S,T,a,b,pol)=>{const v=sub(T,S),d=Math.min(len(v),(a+b)*.9985),x=nrm(v),c=(a*a+d*d-b*b)/(2*d),h=Math.sqrt(Math.max(0,a*a-c*c)),p=nrm(add(pol,x,-dot(pol,x)));return{m:add(add(S,x,c),p,h),e:add(S,x,d)}};
 /* Stellung aus posen.js: u = 0 ist Start, u = 1 Ende. L und R überschreiben Angaben für eine Seite */
-function stellung(P,u){const A=(u==2?P.c:u&&P.b)||P.a,w=(s,k,d)=>A[s]&&k in A[s]?A[s][k]:A[k]??d,q={},R={};
+/* Haltung zwischen A und B, t von 0 bis 1. Fehlt eine Angabe auf einer Seite, gilt die der anderen, bei Winkeln 0 */
+function misch(A,B,t){const W=['n','r','k','ro','w','hub','fp','hx','aus','zh'],o={};
+ const z=(a,b,k)=>{if(W.includes(k)){a??=0;b??=0}return a==null?b:b==null?a:typeof a=='number'&&typeof b=='number'?a+(b-a)*t:Array.isArray(a)&&Array.isArray(b)?a.map((x,i)=>x+(b[i]-x)*t):a};
+ for(const k of new Set([...Object.keys(A),...Object.keys(B)]))if(k!='L'&&k!='R')o[k]=z(A[k],B[k],k);
+ for(const s of'LR')if(A[s]||B[s]){o[s]={};for(const k of new Set([...Object.keys(A[s]||{}),...Object.keys(B[s]||{})]))o[s][k]=z(A[s]?.[k]??A[k],B[s]?.[k]??B[k],k)}
+ return o}
+/* u = Name der Haltung. m ohne eigene Angaben liegt in der Mitte zwischen a und b */
+function stellung(P,u='a'){const A=P[u]||(u=='m'?misch(P.a,P.b,.5):P.a),w=(s,k,d)=>A[s]&&k in A[s]?A[s][k]:A[k]??d,q={},R={};
  const n=A.n||0,r=A.r||0,k=A.k||0,W=ry(A.w||0),dr=x=>mm(W,mm(rx(n),mm(ry(A.ro||0),rx(x))));q.becken=[A.hx||0,...A.h];
  R.becken=dr(0);R.bauch=dr(r*.5);R.brust=dr(r);R.hals=dr(r+k*.5);R.kopf=dr(r+k);
  const kette=(c,p)=>q[c]=add(q[p],app(R[p],sub(J[c],J[p])));kette('bauch','becken');kette('brust','bauch');kette('hals','brust');kette('kopf','hals');q.scheitel=add(q.kopf,app(R.kopf,sub(J.scheitel,J.kopf)));
@@ -111,7 +118,7 @@ function neu(cv){const gl=cv.getContext('webgl2',{antialias:true,stencil:true,al
  gl.bindFramebuffer(gl.FRAMEBUFFER,sfb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,stx,0);gl.drawBuffers([gl.NONE]);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.activeTexture(gl.TEXTURE0);
  let P,mitte,gross,gier=0,neig=0;const farbe=s=>{const c=document.createElement('canvas').getContext('2d');c.fillStyle=s;c.fillRect(0,0,1,1);return[...c.getImageData(0,0,1,1).data].slice(0,3).map(x=>x/255)};
  return{uebung(id,hp,un){P=POSEN[id];if(!P)return false;gl.useProgram(pr);const ak=new Uint8Array(NR.length*4),ton=Array.from({length:64},(_,i)=>{const m=K.muskeln[i];return hp.includes(m)?2:un.includes(m)?1:0});for(let i=0;i<NR.length;i++){const w=ton[NR[i]&63];ak[i*4]=w==2?255:0;ak[i*4+1]=w?255:0;ak[i*4+3]=255}gl.activeTexture(gl.TEXTURE3);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,1024,1024,0,gl.RGBA,gl.UNSIGNED_BYTE,ak);gl.generateMipmap(gl.TEXTURE_2D);[gier,neig]=P.cam;
-   const pk=[];for(const t of P.c?[0,1,2]:P.b?[0,1]:[0]){const s=stellung(P,t),g=geraete(P,s);pk.push(...Object.values(s.q),...s.hz.map(h=>h.p));for(let i=0;i<g.P.length;i+=15)pk.push([g.P[i],g.P[i+1],g.P[i+2]])}
+   const pk=[];for(const t of new Set(P.zeig.map(x=>x[0]))){const s=stellung(P,t),g=geraete(P,s);pk.push(...Object.values(s.q),...s.hz.map(h=>h.p));for(let i=0;i<g.P.length;i+=15)pk.push([g.P[i],g.P[i+1],g.P[i+2]])}
    const lo=[0,1,2].map(d=>Math.min(...pk.map(p=>p[d]))),hi=[0,1,2].map(d=>Math.max(...pk.map(p=>p[d])));mitte=mul(add(lo,hi),.5);gross={lo,hi,pk};return true},
   dreh(dx,dy){gier-=dx;neig=Math.max(-10,Math.min(60,neig+dy))},winkel:()=>[gier,neig],
   bild(t,far={}){if(!P)return;const b=cv.width,h=cv.height,g=gier*rad,e=neig*rad,ri=[Math.sin(g)*Math.cos(e),Math.sin(e),Math.cos(g)*Math.cos(e)],re=[Math.cos(g),0,-Math.sin(g)],ob=cross(ri,re),fov=24*rad;
