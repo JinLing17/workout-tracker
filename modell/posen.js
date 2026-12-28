@@ -1,4 +1,4 @@
-/* Stellungen und Geräte aller Übungen für die Bilder (bilder.mjs). a = Start, b = Ende, ohne b gibt es nur ein Bild.
+/* Stellungen und Geräte aller Übungen für die Bilder (bilder.mjs). a = Start, b = Ende, ohne b gibt es nur ein Bild, c = drittes Bild bei Übungen aus drei Teilen.
    Längen in Metern: x = seitlich (links +), y = oben, z = vorn, Boden bei y = 0. Alle Angaben gelten für die linke Seite und gespiegelt für rechts,
    L:{…} und R:{…} überschreiben sie für eine Seite (auch rechts gilt: x nach außen +).
    h: Hüfte [y,z], n: Neigung des Rumpfs in Grad (− = auf dem Rücken, 90 = auf dem Bauch), r: Rundung, k: Kopf gegen den Rumpf, ro: Rolle um die Wirbelsäule, hub: Schultern hoch
@@ -39,6 +39,9 @@ const hebel=(y,z,x=.46)=>T=>{T.hz.forEach((h,i)=>{const s=i?-1:1,o=[x*s,h.p[1],h
 const latturm=T=>{T.quader([0,2.08,.42],[.035,.03,.36]);T.quader([0,1.04,.78],[.04,1.04,.04]);T.quader([0,.5,.80],[.14,.36,.06],T.GUMMI);T.quader([0,.025,.55],[.2,.025,.3]);T.stab([-.24,.68,.26],[.24,.68,.26],.055,T.POLSTER);T.stab([0,.68,.26],[0,.68,.78],.02)};
 const kettle=ri=>T=>{const m=T.mitte,d=ri||T.nrm(T.add(T.hz[0].f,T.hz[1].f)),c=T.add(m,d,.17);T.kugel(c,.105);T.stab([-.075,m[1],m[2]],[.075,m[1],m[2]],.017,T.GUMMI);T.beide(s=>T.stab(T.add(m,[.075*s,0,0]),T.add(c,[.05*s,0,0],1),.016,T.GUMMI))};
 const BAND=[.10,.52,.44,.05],band=(T,p,q)=>T.stab(p,q,.013,BAND);
+
+/* Schrägbank, Kopf nach unten, Füße unter der Rolle */
+const schraegab=T=>{const c=T.add([0,.60,0],T.app(T.rx(-112),[0,.33,-K_RUECKEN-.03]));T.quader(c,[.15,.50,.035],T.POLSTER,-112,.03);T.quader([0,.22,-.52],[.03,.12,.03]);T.quader([0,.025,-.52],[.24,.025,.03]);T.quader([0,.26,.20],[.03,.26,.03]);T.quader([0,.025,.20],[.24,.025,.03]);T.quader([0,.025,-.16],[.03,.025,.36]);const f=T.lerp(T.q.fussL,T.q.fussR,.5);T.stab([-.22,f[1]+.03,f[2]+.10],[.22,f[1]+.03,f[2]+.10],.045,T.POLSTER);T.stab([0,f[1]+.03,f[2]+.10],[0,.30,.20],.02)};
 
 /* ---------- Grundstellungen ---------- */
 const hoch=[0,1,0],FEST={h:[.9,0],n:0,f:[.13,.075,0],kn:[.12,0,1]},HAENGT={oa:[.24,-1,-.02],ua:[.22,-1,.16]},RUECKEN={n:-90,h:[.565,0],f:[.21,.075,.44],kn:[.25,1,.3],k:8};
@@ -184,13 +187,14 @@ ruderm:{hand:'st',cam:[122,10],ger:[sitz([.56,0],0,0),hebel(1.45,.78,.36),T=>{T.
 cossack:{cam:[14,8],aus:22,a:{...FEST,h:[.80,0],f:[.46,.075,0],kn:[.3,0,1],g:[.05,1.10,.28],e:[1,-.6,0]},b:{hx:.30,h:[.40,-.16],n:24,k:-14,L:{f:[.46,.075,0],kn:[.6,.1,1],g:[.38,.78,.32],e:[1,-.6,0]},R:{f:[.46,.075,0],kn:[.1,.6,1],fp:-35,g:[-.28,.78,.32],e:[1,-.6,0]}}},
 knieheb:{hand:'ne',stoff:-.3,cam:[52,6],a:{...FEST,...HAENGT},b:{...FEST,...HAENGT,L:{f:[.12,.62,.36],kn:[.1,.5,1],fp:10}}},
 rotband:{hand:'un',cam:[146,16],aus:8,ger:[T=>band(T,T.hz[0].p,T.hz[1].p)],a:{...FEST,oa:[.10,-1,.02],ua:[-.12,0,1]},b:{...FEST,oa:[.10,-1,.02],ua:[.90,0,.50]}},
-ytw:{offen:1,cam:[152,26],aus:8,a:{...VORGEBEUGT,h:[.85,-.22],n:74,rel:1,oa:[.62,1,.02],ua:[.55,1,.04]},b:{...VORGEBEUGT,h:[.85,-.22],n:74,rel:1,oa:[1,-.45,-.22],ua:[.30,1,-.12]}},
+ytw:{offen:1,cam:[152,26],aus:8,a:{...VORGEBEUGT,h:[.85,-.22],n:74,rel:1,oa:[.62,1,.02],ua:[.55,1,.04]},b:{...VORGEBEUGT,h:[.85,-.22],n:74,rel:1,oa:[1,.05,-.06],ua:[1,.05,-.02]},c:{...VORGEBEUGT,h:[.85,-.22],n:74,rel:1,oa:[1,-.45,-.22],ua:[.30,1,-.12]}},
 pressm:{ger:[sitz([.56,0],-6),hebel(1.30,-.44)],cam:[46,8],a:{...SITZ,g:[.36,1.16,.06],e:[1,-1,.1]},b:{...SITZ,g:[.27,1.62,.02],e:[1,-.2,.1]}},
 halo:{cam:[74,8],aus:14,a:{...FEST,ger:[kettle([0,1,0])],g:[.075,1.18,.26],e:[.7,-1,-.1],hand:'st'},b:{...FEST,k:6,ger:[kettle([0,-1,0])],g:[.10,1.60,-.19],e:[.5,1,.35],hq:[0,-1,0],hf:[-1,0,-.55]}},
 hammerk:{hand:'ne',cam:[48,8],aus:8,ger:[kabel(.85,.14,0,'griffe')],a:{...FEST,oa:[.08,-1,.02],ua:[-.12,-1,.42]},b:{...FEST,oa:[.08,-1,.12],ua:[-.12,1,.75]}},
 trizk:{hand:'st',cam:[112,8],ger:[kabel(-1.0,1.98,0,'griffe')],a:{...FEST,h:[.88,0],n:14,k:-6,L:{f:[.1,.075,.24]},R:{f:[.1,.075,-.26]},oa:[.18,.85,.60],ua:[-.30,.25,-1]},b:{...FEST,h:[.88,0],n:14,k:-6,L:{f:[.1,.075,.24]},R:{f:[.1,.075,-.26]},oa:[.18,.85,.60],ua:[-.12,.75,1]}},
 crossc:{offen:1,cam:[58,16],ger:[matte(-1.0,.65)],a:{h:[.15,0],n:-90,k:6,f:[.13,.08,.42],kn:[.1,1,0],rel:1,oa:[1,.42,.12],ua:[-.92,.50,.02]},b:{h:[.15,0],n:-86,r:40,ro:-30,k:14,f:[.13,.08,.42],kn:[.1,1,0],R:{f:[.10,.42,.40],kn:[0,1,-.1],am:1},rel:1,oa:[1,.42,.12],ua:[-.92,.50,.02]}},
-negcrunch:{offen:1,cam:[62,10],ger:[T=>{const c=T.add([0,.60,0],T.app(T.rx(-112),[0,.33,-K_RUECKEN-.03]));T.quader(c,[.15,.50,.035],T.POLSTER,-112,.03);T.quader([0,.22,-.52],[.03,.12,.03]);T.quader([0,.025,-.52],[.24,.025,.03]);T.quader([0,.26,.20],[.03,.26,.03]);T.quader([0,.025,.20],[.24,.025,.03]);T.quader([0,.025,-.16],[.03,.025,.36]);const f=T.lerp(T.q.fussL,T.q.fussR,.5);T.stab([-.22,f[1]+.03,f[2]+.10],[.22,f[1]+.03,f[2]+.10],.045,T.POLSTER);T.stab([0,f[1]+.03,f[2]+.10],[0,.30,.20],.02)}],a:{h:[.60,0],n:-112,k:6,f:[.12,.40,.42],kn:[.1,1,.2],am:1,rel:1,oa:[1,.42,.12],ua:[-.92,.50,.02]},b:{h:[.60,0],n:-98,r:52,k:16,f:[.12,.40,.42],kn:[.1,1,.2],am:1,rel:1,oa:[1,.42,.12],ua:[-.92,.50,.02]}},
+negcrunch:{offen:1,cam:[62,10],ger:[schraegab],a:{h:[.60,0],n:-112,k:6,f:[.12,.40,.42],kn:[.1,1,.2],am:1,rel:1,oa:[1,.42,.12],ua:[-.92,.50,.02]},b:{h:[.60,0],n:-98,r:52,k:16,f:[.12,.40,.42],kn:[.1,1,.2],am:1,rel:1,oa:[1,.42,.12],ua:[-.92,.50,.02]}},
+situp:{hand:'ne',stoff:-.3,cam:[62,10],ger:[schraegab],a:{h:[.60,0],n:-112,k:6,f:[.12,.40,.42],kn:[.1,1,.2],am:1,...GEKREUZT},b:{h:[.60,0],n:-24,k:0,f:[.12,.40,.42],kn:[.1,1,.2],am:1,...GEKREUZT}},
 crunchm:{hand:'ne',cam:[62,8],ger:[sitz([.56,0],-6),T=>{griffe(T);T.hz.forEach((h,i)=>{const s=i?-1:1,o=[.34*s,h.p[1],h.p[2]],u=[.34*s,.74,-.02];T.stab(h.p,o,.016,T.STAHL);T.stab(o,u,.022);T.quader([.34*s,.37,-.02],[.025,.37,.025]);T.quader([.34*s,.025,-.02],[.025,.025,.22])})}],a:{...SITZ,n:-6,rel:1,oa:[.35,.35,1],ua:[-.10,1,-.35]},b:{...SITZ,n:4,r:44,k:10,rel:1,oa:[.35,.35,1],ua:[-.10,1,-.35]}}});
 function maschineKnie(T,seite){T.beide(s=>{const k=T.q[s>0?'usL':'usR'],o=T.q[s>0?'osL':'osR'],d=T.nrm(T.sub(k,o)),n=T.nrm(T.cross([0,1,0],d)),v=T.mul(n,(n[0]*s>0?1:-1)*seite),p=T.add(T.add(k,d,-.05),v,.095);T.stab(T.add(p,d,-.10),T.add(p,d,.08),.045,T.POLSTER);const u=[p[0],.30,p[2]];T.stab(p,u,.02);T.stab(u,[.10*s,.30,.0],.022)})}
 })();

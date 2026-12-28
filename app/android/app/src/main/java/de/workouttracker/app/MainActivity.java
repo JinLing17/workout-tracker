@@ -11,6 +11,7 @@ public class MainActivity extends BridgeActivity {
     protected void onCreate(Bundle savedInstanceState) {
         registerPlugin(RestTimerPlugin.class);
         registerPlugin(EdgeSwipePlugin.class);
+        registerPlugin(ExportPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
 

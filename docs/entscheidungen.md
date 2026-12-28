@@ -111,7 +111,7 @@ Beschlossen am 27.12.2026, **umgesetzt** am 27.12.2026 (Branch `uebungsdetails`)
 - Aufbau der Figur: Muskeln und Knochen aus Z-Anatomy (CC BY-SA 4.0, `modell/z-anatomy/`), kräftiger gemacht (`modell/kraeftig.py`), darüber eine Haut gezogen (`modell/haut.py`). Kopf, Fäuste und Knochengewichte aus MakeHuman (CC0, `modell/mensch.py`). Verworfen: gezeichnete Muskelumrisse (wirkten wie Rüstungsplatten), aufgemalte Muskeln (flach), freiliegende Muskeln mit aufgesetztem Kopf (verstörend)
 - `python modell/bauen.py` erzeugt das Modell mit Fäusten, mit `HAND=offen` als Umgebungsvariable das mit flachen Händen (Liegestütz, Dehnen). `node modell/bilder.mjs` zeichnet daraus `prototype/bilder/` und `prototype/koerper.js` (beides nicht von Hand ändern). Stellungen und Geräte aller Übungen stehen in `modell/posen.js`. Die App selbst enthält kein 3D, nur die fertigen Bilder
 - Lizenz: Z-Anatomy und BodyParts3D müssen in der App genannt werden (Verlauf > Körper & Daten), die daraus erzeugte Figur steht unter derselben Lizenz. Bilder aus Strong und Hevy sind nur Stilmuster, nichts daraus wird übernommen
-- Alle 122 Übungen haben Bilder der Figur, auch die kleinen Vorschaubilder. Halteübungen und Ausdauer (außer Rudergerät) haben ein Bild, alle anderen Start und Ende. Neue Übung: Eintrag in `EX` und Stellung in `modell/posen.js`, dann `bilder.mjs`. Eigene Übungen zeigen den Anfangsbuchstaben oder mit `bild` die Bilder einer anderen Übung
+- Alle 123 Übungen haben Bilder der Figur, auch die kleinen Vorschaubilder. Halteübungen und Ausdauer (außer Rudergerät) haben ein Bild, alle anderen Start und Ende. Übungen aus drei Teilen (`teile`) haben ein Bild je Teil. Neue Übung: Eintrag in `EX` und Stellung in `modell/posen.js`, dann `bilder.mjs`. Eigene Übungen zeigen den Anfangsbuchstaben oder mit `bild` die Bilder einer anderen Übung
 
 ## Technik
 
@@ -125,12 +125,23 @@ Beschlossen am 27.12.2026, **umgesetzt** am 27.12.2026 (Branch `uebungsdetails`)
 - Schwelle für Steigerungsvorschläge (im Prototyp: alle Arbeitssätze am oberen Ziel, letzter Satz mit RIR ≥ 1)
 - Liste der zusätzlichen Wunschübungen
 
+## Gespeichertes Workout bearbeiten
+
+- Verlauf, Workout öffnen, "Workout bearbeiten". Derselbe Bildschirm wie im Training, ohne Pausen und Abhaken: alle Sätze zählen, der Papierkorb löscht einen Satz. Datum und Dauer sind änderbar
+- Gilt erst nach "Speichern", danach rückgängig machbar. "Abbrechen" lässt alles, wie es war. Ein laufendes Workout läuft im Hintergrund weiter
+- "Zuletzt" zeigt nur Werte von vor diesem Workout. Rekorde rechnen sich neu
+- "Übung ersetzen" im Menü ⋮, auch im laufenden Training. Gleiche Art von Übung behält alle Werte, bei anderer Art bleiben nur die Wiederholungen, dann bitte prüfen
+
 ## Import aus anderen Apps
 
 - Verlauf, Körper & Daten: CSV-Export aus Strong auswählen. Hevy und andere folgen
 - Alle Übungen aus der Datei werden übernommen, nichts fällt still weg. Bekannte Namen werden zugeordnet (`IMPN` in `prototype/index.html`), jede Zuordnung ist vor dem Speichern änderbar
 - Unklare Übungen stehen oben unter "Bitte entscheiden", erst nach allen Antworten lässt sich speichern. Unklar sind: Halten ohne Zeit, Dips mit mehr als 60 kg, negatives Gewicht, selbst benannte und unbekannte Übungen
-- Für jede Übung aus dem Export gibt es eine Übung mit Bildern, dafür kamen 19 dazu. Kabel, Maschine und einarmig bleiben getrennt, weil die Gewichte nicht vergleichbar sind
+- Für jede Übung aus dem Export gibt es eine Übung mit Bildern, dafür kamen 20 dazu. Kabel, Maschine und einarmig bleiben getrennt, weil die Gewichte nicht vergleichbar sind
+- Workouts mit mehr als der doppelten üblichen Dauer (Median) wurden vermutlich nicht beendet. Vor dem Speichern wählen: Durchschnitt der anderen, so lassen oder einzeln eintragen
+- Y-T-W-Heben: ein Satz hat drei Wiederholungszahlen (Y, T, W hintereinander), Rekord ist die Summe. Beim Import wird gefragt, ob drei Zeilen aus Strong ein Satz sind
+- "hip flexor" ist der Sit-up auf der Schrägbank mit geradem Rücken
 - Schon übernommene Workouts werden beim nächsten Mal übersprungen, die Zuordnung wird gemerkt. Die Beispieldaten fallen beim ersten Import weg
 - Übungen je Seite: Strong kennt nur einen Wert, er gilt für beide Seiten. Pausenzeiten kommen mit, wenn hier noch keine eingestellt ist. Notizen werden nicht übernommen
 - Exportdateien enthalten persönliche Daten und gehören nicht ins Git (`.gitignore`)
+- Export: Verlauf, Körper & Daten, "Export speichern" legt alles als JSON-Datei ab, den Ort wählt man im Dialog von Android. Die gewählten Zuordnungen stehen darin unter `impz`
