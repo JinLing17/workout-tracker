@@ -86,7 +86,9 @@ nav button{min-height:56px;color:var(--mut);font-weight:500}nav [aria-current]{c
 .pad .x{background:none;color:var(--ac)}.pad .go{background:var(--ac);color:var(--onac)}.pad .two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .pad button:active{filter:brightness(.9)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid [aria-pressed=true]{background:var(--ac);color:var(--onac)}
-.scale{height:10px;border-radius:5px;flex:1;background:linear-gradient(90deg,color-mix(in srgb,var(--mus) 30%,var(--b2)),var(--mus))}
+.scale{height:10px;border-radius:5px;flex:1;background:linear-gradient(90deg,color-mix(in srgb,var(--mus) 12%,#fff),var(--mus))}
+.mz{display:block;width:100%;padding:8px 0;text-align:left}.mz .row{justify-content:space-between;align-items:baseline}.mz .bal{display:flex;height:8px;margin-top:5px;border-radius:4px;overflow:hidden;background:var(--line)}.mz .bal i{background:var(--mus)}.mz .bal i+i{background:var(--mus2)}
+button.m2{min-height:38px}
 @media(prefers-reduced-motion:reduce){*,::backdrop{transition:none!important}}
 .tip{background:var(--tint);border-radius:var(--rad);padding:10px 12px;margin:6px 0}
 .rest{display:flex;align-items:center;gap:8px;background:var(--ac);color:var(--onac);padding:4px 16px;width:100%;font-weight:600}.rest b{font-size:22px}
@@ -119,7 +121,7 @@ main .card{width:calc(100% + 16px);margin-inline:-8px}dialog{--card:var(--soft)}
 .mg{margin-top:14px}.mg>.lab{margin-bottom:8px}.mg>div{display:flex;flex-wrap:wrap;gap:6px}
 .m1{background:var(--mus);color:light-dark(#fff,#1c0705);border-radius:10px;padding:8px 14px;font-size:17px;font-weight:700}
 .m2{border:1px solid var(--mus2);border-radius:99px;padding:3px 11px;font-size:14px;color:var(--mut)}
-.hi{box-shadow:0 0 0 2.5px var(--sel)}.li.hi{border-radius:10px;background:color-mix(in srgb,var(--sel) 16%,transparent);box-shadow:inset 0 0 0 2.5px var(--sel);padding-inline:10px}
+.hi{box-shadow:0 0 0 2.5px var(--sel)}:is(.li,.mz).hi{border-radius:10px;background:color-mix(in srgb,var(--sel) 16%,transparent);box-shadow:inset 0 0 0 2.5px var(--sel);padding-inline:10px}
 .edh{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 14px}.edh label{min-width:0}.edh .in{width:100%;min-width:0}.dau{display:grid;grid-template-columns:1fr 84px auto;align-items:center;gap:8px;padding:4px 0}.dau .in{text-align:right}.wrapc{flex-wrap:wrap;overflow:visible;padding:8px 0}.imp{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.imp>span{display:flex;justify-content:space-between;gap:12px;margin-bottom:6px}
 .mg+.mg{border-top:1px solid var(--line);padding-top:14px}
 .st{display:grid;grid-template-columns:30px 1fr auto;gap:12px;align-items:center;padding:5px 0;font-size:16px}
@@ -576,12 +578,17 @@ function kWahl(b,m){const w=b.parentNode,t=$('#mn');w._t??=t.innerHTML;w.querySe
 function muscles(e){const A=e.P||[],B=e.Q||[];
  const g=(a,l,c)=>a.length?`<div class="mg"><span class="lab">${l}</span><div>${a.map(x=>`<span class="${c}" data-m="${x}">${ST[x]}</span>`).join('')}</div></div>`:'';
  return bodyMap(m=>A.includes(m)?'var(--mus)':B.includes(m)?'var(--mus2)':'','mus','Muskelkarte: '+A.concat(B).map(x=>ST[x]).join(', '))+`<p id="mn" class="sm mut" style="text-align:center" aria-live="polite">Muskel antippen, um den Namen zu sehen</p>${g(A,'Hauptmuskeln','m1')||'<p class="mut">Keine Muskeln angegeben</p>'}${g(B,'Unterstützend','m2')}`}
-/* Sätze pro Muskel im laufenden Workout: p direkt, q unterstützend (zählt für die Farbe halb) */
+/* Sätze pro Muskel im laufenden Workout: p direkt, q unterstützend (zählt halb) */
 function effort(items=doneItems()){const o={};items.forEach(it=>{const e=ex(it.e),n=it.sets.filter(s=>s.k!='w').length;if(!n)return;
  for(const[l,f]of[[e.P,'p'],[e.Q,'q']])(l||[]).forEach(m=>{const x=o[m]??={p:0,q:0,by:[]};x[f]+=n;x.by.push([e.n,n,f])})});return o}
-const heat=o=>m=>o[m]?`color-mix(in srgb,var(--mus) ${Math.round(25+15*Math.min(5,o[m].p+o[m].q/2))}%,var(--b2))`:'';
+/* Farbe und Balken folgen den Sätzen: gleichmäßig von fast weiß bis voll bei VOLL Sätzen */
+const VOLL=8,wm=x=>x.p+x.q/2,heat=o=>m=>o[m]?`color-mix(in srgb,var(--mus) ${Math.round(100*Math.min(1,wm(o[m])/VOLL))}%,#fff)`:'';
 const nS=n=>n==1?'1 Satz':n+' Sätze';
-const effTxt=x=>[x.p?nS(x.p):'',x.q?nS(x.q)+' unterstützend':''].filter(Boolean).join(', ');
+/* Muskelkarte eines Workouts mit Liste: direkt trainierte als Balken, nur unterstützende klein darunter */
+function mKarte(o){const L=Object.entries(o).sort((a,b)=>wm(b[1])-wm(a[1])),top=Math.max(VOLL,...L.map(x=>wm(x[1]))),A1=L.filter(x=>x[1].p),A2=L.filter(x=>!x[1].p),i=n=>`<i style="width:${100*n/top}%"></i>`;
+ return bodyMap(heat(o),'mset','Muskeln nach Sätzen in diesem Workout')+`<div id="mn" class="sm" style="text-align:center;min-height:44px" aria-live="polite"><span class="mut">${L.length?'Muskel antippen, um die Übungen zu sehen':'Noch keine Sätze abgehakt. Aufwärmsätze zählen nicht.'}</span></div>`+(L.length?`<div class="row sm mut" style="margin:6px 0 10px">wenig<span class="scale"></span>ab ${VOLL} Sätzen</div><p class="sm mut">Unterstützende Sätze zählen halb.</p>`:'')
+ +(A1.length?`<div class="mg"><span class="lab">Direkt trainiert, Sätze direkt + unterstützend</span>${A1.map(([m,x])=>`<button class="mz" data-a="mwahl:${m}" data-m="${m}"><span class="row"><b>${ST[m]}</b><span class="sm mut">${x.q?x.p+' + '+x.q:nS(x.p)}</span></span><span class="bal">${i(x.p)}${i(x.q/2)}</span></button>`).join('')}</div>`:'')
+ +(A2.length?`<div class="mg"><span class="lab">Nur unterstützend, mit Anzahl Sätze</span><div>${A2.map(([m,x])=>`<button class="m2" data-a="mwahl:${m}" data-m="${m}">${ST[m]} · ${x.q}</button>`).join('')}</div></div>`:'')}
 /* Zeitraum der Diagramme: jeder Punkt ist der Durchschnitt der Einträge darin, gilt für alle Diagramme (S.per). e = ohne Durchschnitt */
 const PER=[['e','Einzeln'],['w','Woche'],['m','Monat']],perL=(d,p)=>p=='w'?'Woche ab '+fd(d,{day:'numeric',month:'short'}):p=='m'?fd(d,{month:'long',year:'numeric'}):'am '+fd(d);
 function mitteln(pts,p){if(p=='e')return pts;const g=new Map;pts.forEach(({d,v})=>{const x=day(d);if(p=='m')x.setDate(1);else x.setDate(x.getDate()-(x.getDay()+6)%7);const k=iso(x);g.set(k,[...g.get(k)||[],v])});return[...g].map(([d,l])=>({d,v:l.reduce((a,b)=>a+b,0)/l.length}))}
@@ -759,8 +766,7 @@ timer:()=>head('Pause')+`<div class="db"><div class="ring"><svg viewBox="0 0 100
 halt:({i})=>{const it=S.w.items[i],e=ex(it.e),h=e.halt?haltS(it):0;return head('Halten je Wiederholung')+`<div class="db"><p class="sm mut" style="margin-bottom:12px">Bei jeder Wiederholung an der schwersten Stelle halten, beim Liegestütz zum Beispiel unten. ${esc(e.kurz||e.n)} mit Halten hat eigene letzte Werte und Rekorde.</p><div class="grid">${[0,1,2,3,5,10].map(s=>btn(`hset:${i}:${s}`,s?s+' s':'Ohne','sec',`aria-pressed="${s==h}"`)).join('')}</div>${h?`<div class="row sp" style="margin-top:14px">${btn(`hset:${i}:${Math.max(1,h-1)}:1`,'−1 s')}<b style="font-size:22px">${h} s</b>${btn(`hset:${i}:${h+1}:1`,'+1 s')}</div>`:''}</div>`},
 rest:({i})=>{const e=ex(S.w.items[i].e),p=pause(e);return head('Pause nach dem Satz')+`<div class="db"><p class="sm mut" style="margin-bottom:12px">Gilt ab jetzt immer für ${esc(e.n)}.</p><div class="grid">${PZ.map(s=>btn(`pzs:${i}:${s}`,s?mmss(s):'Aus','sec',`aria-pressed="${s==p}"`)).join('')}</div><div class="row sp" style="margin-top:14px">${btn(`pzd:${i}:-15`,'−15 s')}<b style="font-size:22px">${pzTxt(e)}</b>${btn(`pzd:${i}:15`,'+15 s')}</div></div>`},
 set:({i,j})=>{const it=S.w.items[i],s=it.sets[j],e=ex(it.e);return head(setName(it,j))+`<div class="db">${load(e)?[['a','Arbeitssatz'],['w','Aufwärmsatz'],['d','Drop-Satz'],['p','Rest-Pause']].map(([k,t])=>`<button class="li" data-a="kind:${i}:${j}:${k}" aria-pressed="${s.k==k}"><span class="grow">${t}</span>${s.k==k?`<span style="color:var(--ac)">${OK}</span>`:''}</button>`).join(''):''}${load(e)&&s.done&&s.k!='w'?`${rirRow(s,`rir:${i}:${j}`)}`:''}<button class="li" style="color:var(--del);border:0" data-a="delset:${i}:${j}">${IC.bin}Satz löschen</button></div>`},
-body:()=>{const o=effort(),L=Object.entries(o).sort((a,b)=>b[1].p+b[1].q/2-a[1].p-a[1].q/2);return head('Trainierte Muskeln')+`<div class="db">${bodyMap(heat(o),'mset','Muskeln nach Sätzen in diesem Workout')}<div id="mn" class="sm" style="text-align:center;min-height:44px" aria-live="polite"><span class="mut">${L.length?'Muskel antippen, um die Übungen zu sehen':'Noch keine Sätze abgehakt. Aufwärmsätze zählen nicht.'}</span></div>
- ${L.length?`<div class="row sm mut" style="margin:6px 0 10px">wenig<span class="scale"></span>ab 5 Sätzen</div><p class="sm mut">Unterstützende Sätze zählen für die Farbe halb.</p>${L.map(([m,x])=>`<button class="li" data-a="mwahl:${m}" data-m="${m}"><span class="grow">${ST[m]}</span><span class="sm mut">${effTxt(x)}</span></button>`).join('')}`:''}</div>`},
+body:()=>head('Trainierte Muskeln')+`<div class="db">${mKarte(effort())}</div>`,
 imp:()=>{const p=imp,offen=p.N.filter(x=>x.opt&&x.w==null).length+(p.lang.length&&p.dw==null?1:0),F=p.N.filter(x=>x.opt),K=p.N.filter(x=>!x.opt),saetze=p.N.reduce((a,x)=>a+x.s,0),da=p.w.length-p.neu.length,dat=w=>fd(w.d,{day:'numeric',month:'long',year:'numeric'});
  const wahl=(x,i)=>`<select class="in" data-imp="${i}" aria-label="Übung für ${esc(x.n)}">${x.opt?`<option value="?" ${x.w==-1?'':'selected'}>Andere Übung wählen</option>`:`<option value="">Als eigene Übung anlegen</option><option value="!">Nicht übernehmen</option>`}${GR.map(g=>[g,all().filter(e=>e.g==g&&x.geht.includes(e.id))]).filter(y=>y[1].length).map(([g,l])=>`<optgroup label="${g}">${l.map(e=>`<option value="${e.id}" ${(x.opt?x.w==-1:!x.weg)&&e.id==x.ziel?'selected':''}>${esc(e.n)}</option>`).join('')}</optgroup>`).join('')}</select>`;
  const zeile=(x,y='')=>`<div class="imp"><span><b>${esc(x.n)}</b><span class="sm mut">${nS(x.s)}</span></span>${y}${wahl(x,p.N.indexOf(x))}</div>`;
@@ -772,11 +778,10 @@ new:()=>head('Eigene Übung')+`<div class="db"><p class="sm mut">Name</p><input 
 weg:()=>head('Änderungen speichern?')+`<div class="db"><p>Du hast dieses Workout geändert.</p></div><div class="df">${btn('edits','Speichern','pri')}${btn('editx','Verwerfen','txt','style="width:100%;margin-top:6px"')}</div>`,
 end:()=>{const n=S.w.items.flatMap(i=>i.sets).filter(s=>!s.done).length;return head('Workout beenden?')+`<div class="db"><p>${S.w.items.some(i=>i.sets.some(s=>s.done))?(n?n==1?'1 offener Satz wird nicht gespeichert.':`${n} offene Sätze werden nicht gespeichert.`:'Alle Sätze sind erledigt.'):'Noch kein Satz erledigt, es wird nichts gespeichert.'}</p></div><div class="df">${btn('save','Beenden und speichern','pri')}${btn('discard','Workout verwerfen','txt','style="width:100%;margin-top:6px"')}</div>`},
 /* Ein gespeichertes Workout: direkt nach dem Beenden (neu) und später aus dem Verlauf */
-wo:({id,neu})=>{const h=S.hist.find(x=>x.id==id),rec=prs(h),o=effort(h.items),L=Object.entries(o).sort((a,b)=>b[1].p+b[1].q/2-a[1].p-a[1].q/2),A1=L.filter(x=>x[1].p),A2=L.filter(x=>!x[1].p);
- const mg=(l,a,c)=>a.length?`<div class="mg"><span class="lab">${l}</span><div>${a.map(([m,x])=>`<span class="${c}" data-m="${m}">${ST[m]}${x.p?` · ${x.p}`:''}</span>`).join('')}</div></div>`:'';
+wo:({id,neu})=>{const h=S.hist.find(x=>x.id==id),rec=prs(h),o=effort(h.items);
  return head(neu?'Workout geschafft':'Workout')+`<div class="db"><span class="ct" style="font-size:26px">${wName(h)}</span><span class="cd" style="margin-bottom:16px">${fd(h.d,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</span><div class="big">${kpis(h)}</div>${btn('edit:'+h.id,'Workout bearbeiten','sec','style="width:100%;margin-top:14px"')}
  <h2>Rekorde</h2>${rec.length?rec.map(x=>`<div class="pr1"><span>${IC.cup.replace('width="15" height="15"','width="30" height="30"')}</span><span><b>${esc(x.e.n)}</b><span class="sm mut">${x.l}</span></span><span class="r"><b>${dNum(x.v)} ${x.u}</b><span class="sm mut">bisher ${dNum(x.old)}</span></span></div>`).join(''):'<p class="mut">Diesmal keine neuen Bestwerte.</p>'}
- ${L.length?`<h2>Trainierte Muskeln</h2>${bodyMap(heat(o),'mus','Muskeln nach Sätzen in diesem Workout')}<p id="mn" class="sm mut" style="text-align:center" aria-live="polite">Muskel antippen, um den Namen zu sehen</p>${mg('Direkt trainiert, mit Anzahl Sätze',A1,'m1')}${mg('Nur unterstützend',A2,'m2')}`:''}
+ ${Object.keys(o).length?`<h2>Trainierte Muskeln</h2>${mKarte(o)}`:''}
  <h2>Übungen</h2>${h.items.map(i=>{const e=ex(i.e);return e?`<div class="card" data-m="${[...e.P||[],...e.Q||[]].join(' ')}"><div class="row" style="margin-bottom:8px">${klein(e)}<b class="ct" style="font-size:18px">${esc(e.n)}</b></div>${i.sets.map((s,j)=>setLine(e,i,j)).join('')}</div>`:''}).join('')}</div>${neu?`<div class="df">${btn('back','Fertig','pri')}</div>`:''}`}
 };
 const D=$('#dlg');
@@ -818,7 +823,7 @@ window.appBack=()=>{if(stack.length){back();return true}if(pad){pad=null;render(
 const A={
 mus:m=>{$('#mn').innerHTML='<b style="color:var(--ink)">'+ST[m]+'</b>'},
 mwahl:m=>kWahl($('#dlg [data-karte]'),m),
-mset:m=>{const x=effort()[m];$('#mn').innerHTML=`<b>${ST[m]}</b><br>${x?x.by.map(([n,c,f])=>`${esc(n)}: ${nS(c)}${f=='q'?' unterstützend':''}`).join('<br>'):'<span class="mut">in diesem Workout noch nicht trainiert</span>'}`;$('#mn').scrollIntoView({block:'nearest'})},
+mset:m=>{const h=S.hist.find(h=>h.id==stack.at(-1).id),x=effort(h?.items)[m];$('#mn').innerHTML=`<b>${ST[m]}</b><br>${x?x.by.map(([n,c,f])=>`${esc(n)}: ${nS(c)}${f=='q'?' unterstützend':''}`).join('<br>'):'<span class="mut">in diesem Workout '+(h?'':'noch ')+'nicht trainiert</span>'}`;$('#mn').scrollIntoView({block:'nearest'})},
 body:()=>open('body'),
 tab:k=>{tab=k;q='';grp='';render()},
 start:()=>{S.w={t:Date.now(),items:[],act:0};pick.clear();q='';grp='';render();open('pick');TIMER?.prepare().then(r=>{if(!r.notifications)toast('Ohne Benachrichtigungen kommt kein Pausen-Alarm')});navigator.wakeLock?.request('screen').catch(()=>{})},
