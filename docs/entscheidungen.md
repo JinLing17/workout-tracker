@@ -102,7 +102,7 @@ Beschlossen am 27.12.2026, **im Prototyp umgesetzt** am 27.12.2026 (Branch `uebu
 Beschlossen am 27.12.2026, **umgesetzt** am 27.12.2026 (Branch `uebungsdetails`), in der Test-APK enthalten, im Browser und im Emulator geprüft, noch nicht auf einem echten Handy.
 
 - Pausen-Timer wie in Strong: Pausenzeit als Linie zwischen den Sätzen, nach dem Abhaken läuft dort ein Balken ab. Oben neben der Uhr steht die Restzeit. Antippen öffnet den großen Timer mit −10 s, +10 s und Überspringen
-- In den letzten 3 Sekunden je ein leichter Impuls, danach eine Glocke, kein Vibrieren am Ende. Auch bei gesperrtem Handy. Lautstärke folgt dem Wecker des Handys
+- Ende der Pause (geändert am 28.12.2026, vorher drei gleiche Impulse und eine einzelne lange Glocke): zwei und eine Sekunde vorher je ein kurzer Impuls, am Ende ein längerer zusammen mit der Glocke. Die Glocke sind zwei kurze Schläge direkt hintereinander wie im Boxring, eher leise (`app/scripts/glocke.py`). Die App spielt sie selbst (`RestBell`): Als Ton der Benachrichtigung kam sie im Emulator rund eine Sekunde nach der Vibration. Während der Pause läuft dafür ein kleiner Dienst (`RestService`), weil Android 17 Ton aus dem Hintergrund sonst stumm schaltet. Auch bei gesperrtem Handy. Lautstärke folgt dem Wecker des Handys
 - Jede Einheit und jede Übung ist eine eigene Karte auf abgesetztem Hintergrund. Feste Rollen: große fette Zahl = Wert, kleine graue Zeile = Bezeichnung, Gold = Rekord
 - Workouts heißen nach den beiden Gruppen mit den meisten Sätzen (z. B. "Rücken & Brust")
 - Hauptmuskeln groß und gefüllt, unterstützende klein und nur umrandet, in getrennten Blöcken
@@ -175,7 +175,7 @@ Beschlossen und **umgesetzt** am 28.12.2026 (Branch `ablaufbilder`), im Browser 
 
 Beschlossen und **umgesetzt** am 28.12.2026 (Branch `einstellungen`), im Browser und im Emulator geprüft, noch nicht auf einem echten Handy.
 
-- Reglersymbol oben rechts auf allen drei Hauptseiten öffnet die Einstellungen: Sprache, Aussehen (wie das Handy, hell, dunkel), Standardpause, Glocke, Impulse, Bildschirm anlassen, Daten (Export, leer anfangen, Beispieldaten), Import aus Strong, Quellen der Figur. Der Reiter "Körper & Daten" im Verlauf heißt dafür nur noch "Körper"
+- Reglersymbol oben rechts auf allen drei Hauptseiten öffnet die Einstellungen: Sprache, Aussehen (wie das Handy, hell, dunkel), Standardpause, Glocke, Vibration, Bildschirm anlassen, Daten (Export, leer anfangen, Beispieldaten), Import aus Strong, Quellen der Figur. Der Reiter "Körper & Daten" im Verlauf heißt dafür nur noch "Körper"
 - Sprachen: Deutsch (Standard, damit sich für niemanden ungefragt etwas ändert), Englisch oder wie das Handy. Andere Handysprachen als Deutsch ergeben dann Englisch
 - Alle Texte bleiben in `index.html` auf Deutsch. `prototype/en.js` enthält die Übersetzung: Übungen mit Tipps und Variationen je Zeile, sonstige Texte als "Deutsch = English" mit {} für wechselnde Teile. Ein Beobachter übersetzt alles, was auf die Seite kommt. Neuer Text braucht dort eine Zeile, sonst erscheint er auf Englisch weiter deutsch
 - Gespeichert wird immer dasselbe, unabhängig von der Sprache (Kennungen, deutsche Gruppennamen). Die Suche findet auf Englisch auch die deutschen Übungsnamen. Zahlen auf Englisch mit Punkt, Gewichte bleiben in kg

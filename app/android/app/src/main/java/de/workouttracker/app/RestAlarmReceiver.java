@@ -11,10 +11,12 @@ public class RestAlarmReceiver extends BroadcastReceiver {
     public void onReceive(Context context, Intent intent) {
         if (RestNotifications.TICK.equals(intent.getAction())) {
             Log.i("RestTimer", "Impulse gestartet um " + System.currentTimeMillis());
+            RestNotifications.prepareAlarm(context);
             RestTicks.play(context, intent.getLongExtra("endAt", 0));
             return;
         }
         Log.i("RestTimer", "Alarm ausgelöst um " + System.currentTimeMillis());
-        RestNotifications.showAlarm(context);
+        // Hält die App wach, bis die Glocke verklungen ist
+        RestNotifications.showAlarm(context, goAsync()::finish);
     }
 }

@@ -513,7 +513,7 @@ function setKind(it,j,k){const e=ex(it.e),s=it.sets[j],p=it.sets[j-1];if(s.k==k)
 function delSet(it,s){const j=it.sets.indexOf(s);if(j<0)return;if(sw?.s==s)sw=null;it.sets.splice(j,1);render();toast('Satz gelöscht',()=>it.sets.splice(j,0,s))}
 function startRest(s,set){rest={end:Date.now()+s*1000,len:s,dt:set.dt};beeped=false;try{ac=ac||new(window.AudioContext||webkitAudioContext);ac.resume()}catch{}}
 /* Glocke im Browser. In der App spielt das System dieselbe Glocke, auch bei gesperrtem Handy */
-function beep(){if(TIMER||!ein.glocke)return;try{[[1,.1,1.5],[2,.055,2.2],[2.76,.045,3],[5.4,.02,5.5]].forEach(([f,v,d])=>{const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.frequency.value=830*f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0005,n+6/d);o.connect(g).connect(ac.destination);o.start();o.stop(n+6/d)})}catch{}}
+function beep(){if(TIMER)return;if(ein.impuls)navigator.vibrate?.(450);if(!ein.glocke)return;try{const n=ac.currentTime;for(const[s,l]of[[0,.85],[.24,1]])[[1,1,4.2],[1.006,.5,4.2],[2.03,.55,5.5],[2.74,.45,7],[4.12,.25,10],[5.43,.14,15]].forEach(([f,v,d])=>{const o=ac.createOscillator(),g=ac.createGain(),a=n+s,e=s?a+6/d:n+.24;o.frequency.value=940*f;g.gain.setValueAtTime(.1*v*l,a);g.gain.exponentialRampToValueAtTime(.1*v*l*Math.exp(-d*(e-a)),e);o.connect(g).connect(ac.destination);o.start(a);o.stop(e)})}catch{}}
 function stopSw(){if(!sw)return;sw.s[sw.f]=Math.max(1,Math.round((Date.now()-sw.t)/1000));sw=null}
 function records(items,before,d){return items.flatMap(it=>{const e=ex(it.e),old=before.flatMap(h=>h.items.filter(x=>x.e==it.e).map(x=>[x.sets,h.d]));if(!old.length)return[];
  return mets(e).filter(([m])=>m!='min').flatMap(([m,l,u])=>{const a=top(e,it.sets,m,d),v=old.map(([s,t])=>top(e,s,m,t)).filter(x=>x!=null),b=v.length?Math.max(...v):null;return a!=null&&b!=null&&a>b+.01?[{e,l,u,v:a,old:b}]:[]})})}
@@ -823,7 +823,7 @@ const head=t=>`<div class="dh"><h2>${t}</h2>${btn('back',stack.length>1?'Zurück
 const DLG={
 opt:()=>{const ja=(k,l)=>`<label class="row" style="min-height:48px"><input type="checkbox" data-ein="${k}" ${ein[k]?'checked':''} style="width:22px;height:22px;accent-color:var(--ac)">${l}</label>`;return head('Einstellungen')+`<div class="db"><h2 style="margin-top:6px">Sprache</h2>${chipW('ein:lang:',[['auto','Wie das Handy'],['de','Deutsch'],['en','English']],ein.lang)}
  <h2>Aussehen</h2>${chipW('ein:theme:',[['auto','Wie das Handy'],['light','Hell'],['dark','Dunkel']],ein.theme)}
- <h2>Pause</h2><label class="sm mut" for="ep">Pause, wenn für die Übung nichts eingestellt ist</label><select class="in" id="ep" data-ein="pause" style="margin:6px 0">${PZ.map(p=>`<option value="${p}" ${p==ein.pause?'selected':''}>${p?mmss(p):'Aus'}</option>`).join('')}</select><p class="sm mut">Halteübungen bleiben bei 1:00, Cardio ohne Pause.</p>${ja('glocke','Glocke am Ende der Pause')}${ja('impuls','Impulse in den letzten 3 Sekunden')}
+ <h2>Pause</h2><label class="sm mut" for="ep">Pause, wenn für die Übung nichts eingestellt ist</label><select class="in" id="ep" data-ein="pause" style="margin:6px 0">${PZ.map(p=>`<option value="${p}" ${p==ein.pause?'selected':''}>${p?mmss(p):'Aus'}</option>`).join('')}</select><p class="sm mut">Halteübungen bleiben bei 1:00, Cardio ohne Pause.</p>${ja('glocke','Glocke am Ende der Pause')}${ja('impuls','Vibration am Ende der Pause')}
  <h2>Im Workout</h2>${ja('wach','Bildschirm anlassen')}
  <h2>Daten</h2><div class="row wrap">${btn('export','Export speichern')}${btn('empty','Leer anfangen')}${btn('reset','Beispieldaten laden')}</div>
  <h2>Aus anderer App übernehmen</h2><p class="sm mut" style="margin-bottom:10px">Strong: Einstellungen, Daten exportieren. Die CSV-Datei hier auswählen, vor dem Speichern siehst du, was übernommen wird.</p><input type="file" id="impf" hidden>${btn('impf','Strong-Datei auswählen')}
@@ -880,7 +880,7 @@ function vRest(){syncTimer();const r=$('#rest');if(!rest||tab=='train'&&S.w){r.i
 let tick=0;
 function restTick(){if(!rest)return;const s=left(),n=Math.ceil(s);
  if(s>0){document.querySelectorAll('[data-rt]').forEach(b=>b.textContent=mmss(n));const p=$('.rr i'),o=$('#ring');if(p)p.style.transform=`scaleX(${share()})`;if(o)o.style.strokeDashoffset=1-share();
-  if(n<=3&&n!=tick&&!TIMER&&ein.impuls)navigator.vibrate?.(30);tick=n;return}
+  if(n<=2&&n!=tick&&!TIMER&&ein.impuls)navigator.vibrate?.(30);tick=n;return}
  tick=0;if(!beeped){beeped=true;beep()}if(ges)return; /* Neuzeichnen würde eine laufende Geste abreißen */
  rest=null;timerEnd=null;if(stack.at(-1)?.t=='timer')back();render();toast('Pause vorbei, weiter geht es')}
 function restLine(it,i,j){if(S.w.edit)return'';const s=it.sets[j];if(rest&&s.dt&&rest.dt===s.dt)return`<button class="rr" data-fk="p${kid(s)}" data-a="timer" aria-label="Pause läuft, Timer öffnen"><i style="transform:scaleX(${share()})"></i><b role="timer" data-rt>${mmss(Math.ceil(left()))}</b></button>`;

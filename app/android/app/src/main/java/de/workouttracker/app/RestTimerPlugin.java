@@ -59,13 +59,13 @@ public class RestTimerPlugin extends Plugin {
         }
         Context context = getContext();
         boolean ticks = call.getBoolean("impuls", true);
-        RestNotifications.remember(context, call.getBoolean("englisch", false), call.getBoolean("glocke", true));
+        RestNotifications.remember(context, call.getBoolean("englisch", false), call.getBoolean("glocke", true), ticks);
         stop(context);
         long now = System.currentTimeMillis();
         if (endAt - now > MIN_ALARM) {
             setAlarm(endAt, RestNotifications.alarmIntent(context));
         } else {
-            handler.postDelayed(() -> RestNotifications.showAlarm(context), Math.max(0, endAt - now));
+            handler.postDelayed(() -> RestNotifications.showAlarm(context, () -> {}), Math.max(0, endAt - now));
         }
         long tickAt = endAt - RestTicks.LEAD;
         if (!ticks) {
@@ -74,15 +74,19 @@ public class RestTimerPlugin extends Plugin {
             setAlarm(tickAt, RestNotifications.tickIntent(context, endAt));
         } else {
             // Erst kurz vorher starten: Bildschirm aus bricht eine laufende Vibration ab
-            handler.postDelayed(() -> RestTicks.play(context, endAt), Math.max(0, tickAt - now));
+            handler.postDelayed(() -> {
+                RestNotifications.prepareAlarm(context);
+                RestTicks.play(context, endAt);
+            }, Math.max(0, tickAt - now));
         }
-        RestNotifications.showCountdown(context, endAt);
+        RestService.start(context, endAt);
         call.resolve();
     }
 
     @PluginMethod
     public void cancel(PluginCall call) {
         stop(getContext());
+        RestService.stop(getContext(), RestService.current());
         RestNotifications.clear(getContext());
         call.resolve();
     }
@@ -96,6 +100,7 @@ public class RestTimerPlugin extends Plugin {
         alarmManager().cancel(RestNotifications.alarmIntent(context));
         alarmManager().cancel(RestNotifications.tickIntent(context, 0));
         RestTicks.stop(context);
+        RestBell.release();
     }
 
     private AlarmManager alarmManager() {
