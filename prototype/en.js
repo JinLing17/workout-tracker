@@ -247,7 +247,6 @@ Rekorde = Records
 Noch keine Workouts. = No workouts yet.
 Weitere anzeigen = Show more
 Leeres Workout starten = Start empty workout
-Enthält erfundene Beispieldaten. In den Einstellungen kannst du leer anfangen. Eingaben bleiben nur auf diesem Gerät. = Contains made-up sample data. You can start fresh in the settings. Your entries stay on this device only.
 Training = Training
 Zuletzt = Previous
 Aus = Off
@@ -307,7 +306,32 @@ So = Su
 Tag antippen, um das Workout zu sehen. = Tap a day to see the workout.
 Zählt beim Volumen von Klimmzügen, Dips, Liegestützen und Ähnlichem mit, je Workout mit dem Gewicht von damals, und beim geschätzten 1RM. = Counts towards the volume of pull-ups, dips, push-ups and similar, using your weight at the time of each workout, and towards the estimated 1RM.
 Export speichern = Save export
-Leer anfangen = Start fresh
+Export einlesen = Restore export
+Alles löschen = Delete everything
+Alles löschen? = Delete everything?
+Alle Einträge zu Körpergewicht und Größe werden gelöscht. = All body weight and height entries will be deleted.
+Alle Einträge zu Körpergewicht und Größe werden gelöscht. Auch das laufende Workout. = All body weight and height entries will be deleted. The current workout too.
+Eigene Übungen, Pausenzeiten und Einstellungen bleiben. = Custom exercises, rest times and settings stay.
+Einträge löschen = Delete entries
+Vorher Export speichern = Save export first
+Der Export ist deine Sicherung. Beim Einlesen kommt dazu, was hier fehlt, Vorhandenes bleibt unverändert. = The export is your backup. Restoring adds what is missing here and leaves existing data unchanged.
+Das ist kein Export, den die App lesen kann. = This is not an export the app can read.
+Die Datei enthält Übungen, die diese Version nicht kennt. Bitte zuerst die App aktualisieren. = The file contains exercises this version doesn't know. Please update the app first.
+Körperwerte = Body entries
+Alles aus dieser Datei ist schon da. = Everything in this file is already here.
+Die erfundenen Beispieldaten werden dabei entfernt. = The made-up sample data will be removed.
+Export übernommen = Export restored
+Das sind erfundene Beispieldaten zum Ausprobieren. = This is made-up sample data to try things out.
+Beispieldaten entfernen = Remove sample data
+Beispieldaten entfernt = Sample data removed
+Beispieldaten ansehen = View sample data
+Nach dem ersten Workout siehst du hier Volumen, Rekorde und trainierte Muskeln. Eingaben bleiben nur auf diesem Gerät. = After your first workout you'll see volume, records and trained muscles here. Your entries stay on this device only.
+Treffer = Matches
+Ähnliche Treffer = Similar matches
+Kein genauer Treffer. = No exact match.
+Stimmt so = That's right
+Ändern = Change
+Bitte prüfen = Please check
 Beispieldaten laden = Load sample data
 Strong-Datei auswählen = Choose Strong file
 Daten = Data
@@ -426,7 +450,7 @@ Workout verworfen = Workout discarded
 Eintrag gelöscht = Entry deleted
 Export gespeichert = Export saved
 Beispieldaten geladen = Sample data loaded
-Alle Trainingsdaten geleert = All training data cleared
+Alles gelöscht = Everything deleted
 Bereiche = Sections
 Pausenzeiten je Übung werden übernommen, wo du hier noch keine eingestellt hast. = Rest times per exercise are imported where you haven't set any here.
 links = left
@@ -552,6 +576,13 @@ Noch {} zu entscheiden = {} left to decide
 {} übernommen = {} imported
 {} offene Sätze werden nicht gespeichert. = {} open sets won't be saved.
 bisher {} = previously {}
+{} kg, stimmt das? = {} kg, is that right?
+Bisher höchstens {} kg. = Previous best {} kg.
+{} kg nehmen = Use {} kg
+{} und alle Einträge zu Körpergewicht und Größe werden gelöscht. = {} and all body weight and height entries will be deleted.
+{} und alle Einträge zu Körpergewicht und Größe werden gelöscht. Auch das laufende Workout. = {} and all body weight and height entries will be deleted. The current workout too.
+{} schon vorhanden, unverändert. = {} already here, left unchanged.
+{} nicht lesbar, ausgelassen. = {} unreadable, left out.
 {} (Wiederholungen) = {} (reps)
 {} mit Halten = {} with hold
 {} Workouts, zuletzt {} = {} workouts, last {}
@@ -590,7 +621,7 @@ function t(s){if(!/[A-Za-zÄÖÜäöü]/.test(s))return s;let r=memo.get(s);if(r
 function an(){const zu=new WeakMap,AT=['aria-label','placeholder','alt'];
  const text=n=>{const v=n.nodeValue;if(zu.get(n)===v)return;const r=t(v);zu.set(n,r);if(r!==v)n.nodeValue=r};
  const attr=(e,a)=>{const v=e.getAttribute(a);if(!v)return;const o=zu.get(e)||{};if(o[a]===v)return;const r=t(v);o[a]=r;zu.set(e,o);if(r!==v)e.setAttribute(a,r)};
- const alles=n=>{if(n.nodeType==3)return text(n);if(n.nodeType!=1||n.matches('script,style'))return;AT.forEach(a=>n.hasAttribute(a)&&attr(n,a));n.childNodes.forEach(alles)};
+ const alles=n=>{if(n.nodeType==3)return text(n);if(n.nodeType!=1||n.matches('script,style,[translate=no]'))return;AT.forEach(a=>n.hasAttribute(a)&&attr(n,a));n.childNodes.forEach(alles)};
  new MutationObserver(M=>M.forEach(m=>m.type=='childList'?m.addedNodes.forEach(alles):m.type=='attributes'?attr(m.target,m.attributeName):text(m.target))).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:AT});
  alles(document.body)}
 return{ex,t,an}})();

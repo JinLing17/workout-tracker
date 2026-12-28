@@ -155,7 +155,7 @@ Beschlossen am 27.12.2026, **umgesetzt** am 27.12.2026 (Branch `uebungsdetails`)
 - Workouts mit mehr als der doppelten üblichen Dauer (Median) wurden vermutlich nicht beendet. Vor dem Speichern wählen: Durchschnitt der anderen, so lassen oder einzeln eintragen
 - Y-T-W-Heben: ein Satz hat drei Wiederholungszahlen (Y, T, W hintereinander), Rekord ist die Summe. Beim Import wird gefragt, ob drei Zeilen aus Strong ein Satz sind
 - "hip flexor" ist der Sit-up auf der Schrägbank mit geradem Rücken
-- Schon übernommene Workouts werden beim nächsten Mal übersprungen, die Zuordnung wird gemerkt. Die Beispieldaten fallen beim ersten Import weg
+- Schon übernommene Workouts werden beim nächsten Mal übersprungen, die Zuordnung wird gemerkt. Beispieldaten fallen beim Import weg
 - Übungen je Seite: Strong kennt nur einen Wert, er gilt für beide Seiten. Pausenzeiten kommen mit, wenn hier noch keine eingestellt ist. Notizen werden nicht übernommen
 - Exportdateien enthalten persönliche Daten und gehören nicht ins Git (`.gitignore`)
 - Export: Einstellungen, "Export speichern" legt alles als JSON-Datei ab, den Ort wählt man im Dialog von Android. Die gewählten Zuordnungen stehen darin unter `impz`
@@ -175,10 +175,20 @@ Beschlossen und **umgesetzt** am 28.12.2026 (Branch `ablaufbilder`), im Browser 
 
 Beschlossen und **umgesetzt** am 28.12.2026 (Branch `einstellungen`), im Browser und im Emulator geprüft, noch nicht auf einem echten Handy.
 
-- Reglersymbol oben rechts auf allen drei Hauptseiten öffnet die Einstellungen: Sprache, Aussehen (wie das Handy, hell, dunkel), Standardpause, Glocke, Vibration, Bildschirm anlassen, Daten (Export, leer anfangen, Beispieldaten), Import aus Strong, Quellen der Figur. Der Reiter "Körper & Daten" im Verlauf heißt dafür nur noch "Körper"
+- Reglersymbol oben rechts auf allen drei Hauptseiten öffnet die Einstellungen: Sprache, Aussehen (wie das Handy, hell, dunkel), Standardpause, Glocke, Vibration, Bildschirm anlassen, Daten (Export speichern und einlesen, Beispieldaten, alles löschen), Import aus Strong, Quellen der Figur. Der Reiter "Körper & Daten" im Verlauf heißt dafür nur noch "Körper"
 - Sprachen: Deutsch (Standard, damit sich für niemanden ungefragt etwas ändert), Englisch oder wie das Handy. Andere Handysprachen als Deutsch ergeben dann Englisch
 - Alle Texte bleiben in `index.html` auf Deutsch. `prototype/en.js` enthält die Übersetzung: Übungen mit Tipps und Variationen je Zeile, sonstige Texte als "Deutsch = English" mit {} für wechselnde Teile. Ein Beobachter übersetzt alles, was auf die Seite kommt. Neuer Text braucht dort eine Zeile, sonst erscheint er auf Englisch weiter deutsch
 - Gespeichert wird immer dasselbe, unabhängig von der Sprache (Kennungen, deutsche Gruppennamen). Die Suche findet auf Englisch auch die deutschen Übungsnamen. Zahlen auf Englisch mit Punkt, Gewichte bleiben in kg
 - Die Benachrichtigungen der Pause folgen der Sprache der App. Ohne Glocke kommt die Benachrichtigung am Ende lautlos
-- "Leer anfangen" und "Beispieldaten laden" behalten die Einstellungen
+- "Alles löschen" und "Beispieldaten laden" behalten die Einstellungen
 - Die Streifen hinter Status- und Navigationsleiste übernehmen die Farbe der Seite (`AppearancePlugin`), sonst wären die Symbole unsichtbar, wenn App und Handy verschieden hell sind
+
+## Aus der UX-Prüfung
+
+Beschlossen und **umgesetzt** am 28.12.2026 (Branch `ux-top-fuenf`), im Browser geprüft, noch nicht auf einem echten Handy. Grundlage und übrige Befunde: [ux-review.md](ux-review.md), dort sind es die Befunde 1, 2, 4, 5 und 7.
+
+- Kurze Dialoge (Menü, Satzart, Timer, Beenden) sind nur so hoch wie ihr Inhalt und sitzen unten am Daumen
+- Die App startet leer. Beispieldaten kommen nur auf Wunsch dazu, stehen dann sichtbar gekennzeichnet über der Liste und lassen sich entfernen, ohne eigene Daten anzufassen. "Alles löschen" (früher "Leer anfangen") fragt vorher und nennt die Anzahl
+- "Export einlesen" macht aus dem Export eine Sicherung. Es kommt dazu, was fehlt; was schon da ist, bleibt unverändert. Vorher Übersicht, danach rückgängig machbar. Sprache, Aussehen und Pausen-Einstellungen werden nicht übernommen, ein laufendes Workout auch nicht
+- Suche: alle Wörter müssen vorkommen, Reihenfolge egal, "ue" gleich "ü". Durchsucht werden auch englische Namen, Namen aus Strong und Kürzel wie RDL. Gibt es höchstens zwei genaue Treffer, folgen "Ähnliche Treffer" mit Tippfehlern (einer ab 4 Buchstaben, zwei ab 8). Die Fundstelle steht fett in voller Schriftfarbe, der Rest grau. Passt nicht der Name, steht darunter, was gepasst hat. Beste Treffer oben, die gewählte Sortierung gilt bei Gleichstand
+- Unglaubwürdiges Gewicht (mehr als das Doppelte des bisherigen Bestwerts, ohne Verlauf ab 500 kg, bei Körpergewichtsübungen ab 150 kg Zusatz): Rückfrage unter dem Satz, "82,5 kg nehmen" oder "Stimmt so". Sperrt nichts, die Pause läuft. Offene Rückfragen stehen auch im Dialog zum Beenden
