@@ -2,130 +2,231 @@
    Neuer Text in index.html: hier eine Zeile "Deutsch = English" ergänzen, {} steht für wechselnde Teile (werden selbst auch übersetzt).
    Neue Übung: id | Name | Tipps mit / getrennt | Variationen mit / getrennt */
 window.EN=(()=>{
-const EX=`bank | Bench Press | Pull your shoulder blades back and down and keep them there / Lower the bar to your lower chest, elbows slightly tucked / Feet firmly on the floor, glutes stay on the bench | Incline / Close grip / Dumbbells / Pause on the chest
-knie | Squat | Take a deep breath and brace before you go down / Knees follow the direction of your toes / Only as deep as your lower back stays stable | Front squat / Pause squat / Goblet squat
-kreuz | Deadlift | Bar starts over the middle of your foot / Build tension before the bar leaves the floor / Keep the bar close, back neutral | Sumo / Romanian / Trap bar
-rdl | Romanian Deadlift | Push your hips back, bend your knees only slightly / Lower until you feel a clear stretch in the hamstrings / Back stays straight | Single leg / With dumbbells
-press | Overhead Press | Squeeze glutes and abs, don't arch your back / Move your head back briefly so the bar travels straight up | Seated / Dumbbells / Push press
-seit | Lateral Raise | Arms slightly bent, raise to about shoulder height / Lower slowly, don't swing | Cable / Single arm / Bent over
-rudern | Barbell Row | Keep your torso still during the set / Drive your elbows back, don't yank with your hands | Underhand grip / Pendlay row / Chest supported
-khr | Single-Arm Dumbbell Row | Enter the weight of one dumbbell / Let the shoulder stretch forward at the bottom / Don't rotate your torso | Supported on a bench / Cable
-klimm | Pull-up | Start from a controlled hang / Shoulder blades down first, then pull / Enter assistance as a negative weight | Underhand grip / Neutral grip / With band
-latzug | Lat Pulldown | Pull the bar to your upper chest / Don't lean back with momentum | Close grip / Single arm
-dip | Dips | Only as deep as your shoulders stay pain-free / Keep your shoulders down | On rings / On a bench
-bss | Bulgarian Split Squat | Enter the weight of one dumbbell / Front foot stays flat on the floor / Start with the weaker side | Front foot elevated / Lunge
-presse | Leg Press | Hips stay on the pad / Don't lock your knees hard at the top | Single leg / Feet high or low
-curl | Biceps Curl | Elbows stay next to your body / Enter the weight of one dumbbell | Hammer curl / Incline bench / EZ bar
-triz | Triceps Pushdown | Keep your upper arms still / Straighten fully at the bottom | Rope / Overhead / Single arm
-hang | Dead Hang | Let your shoulders stretch under control, without pain / Keep breathing calmly / Added weight with plus, assistance with minus | Single arm / Active hang / With added weight
+const EX=`bank | Bench Press | Pull your shoulder blades back and down and keep them there / Lower the bar to your lower chest, elbows slightly tucked / Feet firmly on the floor, glutes stay on the bench | Pause on the chest
+knie | Squat | Take a deep breath and brace before you go down / Knees follow the direction of your toes / Only as deep as your lower back stays stable | Pause squat
+kreuz | Deadlift | Bar starts over the middle of your foot / Build tension before the bar leaves the floor / Keep the bar close, back neutral | 
+rdl | Romanian Deadlift | Push your hips back, bend your knees only slightly / Lower until you feel a clear stretch in the hamstrings / Back stays straight | 
+press | Overhead Press | Squeeze glutes and abs, don't arch your back / Move your head back briefly so the bar travels straight up | 
+seit | Lateral Raise | Arms slightly bent, raise to about shoulder height / Lower slowly, don't swing | Single arm
+rudern | Barbell Row | Keep your torso still during the set / Drive your elbows back, don't yank with your hands | 
+khr | Single-Arm Dumbbell Row | Enter the weight of one dumbbell / Let the shoulder stretch forward at the bottom / Don't rotate your torso | Supported on a bench
+klimm | Pull-up | Start from a controlled hang / Shoulder blades down first, then pull / Enter assistance as a negative weight | 
+latzug | Lat Pulldown | Pull the bar to your upper chest / Don't lean back with momentum | 
+dip | Dips | Only as deep as your shoulders stay pain-free / Keep your shoulders down | 
+bss | Bulgarian Split Squat | Enter the weight of one dumbbell / Front foot stays flat on the floor / Start with the weaker side | Front foot elevated
+presse | Leg Press | Hips stay on the pad / Don't lock your knees hard at the top | Feet high or low
+curl | Biceps Curl | Elbows stay next to your body / Enter the weight of one dumbbell | 
+triz | Triceps Pushdown | Keep your upper arms still / Straighten fully at the bottom | 
+hang | Dead Hang | Let your shoulders stretch under control, without pain / Keep breathing calmly / Added weight with plus, assistance with minus | With added weight
 hocke | Deep Squat Hold | Heels stay on the floor / Chest up, push your knees out gently | With a weight in front of the chest / Heels elevated
-hueft | Hip Flexor Stretch | Squeeze the glute of the back leg / Tuck your pelvis, don't sink into your lower back | Back foot elevated / With added weight
-plank | Plank | Pull ribs and pelvis towards each other / Stop when your hips sag | Side plank / With added weight
-box | Box Jump | Land softly and quietly / Step down instead of jumping / Rest long enough to jump at full power | From a seated position / Single leg
+hueft | Hip Flexor Stretch | Squeeze the glute of the back leg / Tuck your pelvis, don't sink into your lower back | With added weight
+plank | Plank | Pull ribs and pelvis towards each other / Stop when your hips sag | With added weight
+box | Box Jump | Land softly and quietly / Step down instead of jumping / Rest long enough to jump at full power | 
 lauf | Running | Easy means you can still hold a conversation | Treadmill / Intervals
-schraeg | Incline Bench Press | Set the bench to about 30 degrees / Lower the bar to your upper chest | Dumbbells / Smith machine
+schraeg | Incline Bench Press | Set the bench to about 30 degrees / Lower the bar to your upper chest | Smith machine
 khbank | Dumbbell Bench Press | Enter the weight of one dumbbell / Forearms stay vertical | Neutral grip / Single arm
 khschraeg | Incline Dumbbell Bench Press | Enter the weight of one dumbbell / Shoulder blades stay back | Lower angle / Neutral grip
-brustm | Chest Press Machine | Set the handles to mid-chest height / Back stays on the pad | Incline / Single arm
-kabelfly | Cable Fly | Keep your elbows slightly bent / Bring your hands together in front of your chest | Low to high / High to low
+brustm | Chest Press Machine | Set the handles to mid-chest height / Back stays on the pad | 
+kabelfly | Cable Fly | Keep your elbows slightly bent / Bring your hands together in front of your chest | 
 butterfly | Pec Deck | Controlled stretch, no shoulder pain / Squeeze briefly, return slowly | Single arm
 schraegm | Incline Chest Press Machine | Set the handles to upper-chest height / Shoulder blades stay on the pad | Single arm / Plate loaded
 brustiso | Iso-Lateral Chest Press | Enter the weight of both sides together / Press both sides equally far | Alternating / Both together
-schraegfly | Incline Dumbbell Fly | Enter the weight of one dumbbell / Keep your elbows slightly bent / Only as deep as your shoulders stay pain-free | Flat bench / Cable
+schraegfly | Incline Dumbbell Fly | Enter the weight of one dumbbell / Keep your elbows slightly bent / Only as deep as your shoulders stay pain-free | 
 dipm | Dip Machine | Keep your shoulders down / Almost straighten your arms at the bottom, return slowly | Close grip / Wide grip
-liege | Push-up | Keep your body in a straight line / Elbows about 45 degrees from your body | Hands elevated / Feet elevated / On rings / Close
+liege | Push-up | Keep your body in a straight line / Elbows about 45 degrees from your body | 
 liegegr | Push-up on Handles | Wrists straight, grip the handles firmly / Lower your chest below your hands, only as far as your shoulders allow / Keep your body in a straight line | Handles close / Feet elevated
 chin | Chin-up | Grip shoulder-width, palms facing you / Enter assistance as a negative weight | Close / Pause at the top
-invrow | Inverted Row | Keep your body straight / Pull your chest to the bar | On rings / Feet elevated / Knees bent
+invrow | Inverted Row | Keep your body straight / Pull your chest to the bar | Feet elevated / Knees bent
 klimmband | Band-Assisted Pull-up | A thicker band helps more / Start from a controlled hang | Thinner band / Underhand grip
 latm | Lat Pulldown Machine | Pull the handles next to your shoulders / Thighs firmly under the pad | Single arm / Underhand grip
 latein | Single-Arm Lat Pulldown | Pull your elbow to your hip / Don't lean to the side | Kneeling / Neutral grip
 ruderm | Row Machine | Chest stays on the pad / Drive your elbows back, hold briefly | Single arm / Wide grip
-kabelrud | Seated Cable Row | Torso stays upright / Pull the handle to your belly | Close grip / Wide grip / Single arm
-tbar | T-Bar Row | Back straight, core braced / Pull the bar close to your body | Chest supported / Close grip
-brustrud | Chest-Supported Row | Chest stays on the pad / Enter the weight of one dumbbell | Machine / Wide grip
+kabelrud | Seated Cable Row | Torso stays upright / Pull the handle to your belly | Close grip
+tbar | T-Bar Row | Back straight, core braced / Pull the bar close to your body | Close grip
+brustrud | Chest-Supported Row | Chest stays on the pad / Enter the weight of one dumbbell | Wide grip
 latdr | Straight-Arm Pulldown | Keep your arms almost straight / Pull down from the shoulder | With rope / Single arm
-shrug | Shrug | Pull your shoulders straight up, don't roll them / Hold briefly at the top | Dumbbells / Trap bar
+shrug | Shrug | Pull your shoulders straight up, don't roll them / Hold briefly at the top | Trap bar
 hyper | Back Extension | Rise to a straight line, don't overextend / The movement comes from the hips | With weight / Single leg
 front | Front Squat | Keep your elbows high / Torso stays as upright as possible | Crossed arms / With straps
 goblet | Goblet Squat | Hold the weight close to your chest / Elbows between your knees | Pause at the bottom / Heels elevated
 hack | Hack Squat | Back stays on the pad / Feet in the middle of the platform | Narrow stance / Feet low
-ausfall | Lunge | Enter the weight of one dumbbell / Back knee sinks towards the floor | Reverse / Walking / Lateral
+ausfall | Lunge | Enter the weight of one dumbbell / Back knee sinks towards the floor | 
 stepup | Step-up | Push with the upper leg, don't push off / Step down under control | Higher box / Without weight
 strecker | Leg Extension | Line up the machine's pivot with your knee / Hold briefly at the top | Single leg
 beugersi | Seated Leg Curl | Hips stay in the seat / Return slowly | Single leg
-beugerli | Lying Leg Curl | Hips stay on the pad / Don't use momentum | Single leg / Standing
-thrust | Hip Thrust | Squeeze your glutes at the top, keep your ribs down / Shins are vertical at the top | Single leg / With pause / Machine
-bridge | Glute Bridge | Push through your heels / Hold briefly at the top | Single leg / With weight
-wadest | Standing Calf Raise | Full stretch at the bottom / Hold briefly at the top | Single leg / On a step / Machine
+beugerli | Lying Leg Curl | Hips stay on the pad / Don't use momentum | Single leg
+thrust | Hip Thrust | Squeeze your glutes at the top, keep your ribs down / Shins are vertical at the top | With pause / Machine
+bridge | Glute Bridge | Push through your heels / Hold briefly at the top | With weight
+wadest | Standing Calf Raise | Full stretch at the bottom / Hold briefly at the top | On a step
 wadesi | Seated Calf Raise | Lower slowly into the stretch | Single leg
-addukt | Hip Adduction Machine | Only open as wide as you can without pain | Cable
-abdukt | Hip Abduction Machine | Push your knees out, keep your pelvis still | Leaning forward / With band
+addukt | Hip Adduction Machine | Only open as wide as you can without pain | 
+abdukt | Hip Abduction Machine | Push your knees out, keep your pelvis still | Leaning forward
 nordic | Nordic Curl | Keep your hips extended / Lower as slowly as you can | Band assisted / Lowering only
 pistol | Pistol Squat | Heel stays on the floor / Sit down on a bench at first | To a box / Holding on
 cossack | Cossack Squat | Shift your weight onto one leg, the other stays straight / Heel of the bent leg stays on the floor | Holding on / With kettlebell
-knieheb | Standing Knee Raise | Pull your knee above hip height / Torso stays upright | With band / Cable / With weight on the foot
+knieheb | Standing Knee Raise | Pull your knee above hip height / Torso stays upright | With band / With weight on the foot
 wandsitz | Wall Sit | Thighs about horizontal / Back flat against the wall | Single leg / With weight
 sumo | Sumo Deadlift | Push your knees in the direction of your toes / Bring your hips close to the bar | Semi-sumo / With pause
 trapbar | Trap Bar Deadlift | Stand in the middle of the bar / Push the floor away | High handles / Low handles
-khpress | Dumbbell Shoulder Press | Enter the weight of one dumbbell / Keep your ribs down | Standing / Arnold press / Single arm
-frontheb | Front Raise | Raise to shoulder height / Don't lean back | With plate / Cable
+khpress | Dumbbell Shoulder Press | Enter the weight of one dumbbell / Keep your ribs down | Single arm
+frontheb | Front Raise | Raise to shoulder height / Don't lean back | With plate
 kabelseit | Cable Lateral Raise | The cable runs in front of or behind your body / Keep your shoulder down | Behind the body / Leaning
-revfly | Bent-Over Reverse Fly | Keep your torso still / Move your arms out to the sides | Reverse pec deck / Cable
+revfly | Bent-Over Reverse Fly | Keep your torso still / Move your arms out to the sides | 
 facepull | Face Pull | Pull the rope towards your forehead / Rotate your hands back at the end | With band / Seated
-aussen | Cable External Rotation | Elbow stays at your side / Light weight, clean movement | With band / Lying on your side
-rotband | Band External Rotation | Elbows stay at your sides / Return slowly | Single arm / Lying on your side
+aussen | Cable External Rotation | Elbow stays at your side / Light weight, clean movement | 
+rotband | Band External Rotation | Elbows stay at your sides / Return slowly | Single arm
 ytw | Y-T-W Raise | Lie on your stomach, forehead just above the floor / One set: first all Y, then all T, then all W / Pull your shoulder blades back and down, then lift your arms | Face down on a flat or incline bench / With light dumbbells
 pressm | Shoulder Press Machine | Handles start at about shoulder height / Back stays on the pad | Single arm / Neutral grip
 halo | Kettlebell Halo | Move the kettlebell closely around your head / Keep your ribs down, don't arch your back / Alternate directions | Kneeling / With plate
-aufrud | Upright Row | Only as high as your shoulders stay pain-free / A wide grip is often more comfortable | Cable / Dumbbells
-pike | Pike Push-up | Hips stay high / Lower your head in front of your hands | Feet elevated / Wall handstand
-hammer | Hammer Curl | Palms face each other / Enter the weight of one dumbbell | Across the body / Cable with rope
-lhcurl | Barbell Curl | Keep your torso still / Straighten fully, then start again | EZ bar / Close grip
-scott | Preacher Curl | Upper arm rests fully on the pad / Straighten under control at the bottom / Enter the weight of one dumbbell | Machine / Cable
+aufrud | Upright Row | Only as high as your shoulders stay pain-free / A wide grip is often more comfortable | Dumbbells
+pike | Pike Push-up | Hips stay high / Lower your head in front of your hands | 
+hammer | Hammer Curl | Palms face each other / Enter the weight of one dumbbell | 
+lhcurl | Barbell Curl | Keep your torso still / Straighten fully, then start again | Close grip
+scott | Preacher Curl | Upper arm rests fully on the pad / Straighten under control at the bottom / Enter the weight of one dumbbell | Cable
 scottsz | EZ-Bar Preacher Curl | Upper arms rest fully on the pad / Straighten under control at the bottom | Barbell / Close grip
-kabelcurl | Cable Curl | Elbows stay at your sides | Both arms / Behind the body / With rope
+kabelcurl | Cable Curl | Elbows stay at your sides | Both arms / With rope
 hammerk | Cable Hammer Curl | Hold the rope with a neutral grip / Elbows stay next to your body | Single arm
-skull | Skull Crusher | Keep your upper arms still / Lower the bar to your forehead or behind it | Dumbbells / Incline bench
-ueberkopf | Overhead Triceps Extension | Go into the stretch at the bottom / Elbows point forward | Cable / Single arm
+skull | Skull Crusher | Keep your upper arms still / Lower the bar to your forehead or behind it | Incline bench
+ueberkopf | Overhead Triceps Extension | Go into the stretch at the bottom / Elbows point forward | Single arm
 trizk | Overhead Cable Triceps Extension | Stand with your back to the cable machine / Keep your upper arms still next to your head | With bar / Single arm
 engbank | Close-Grip Bench Press | Grip about shoulder-width / Elbows close to your body | Smith machine / Board press
-unterarm | Wrist Curl | Forearm rests on your thigh / Full movement from the wrist | Overhand grip / Behind the back
-beinheb | Hanging Leg Raise | Actively curl your pelvis up / Don't swing | Knees bent / Toes to bar
-crunch | Crunch | Pull your ribs towards your pelvis / Don't pull on your head | With weight / On a ball
-crossc | Cross-Body Crunch | Rotate your shoulder towards the opposite knee / Don't pull on your head | Alternating like cycling
+unterarm | Wrist Curl | Forearm rests on your thigh / Full movement from the wrist | 
+beinheb | Hanging Leg Raise | Actively curl your pelvis up / Don't swing | 
+crunch | Crunch | Pull your ribs towards your pelvis / Don't pull on your head | With weight
+crossc | Cross-Body Crunch | Rotate your shoulder towards the opposite knee / Don't pull on your head | 
 situp | Decline Sit-up | Keep your core stiff and your back straight, only the hips bend / Don't curl up, or your abs work instead of the hip flexors | With plate on the chest / Steeper bench
 negcrunch | Decline Crunch | Curl your upper body up one vertebra at a time / Lower slowly | With plate / Steeper bench
 crunchm | Crunch Machine | Curl from your abs, don't pull with your arms / Hold briefly at the top | Diagonal for the obliques
 kabelcr | Cable Crunch | Hips stay still, your torso curls in | Standing / Diagonal
-seitst | Side Plank | Hips high, body in one line | Knees on the floor / Top leg raised / Copenhagen
-hollow | Hollow Hold | Lower back stays on the floor / Easier: bend your knees | Knees bent / Hollow rocks
+seitst | Side Plank | Hips high, body in one line | Knees on the floor / Top leg raised
+hollow | Hollow Hold | Lower back stays on the floor / Easier: bend your knees | Knees bent
 abwheel | Ab Wheel | Don't arch your back / Only as far as your core stays stable | Shorter range / From standing
 pallof | Pallof Press | The cable pulls sideways, your core resists the rotation / Hold briefly with arms extended | Kneeling / With band
 lsit | L-Sit | Push your shoulders down / Easier: tuck your knees | Knees tucked / Single leg / On the floor
-farmer | Farmer’s Walk | Enter the weight of one hand / Walk upright, short steps | One side / Trap bar
+farmer | Farmer’s Walk | Enter the weight of one hand / Walk upright, short steps | Trap bar
 hang1 | Single-Arm Dead Hang | Keep your shoulder slightly active / Enter assistance as minus | Foot assisted / With band
-vorbeuge | Forward Fold Hold | Bend from the hips / Your knees may be slightly bent | Seated / Single leg / With weight
+vorbeuge | Forward Fold Hold | Bend from the hips / Your knees may be slightly bent | Single leg / With weight
 jeff | Jefferson Curl | Start very light / Roll down one vertebra at a time / Skip it if you have back problems | On a platform / With dumbbell
-taube | Pigeon | Keep your pelvis square / No pressure in the knee | Rest your upper body / On your back
+taube | Pigeon | Keep your pelvis square / No pressure in the knee | Rest your upper body
 couch | Couch Stretch | Squeeze your glutes / Slowly bring your torso upright | Foot lower / With a cushion under the knee
 frosch | Frog Stretch | Knees wide apart, inner edges of your feet on the floor / Slowly push your hips back | One side / With movement
 pancake | Seated Straddle | Tilt your pelvis forward / Kneecaps point up | On a platform / With weight
 spagat | Front Split | Hips face forward / Hands or blocks take some of the weight | With blocks / Front foot elevated
 brustd | Doorway Chest Stretch | Keep your shoulder down / Gently turn your torso away | Arm higher / Arm lower
-bruecke | Bridge | Spread the movement over your whole back / Push through your shoulders | Shoulder bridge / Hands elevated
-waded | Calf Stretch | Back heel stays on the floor | Knee bent / On a step
+bruecke | Bridge | Spread the movement over your whole back / Push through your shoulders | Hands elevated
+waded | Calf Stretch | Back heel stays on the floor | On a step
 weit | Standing Long Jump | Swing your arms for momentum / Measure the distance to your rear heel | Running start / Single leg
 vert | Vertical Jump | Always measure the same way, otherwise the values can't be compared | Without arm swing / Single leg
-swing | Kettlebell Swing | The power comes from your hips, not your arms / Back straight | Single arm / Overhead
-clean | Power Clean | Learn it properly first, then go heavy / Extend your hips explosively | From the hang / With dumbbells
-pushp | Push Press | Dip briefly, then extend explosively | Push jerk / Dumbbells
-slam | Medicine Ball Slam | Throw the ball at the floor with full force / Use a ball that doesn't bounce much | Sideways / Rotational throw
+swing | Kettlebell Swing | The power comes from your hips, not your arms / Back straight | 
+clean | Power Clean | Learn it properly first, then go heavy / Extend your hips explosively | With dumbbells
+pushp | Push Press | Dip briefly, then extend explosively | Dumbbells
+slam | Medicine Ball Slam | Throw the ball at the floor with full force / Use a ball that doesn't bounce much | 
 rad | Cycling | Saddle height so your knee stays slightly bent at the bottom | Stationary bike / Intervals
 ruderg | Rowing Machine | Order: legs, torso, arms / Reverse it on the way back | Intervals
 cross | Elliptical | Stay upright, don't lean on the handles | Intervals / Backwards
 gehen | Walking | Walk briskly, let your arms swing | Uphill / With backpack
-schwimm | Swimming | Breathe out calmly into the water | Freestyle / Breaststroke / Backstroke`;
+schwimm | Swimming | Breathe out calmly into the water | Freestyle / Breaststroke / Backstroke
+negbank | Decline Bench Press | Hook your feet firmly under the pad / Lower the bar to your lower chest | 
+flachfly | Flat Dumbbell Fly | Enter the weight of one dumbbell / Keep elbows slightly bent, only as deep as is pain-free | 
+kabelflyu | Low-to-High Cable Fly | Set the pulleys at the bottom / Bring your hands together in front of your upper chest | 
+kabelflyo | High-to-Low Cable Fly | Set the pulleys at the top / Bring your hands together in front of your hips | 
+liegehoch | Incline Push-up | The higher your hands, the easier it gets / Keep your body in a straight line | 
+liegefuss | Decline Push-up | The higher your feet, the more your upper chest works / Don't let your hips sag | 
+liegeeng | Close-Grip Push-up | Place your hands closer than shoulder width / Keep your elbows close to your body | 
+liegering | Ring Push-up | Steady the rings before you lower / Turn your palms slightly forward at the top | 
+dipring | Ring Dip | Get a stable support first, then lower / Keep the rings close to your body | 
+dipbank | Bench Dip | Keep your back close to the bench / Only as deep as your shoulders stay pain-free | 
+rudunter | Underhand Barbell Row | Palms face forward / Pull the bar to your belly button | 
+pendlay | Pendlay Row | Every rep starts with the bar on the floor / Keep your torso horizontal | 
+klimmneu | Neutral-Grip Pull-up | Palms face each other / Enter assistance as a negative weight | 
+aktivhang | Scapular Pull-up | Keep your arms straight / Pull only your shoulder blades down, hold briefly at the top | 
+latzugeng | Close-Grip Lat Pulldown | Palms face each other / Pull the handle to your upper chest, elbows tucked | 
+ruderring | Ring Row | The flatter your body, the harder it gets / Pull the rings to the sides of your ribs | 
+kabelrudw | Wide-Grip Cable Row | Drive your elbows out to the sides / Briefly squeeze your shoulder blades together | 
+kabelrud1 | Single-Arm Cable Row | Let your shoulder stretch forward / Don't rotate your torso | 
+tbarbrust | Chest-Supported T-Bar Row | Keep your chest on the pad / Drive your elbows back | 
+shrugkh | Dumbbell Shrug | Enter the weight of one dumbbell / Shoulders straight up, don't roll them | 
+goodm | Good Morning | Start light, keep your back straight / Push your hips far back | 
+superman | Superman | Raise arms and legs at the same time / Keep looking at the floor | 
+yheb | Incline Y Raise | Raise your arms up and out, thumbs up / Very light dumbbells are enough | 
+presssitz | Seated Overhead Press | Set the backrest almost upright / Press the bar up close to your face | 
+khpressst | Standing Dumbbell Press | Enter the weight of one dumbbell / Squeeze glutes and abs, don't arch your back | 
+arnold | Arnold Press | Palms face you at the bottom / Rotate them forward as you press | 
+fronthebk | Cable Front Raise | The cable runs between your legs / Raise to shoulder height | 
+revbutter | Reverse Pec Deck | Set the handles to shoulder height / Move your almost straight arms back | 
+revkabel | Cable Reverse Fly | Grab the cables crosswise / Pull your arms out at shoulder height | 
+aussenl | Side-Lying External Rotation | Keep your elbow at your side / Use a very light dumbbell and move slowly | 
+innenrot | Cable Internal Rotation | Keep your elbow at your side / Pull your forearm across your stomach | 
+aufrudk | Cable Upright Row | Lead with your elbows / Only pull to shoulder height | 
+pikehoch | Elevated Pike Push-up | Keep your hips high above your shoulders / Lower your head in front of your hands | 
+hspu | Wall Handstand Push-up | Your heels only lightly touch the wall / Put a cushion under your head until you're strong enough | 
+scappush | Scapular Push-up | Keep your elbows straight / Let your chest sink between your shoulders, then push the floor away | 
+punch | Dumbbell Serratus Punch | Keep your arms straight / Push the dumbbells to the ceiling using only your shoulder blades | 
+wallslide | Wall Slide | Press your forearms lightly into the wall / Let your shoulder blades rotate as you slide up | 
+schraegcurl | Incline Dumbbell Curl | Let your arms hang straight down, upper arms stay back / Get a full stretch at the bottom | 
+szcurl | EZ-Bar Curl | The angled grip is easier on your wrists / Keep your elbows at your sides | 
+konz | Concentration Curl | Rest your upper arm against your inner thigh / Only your forearm moves | 
+spider | Spider Curl | Lie chest-down on the incline bench, arms hanging / Squeeze briefly at the top | 
+hammerx | Cross-Body Hammer Curl | Bring the dumbbell to the opposite shoulder / Your palm faces your body | 
+scottm | Machine Preacher Curl | Your armpits sit at the top of the pad / Don't drop into the bottom position | 
+bayes | Bayesian Curl | Face away from the cable, arm behind your body / Keep your elbow back | 
+obcurl | Reverse Barbell Curl | Palms face down / Start lighter than with a regular curl | 
+zottman | Zottman Curl | Curl up with palms facing up / Rotate at the top and lower slowly with palms facing down | 
+unterob | Reverse Wrist Curl | Rest your forearms on your thighs / Only the back of your hand lifts | 
+unterhr | Behind-the-Back Wrist Curl | Hold the bar behind your glutes / Let it roll into your fingers, then curl it up | 
+wickler | Wrist Roller | One rep is rolling all the way up and down / Keep your arms at shoulder height | 
+skullkh | Dumbbell Skullcrusher | Lower the dumbbells beside your head / Keep your upper arms still | 
+trizseil | Rope Triceps Pushdown | Pull the rope ends apart at the bottom / Keep your elbows at your sides | 
+triz1 | Single-Arm Triceps Pushdown | Keep your elbow at your side / Fully straighten your arm at the bottom | 
+kickback | Triceps Kickback | Keep your upper arm parallel to your torso / Hold briefly at the back | 
+rdlkh | Dumbbell Romanian Deadlift | Enter the weight of one dumbbell / Keep the dumbbells close to your legs | 
+rdl1 | Single-Leg Romanian Deadlift | Keep your hips level / Your back leg and torso form one line | 
+presse1 | Single-Leg Press | Place your foot in the middle of the platform / Keep your hips on the pad | 
+sissy | Sissy Squat | Keep your hips straight as your knees travel forward / Hold on with one hand | 
+ausfallr | Reverse Lunge | Take a big step back / Keep your weight on the front foot | 
+ausfallg | Walking Lunge | Every step counts as a rep / Keep your torso upright | 
+ausfalls | Lateral Lunge | Push your hips back, keep your foot flat / Keep the other leg straight | 
+beugerst | Standing Leg Curl | Keep your thigh against the pad / Squeeze briefly at the top | 
+thrust1 | Single-Leg Hip Thrust | Rest your upper back on the bench / Keep your hips level at the top | 
+bridge1 | Single-Leg Glute Bridge | Keep one leg straight in the air / Push up through your heel | 
+seitbein | Side-Lying Leg Raise | Point your toes forward, not up / Don't let your hips roll back | 
+clam | Clamshell | Keep your feet together as the top knee opens / Keep your hips still | 
+bandgang | Banded Side Walk | Bend your knees slightly, keep tension on the band / Take small steps, count each side | 
+abduktk | Cable Hip Abduction | Attach the cuff to your outside ankle / Keep your torso upright | 
+adduktk | Cable Hip Adduction | Attach the cuff to your inside ankle / Pull your leg across in front of the standing leg | 
+kniehebk | Cable Knee Raise | Attach the cuff to your foot, face away from the cable / Pull your knee above hip height | 
+kneiau | Outward Knee Raise | Raise your knee diagonally outwards / Keep your torso upright | 
+slraussen | Straight-Leg Raise, Foot Turned Out | Lie on your back, toes pointing outwards / Raise your leg only to the height of the other knee | 
+fersezug | Heel-to-Shin Slide | Lie on your back and let your knee fall outwards / Slide your heel up the other shin to the knee | 
+wadeein | Single-Leg Calf Raise | Lower your heel below the step / Hold briefly at the top | 
+wadem | Machine Calf Raise | Shoulders under the pads, knees almost straight / Get a full stretch at the bottom | 
+wadepr | Calf Press | Only the balls of your feet on the platform / Never lock your knees completely | 
+wadekn | Bent-Knee Calf Raise | Keep your knees bent the whole time / Lower slowly | 
+wandwad | Wall-Sit Calf Raise | Raise your heels while in a wall sit / Keep your hips at the same height | 
+tibwand | Tibialis Raise | Back against the wall, feet a little in front / Pull your toes up as high as possible | 
+tibsitz | Seated Toe Raise | Keep your heels on the floor / Rest a weight on your toes for more load | 
+fersengang | Heel Walk | Walk on your heels, keep your toes up / Take small, calm steps | 
+kniehang | Hanging Knee Raise | Roll your hips up at the end / Don't swing | 
+toesbar | Toes to Bar | Pull your shoulder blades down / Bring your legs to the bar as straight as you can | 
+crunchball | Stability Ball Crunch | Rest your lower back on the ball / Stretch slightly over the ball at the bottom | 
+bicycle | Bicycle Crunch | Bring your elbow and opposite knee together / Alternate slowly, keep your lower back on the floor | 
+revcrunch | Reverse Crunch | Roll your hips off the floor, don't swing / Lower them slowly | 
+copen | Copenhagen Plank | Rest your top leg on the bench / Push your hips up and stay straight | 
+hollowrock | Hollow Rock | Keep the tension from the hollow hold / Rock your whole body as one piece | 
+russian | Russian Twist | Lean back slightly / Rotate from your core, not just your arms | 
+holzh | Cable Woodchop | Pull diagonally down with almost straight arms / Rotate hips and torso together | 
+koffer | Suitcase Carry | Only one side carries weight / Stay upright, don't lean to the side | 
+vorbsitz | Seated Forward Fold | Tilt forward from your hips / Your knees may be slightly bent | 
+taubrueck | Figure-Four Stretch | Place your ankle on the other knee / Pull your thigh towards your chest | 
+wadedso | Bent-Knee Calf Stretch | Bend your back knee, keep the heel down / Stretches the deep calf | 
+boxsitz | Seated Box Jump | Plant your feet, then jump without momentum / Land softly and quietly | 
+box1 | Single-Leg Box Jump | Jump off one leg, land on both / Start with a low box | 
+swing1 | Single-Arm Kettlebell Swing | Keep your shoulders square / The power comes from your hips | 
+swingus | American Kettlebell Swing | Let the momentum carry the bell overhead / Keep your ribs down at the top | 
+cleanh | Hang Clean | Start with the bar above your knees / Extend your hips explosively, elbows through fast | 
+jerk | Push Jerk | Dip briefly and drive up explosively / Drop under the bar with bent knees | 
+slams | Side Medicine Ball Slam | Bring the ball overhead and slam it beside your foot / Alternate sides | 
+rotwurf | Rotational Medicine Ball Throw | Stand side-on to the wall, rotate from your hips / Throw the ball as fast as you can | `;
 const TXT=`Obere Brust = Upper chest
 Mittlere Brust = Middle chest
 Untere Brust = Lower chest
@@ -365,7 +466,16 @@ Mit Halten: = With hold:
 bei jeder Wiederholung an der schwersten Stelle halten, ohne die Spannung zu verlieren. = hold every rep at the hardest point without losing tension.
 Position halten = Hold the position
 So geht es = How to do it
-Variationen = Variations
+Varianten = Variants
+Links = Left
+Rechts = Right
+Durchziehen = Step through
+Drehen = Rotate
+Schulterhöhe = Shoulder height
+Sitzen = Seated
+Ausholen = Wind up
+Werfen = Throw
+Kleine Abwandlungen = Small adjustments
 Auch mit Halten (Iso) möglich: im Workout über das Menü ⋮ der Übung. = Also possible with a hold (iso): in the workout via the exercise's ⋮ menu.
 Zur Übung ohne Halten = Go to the exercise without hold
 Zur Übung mit Halten = Go to the exercise with hold

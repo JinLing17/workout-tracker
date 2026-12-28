@@ -170,45 +170,45 @@ table{width:100%;border-collapse:collapse;font-size:15px}td{padding:9px 0;border
  z = Zielbereich · st = Gewichtsschritt */
 const EX=[
 {id:'bank',n:'Bankdrücken',g:'Brust',t:'wr',z:[6,8],st:2.5,
- tips:['Schulterblätter nach hinten unten ziehen und dort halten','Stange zur unteren Brust führen, Ellbogen leicht am Körper','Füße fest am Boden, Gesäß bleibt auf der Bank'],v:['Schrägbank','Enger Griff','Kurzhanteln','Mit Pause auf der Brust']},
+ tips:['Schulterblätter nach hinten unten ziehen und dort halten','Stange zur unteren Brust führen, Ellbogen leicht am Körper','Füße fest am Boden, Gesäß bleibt auf der Bank'],v:['Mit Pause auf der Brust']},
 {id:'knie',n:'Kniebeuge',g:'Beine',t:'wr',z:[5,8],st:2.5,
- tips:['Vor dem Absenken tief einatmen und Rumpf anspannen','Knie folgen der Richtung der Zehen','So tief, wie der untere Rücken stabil bleibt'],v:['Frontkniebeuge','Pausenkniebeuge','Goblet Squat']},
+ tips:['Vor dem Absenken tief einatmen und Rumpf anspannen','Knie folgen der Richtung der Zehen','So tief, wie der untere Rücken stabil bleibt'],v:['Pausenkniebeuge']},
 {id:'kreuz',n:'Kreuzheben',g:'Rücken',t:'wr',z:[3,5],st:5,
- tips:['Stange startet über der Mitte des Fußes','Spannung aufbauen, bevor die Stange den Boden verlässt','Stange nah am Körper führen, Rücken neutral'],v:['Sumo','Rumänisch','Trap Bar']},
+ tips:['Stange startet über der Mitte des Fußes','Spannung aufbauen, bevor die Stange den Boden verlässt','Stange nah am Körper führen, Rücken neutral'],v:[]},
 {id:'rdl',n:'Rumänisches Kreuzheben',g:'Beine',t:'wr',z:[8,10],st:2.5,
- tips:['Hüfte nach hinten schieben, Knie nur leicht beugen','Absenken, bis die Beinrückseite deutlich zieht','Rücken bleibt gerade'],v:['Einbeinig','Mit Kurzhanteln']},
+ tips:['Hüfte nach hinten schieben, Knie nur leicht beugen','Absenken, bis die Beinrückseite deutlich zieht','Rücken bleibt gerade'],v:[]},
 {id:'press',n:'Schulterdrücken',g:'Schultern',t:'wr',z:[6,10],st:2.5,
- tips:['Gesäß und Bauch anspannen, kein Hohlkreuz','Kopf kurz zurück, damit die Stange senkrecht steigt'],v:['Sitzend','Kurzhanteln','Push Press']},
+ tips:['Gesäß und Bauch anspannen, kein Hohlkreuz','Kopf kurz zurück, damit die Stange senkrecht steigt'],v:[]},
 {id:'seit',n:'Seitheben',g:'Schultern',t:'wr',uni:1,z:[10,15],st:1,
- tips:['Arme leicht gebeugt, bis etwa Schulterhöhe heben','Langsam ablassen, nicht schwingen'],v:['Am Kabel','Einarmig','Vorgebeugt']},
+ tips:['Arme leicht gebeugt, bis etwa Schulterhöhe heben','Langsam ablassen, nicht schwingen'],v:['Einarmig']},
 {id:'rudern',n:'Langhantelrudern',g:'Rücken',t:'wr',z:[8,10],st:2.5,
- tips:['Oberkörper bleibt während des Satzes ruhig','Ellbogen nach hinten führen, nicht mit den Händen reißen'],v:['Untergriff','Pendlay Row','Brustgestützt']},
+ tips:['Oberkörper bleibt während des Satzes ruhig','Ellbogen nach hinten führen, nicht mit den Händen reißen'],v:[]},
 {id:'khr',n:'Kurzhantelrudern einarmig',g:'Rücken',t:'wr',uni:1,z:[8,12],st:2,
- tips:['Gewicht einer Hantel eintragen','Schulter unten bewusst nach vorn dehnen lassen','Oberkörper nicht mitdrehen'],v:['Auf der Bank abgestützt','Am Kabel']},
+ tips:['Gewicht einer Hantel eintragen','Schulter unten bewusst nach vorn dehnen lassen','Oberkörper nicht mitdrehen'],v:['Auf der Bank abgestützt']},
 {id:'klimm',n:'Klimmzug',g:'Rücken',t:'bw',z:[5,8],st:2.5,
- tips:['Aus dem kontrollierten Hang starten','Erst Schulterblätter nach unten, dann ziehen','Unterstützung als Minus-Gewicht eintragen'],v:['Untergriff','Neutraler Griff','Mit Band']},
+ tips:['Aus dem kontrollierten Hang starten','Erst Schulterblätter nach unten, dann ziehen','Unterstützung als Minus-Gewicht eintragen'],v:[]},
 {id:'latzug',n:'Latzug',g:'Rücken',t:'wr',z:[8,12],st:5,
- tips:['Stange zur oberen Brust ziehen','Nicht mit Schwung nach hinten lehnen'],v:['Enger Griff','Einarmig']},
+ tips:['Stange zur oberen Brust ziehen','Nicht mit Schwung nach hinten lehnen'],v:[]},
 {id:'dip',n:'Dips',g:'Brust',t:'bw',z:[6,10],st:2.5,
- tips:['Nur so tief, wie die Schulter schmerzfrei bleibt','Schultern unten halten'],v:['An Ringen','An der Bank']},
+ tips:['Nur so tief, wie die Schulter schmerzfrei bleibt','Schultern unten halten'],v:[]},
 {id:'bss',n:'Bulgarian Split Squat',g:'Beine',t:'wr',uni:1,z:[8,12],st:2,
- tips:['Gewicht einer Hantel eintragen','Vorderer Fuß bleibt ganz am Boden','Mit der schwächeren Seite beginnen'],v:['Vorderer Fuß erhöht','Ausfallschritt']},
+ tips:['Gewicht einer Hantel eintragen','Vorderer Fuß bleibt ganz am Boden','Mit der schwächeren Seite beginnen'],v:['Vorderer Fuß erhöht']},
 {id:'presse',n:'Beinpresse',g:'Beine',t:'wr',z:[8,12],st:10,
- tips:['Becken bleibt am Polster','Knie oben nicht hart durchstrecken'],v:['Einbeinig','Füße hoch oder tief']},
+ tips:['Becken bleibt am Polster','Knie oben nicht hart durchstrecken'],v:['Füße hoch oder tief']},
 {id:'curl',n:'Bizepscurl',g:'Arme',t:'wr',uni:1,z:[8,12],st:1,
- tips:['Ellbogen bleiben neben dem Körper','Gewicht einer Hantel eintragen'],v:['Hammercurl','Schrägbank','SZ-Stange']},
+ tips:['Ellbogen bleiben neben dem Körper','Gewicht einer Hantel eintragen'],v:[]},
 {id:'triz',n:'Trizepsdrücken am Kabel',g:'Arme',t:'wr',z:[10,15],st:2.5,
- tips:['Oberarme bleiben ruhig','Unten kurz ganz strecken'],v:['Seil','Über Kopf','Einarmig']},
+ tips:['Oberarme bleiben ruhig','Unten kurz ganz strecken'],v:[]},
 {id:'hang',n:'Dead Hang',g:'Mobilität',t:'iso',z:[30,60],st:2.5,
- tips:['Schultern dürfen sich kontrolliert dehnen, ohne Schmerz','Ruhig weiteratmen','Zusatzlast mit Plus, Unterstützung mit Minus'],v:['Einarmig','Aktiver Hang','Mit Zusatzgewicht']},
+ tips:['Schultern dürfen sich kontrolliert dehnen, ohne Schmerz','Ruhig weiteratmen','Zusatzlast mit Plus, Unterstützung mit Minus'],v:['Mit Zusatzgewicht']},
 {id:'hocke',n:'Tiefe Hocke halten',g:'Mobilität',t:'iso',z:[45,90],st:2.5,
  tips:['Fersen bleiben am Boden','Brust aufrichten, Knie sanft nach außen'],v:['Mit Gewicht vor der Brust','Fersen erhöht']},
 {id:'hueft',n:'Hüftbeuger-Dehnung',g:'Mobilität',t:'iso',uni:1,z:[30,60],st:2.5,
- tips:['Gesäß der hinteren Seite anspannen','Becken aufrichten, nicht ins Hohlkreuz fallen'],v:['Hinterer Fuß erhöht','Mit Zusatzgewicht']},
+ tips:['Gesäß der hinteren Seite anspannen','Becken aufrichten, nicht ins Hohlkreuz fallen'],v:['Mit Zusatzgewicht']},
 {id:'plank',n:'Plank',g:'Rumpf',t:'iso',z:[30,60],st:2.5,
- tips:['Rippen und Becken zueinander ziehen','Abbrechen, wenn die Hüfte absinkt'],v:['Seitstütz','Mit Zusatzgewicht']},
+ tips:['Rippen und Becken zueinander ziehen','Abbrechen, wenn die Hüfte absinkt'],v:['Mit Zusatzgewicht']},
 {id:'box',n:'Box Jump',g:'Athletik',t:'jump',z:[3,5],st:5,
- tips:['Weich und leise landen','Heruntersteigen statt springen','Pausen lang genug für volle Sprungkraft'],v:['Aus dem Sitz','Einbeinig']},
+ tips:['Weich und leise landen','Heruntersteigen statt springen','Pausen lang genug für volle Sprungkraft'],v:[]},
 {id:'lauf',n:'Laufen',g:'Cardio',t:'cardio',z:[20,40],st:1,
  tips:['Locker heißt: Du kannst dich noch unterhalten'],v:['Laufband','Intervalle']}
 ];
@@ -219,118 +219,118 @@ const EX=[
 const X=(id,n,g,t,z,st,o,tips,v)=>EX.push({id,n,g,t,z,st,...o,tips,v});
 
 // Brust
-X('schraeg','Schrägbankdrücken','Brust','wr',[6,10],2.5,{},['Bank auf etwa 30 Grad stellen','Stange zur oberen Brust führen'],['Kurzhanteln','Multipresse']);
+X('schraeg','Schrägbankdrücken','Brust','wr',[6,10],2.5,{},['Bank auf etwa 30 Grad stellen','Stange zur oberen Brust führen'],['Multipresse']);
 X('khbank','Kurzhantelbankdrücken','Brust','wr',[8,12],2,{},['Gewicht einer Hantel eintragen','Unterarme bleiben senkrecht'],['Neutraler Griff','Einarmig']);
 X('khschraeg','Kurzhantel-Schrägbankdrücken','Brust','wr',[8,12],2,{},['Gewicht einer Hantel eintragen','Schulterblätter bleiben hinten'],['Flacherer Winkel','Neutraler Griff']);
-X('brustm','Brustpresse','Brust','wr',[8,12],5,{},['Griffe auf Höhe der mittleren Brust einstellen','Rücken bleibt am Polster'],['Schräg','Einarmig']);
-X('kabelfly','Fliegende am Kabel','Brust','wr',[10,15],2.5,{},['Ellbogen leicht gebeugt lassen','Hände vor der Brust zusammenführen'],['Von unten nach oben','Von oben nach unten']);
+X('brustm','Brustpresse','Brust','wr',[8,12],5,{},['Griffe auf Höhe der mittleren Brust einstellen','Rücken bleibt am Polster'],[]);
+X('kabelfly','Fliegende am Kabel','Brust','wr',[10,15],2.5,{},['Ellbogen leicht gebeugt lassen','Hände vor der Brust zusammenführen'],[]);
 X('butterfly','Butterfly','Brust','wr',[10,15],5,{},['Dehnung kontrolliert, ohne Schulterschmerz','Kurz zusammendrücken, langsam zurück'],['Einarmig']);
 X('schraegm','Schrägbrustpresse','Brust','wr',[8,12],5,{},['Griffe auf Höhe der oberen Brust einstellen','Schulterblätter bleiben am Polster'],['Einarmig','Mit Scheiben beladen']);
 X('brustiso','Brustpresse mit getrennten Armen','Brust','wr',[8,12],5,{},['Gewicht beider Seiten zusammen eintragen','Beide Seiten gleich weit drücken'],['Abwechselnd','Beide zugleich']);
-X('schraegfly','Fliegende auf der Schrägbank','Brust','wr',[10,15],1,{},['Gewicht einer Hantel eintragen','Ellbogen leicht gebeugt lassen','Nur so tief, wie die Schulter schmerzfrei bleibt'],['Flachbank','Am Kabel']);
+X('schraegfly','Fliegende auf der Schrägbank','Brust','wr',[10,15],1,{},['Gewicht einer Hantel eintragen','Ellbogen leicht gebeugt lassen','Nur so tief, wie die Schulter schmerzfrei bleibt'],[]);
 X('dipm','Dips an der Maschine','Brust','wr',[8,12],5,{},['Schultern unten halten','Arme unten fast strecken, langsam zurück'],['Enger Griff','Weiter Griff']);
-X('liege','Liegestütz','Brust','bw',[10,20],2.5,{part:1},['Körper bleibt eine gerade Linie','Ellbogen etwa 45 Grad zum Körper'],['Hände erhöht','Füße erhöht','An Ringen','Eng']);
+X('liege','Liegestütz','Brust','bw',[10,20],2.5,{part:1},['Körper bleibt eine gerade Linie','Ellbogen etwa 45 Grad zum Körper'],[]);
 X('liegegr','Liegestütz auf Griffen','Brust','bw',[8,15],2.5,{part:1,al:'Push-up Bars Handles Parallettes Liegestützgriffe'},['Handgelenke gerade, Griffe fest umfassen','Brust tiefer als die Hände absenken, nur so weit die Schultern es mitmachen','Körper bleibt eine gerade Linie'],['Griffe eng','Füße erhöht']);
 
 // Rücken
 X('chin','Klimmzug im Untergriff','Rücken','bw',[5,8],2.5,{},['Schulterbreit greifen, Handflächen zu dir','Unterstützung als Minus-Gewicht eintragen'],['Eng','Mit Pause oben']);
-X('invrow','Rudern im Hang','Rücken','bw',[8,15],2.5,{part:1},['Körper gestreckt halten','Brust zur Stange ziehen'],['An Ringen','Füße erhöht','Knie gebeugt']);
+X('invrow','Rudern im Hang','Rücken','bw',[8,15],2.5,{part:1},['Körper gestreckt halten','Brust zur Stange ziehen'],['Füße erhöht','Knie gebeugt']);
 X('klimmband','Klimmzug mit Band','Rücken','bw',[5,10],2.5,{part:1},['Dickeres Band hilft mehr','Aus dem kontrollierten Hang starten'],['Dünneres Band','Untergriff']);
 X('latm','Latzug an der Maschine','Rücken','wr',[8,12],5,{},['Griffe neben die Schultern ziehen','Oberschenkel fest unter das Polster'],['Einarmig','Untergriff']);
 X('latein','Latzug einarmig','Rücken','wr',[8,12],2.5,{uni:1},['Ellbogen zur Hüfte ziehen','Oberkörper nicht zur Seite kippen'],['Kniend','Neutraler Griff']);
 X('ruderm','Rudern an der Maschine','Rücken','wr',[8,12],5,{},['Brust bleibt am Polster','Ellbogen nach hinten führen, kurz halten'],['Einarmig','Weiter Griff']);
-X('kabelrud','Kabelrudern sitzend','Rücken','wr',[8,12],5,{},['Oberkörper bleibt aufrecht','Griff zum Bauch ziehen'],['Enger Griff','Weiter Griff','Einarmig']);
-X('tbar','T-Bar-Rudern','Rücken','wr',[8,12],5,{},['Rücken gerade, Rumpf fest','Stange nah am Körper ziehen'],['Brustgestützt','Enger Griff']);
-X('brustrud','Brustgestütztes Rudern','Rücken','wr',[8,12],2,{},['Brust bleibt am Polster','Gewicht einer Hantel eintragen'],['Maschine','Weiter Griff']);
+X('kabelrud','Kabelrudern sitzend','Rücken','wr',[8,12],5,{},['Oberkörper bleibt aufrecht','Griff zum Bauch ziehen'],['Enger Griff']);
+X('tbar','T-Bar-Rudern','Rücken','wr',[8,12],5,{},['Rücken gerade, Rumpf fest','Stange nah am Körper ziehen'],['Enger Griff']);
+X('brustrud','Brustgestütztes Rudern','Rücken','wr',[8,12],2,{},['Brust bleibt am Polster','Gewicht einer Hantel eintragen'],['Weiter Griff']);
 X('latdr','Latdrücken gestreckt','Rücken','wr',[10,15],2.5,{},['Arme fast gestreckt lassen','Aus der Schulter nach unten führen'],['Mit Seil','Einarmig']);
-X('shrug','Schulterheben','Rücken','wr',[8,15],5,{},['Schultern gerade nach oben ziehen, nicht kreisen','Oben kurz halten'],['Kurzhanteln','Trap Bar']);
+X('shrug','Schulterheben','Rücken','wr',[8,15],5,{},['Schultern gerade nach oben ziehen, nicht kreisen','Oben kurz halten'],['Trap Bar']);
 X('hyper','Rückenstrecker','Rücken','bw',[10,15],2.5,{part:1},['Bis zur geraden Linie heben, nicht überstrecken','Bewegung kommt aus der Hüfte'],['Mit Gewicht','Einbeinig']);
 
 // Beine
 X('front','Frontkniebeuge','Beine','wr',[5,8],2.5,{},['Ellbogen hoch halten','Oberkörper bleibt möglichst aufrecht'],['Verschränkte Arme','Mit Zughilfen']);
 X('goblet','Goblet Squat','Beine','wr',[8,15],2,{},['Gewicht nah an der Brust halten','Ellbogen zwischen die Knie'],['Mit Pause unten','Fersen erhöht']);
 X('hack','Hackenschmidt-Kniebeuge','Beine','wr',[8,12],5,{},['Rücken bleibt am Polster','Füße mittig auf der Platte'],['Enger Stand','Füße tief']);
-X('ausfall','Ausfallschritt','Beine','wr',[8,12],2,{uni:1},['Gewicht einer Hantel eintragen','Hinteres Knie sinkt Richtung Boden'],['Rückwärts','Gehend','Seitlich']);
+X('ausfall','Ausfallschritt','Beine','wr',[8,12],2,{uni:1},['Gewicht einer Hantel eintragen','Hinteres Knie sinkt Richtung Boden'],[]);
 X('stepup','Step-up','Beine','wr',[8,12],2,{uni:1},['Mit dem oberen Bein drücken, nicht abstoßen','Kontrolliert absteigen'],['Höhere Box','Ohne Gewicht']);
 X('strecker','Beinstrecker','Beine','wr',[10,15],5,{},['Drehpunkt der Maschine auf Kniehöhe einstellen','Oben kurz halten'],['Einbeinig']);
 X('beugersi','Beinbeuger sitzend','Beine','wr',[8,12],5,{},['Becken bleibt im Sitz','Langsam zurücklassen'],['Einbeinig']);
-X('beugerli','Beinbeuger liegend','Beine','wr',[8,12],5,{},['Hüfte bleibt auf dem Polster','Nicht mit Schwung arbeiten'],['Einbeinig','Stehend']);
-X('thrust','Hip Thrust','Beine','wr',[6,12],5,{},['Oben Gesäß anspannen, Rippen unten lassen','Unterschenkel stehen oben senkrecht'],['Einbeinig','Mit Pause','Maschine']);
-X('bridge','Glute Bridge','Beine','bw',[10,20],2.5,{part:1},['Über die Fersen drücken','Oben kurz halten'],['Einbeinig','Mit Gewicht']);
-X('wadest','Wadenheben stehend','Beine','wr',[8,15],5,{toe:1},['Unten voll dehnen','Oben kurz halten'],['Einbeinig','Auf der Stufe','Maschine']);
+X('beugerli','Beinbeuger liegend','Beine','wr',[8,12],5,{},['Hüfte bleibt auf dem Polster','Nicht mit Schwung arbeiten'],['Einbeinig']);
+X('thrust','Hip Thrust','Beine','wr',[6,12],5,{},['Oben Gesäß anspannen, Rippen unten lassen','Unterschenkel stehen oben senkrecht'],['Mit Pause','Maschine']);
+X('bridge','Glute Bridge','Beine','bw',[10,20],2.5,{part:1},['Über die Fersen drücken','Oben kurz halten'],['Mit Gewicht']);
+X('wadest','Wadenheben stehend','Beine','wr',[8,15],5,{toe:1},['Unten voll dehnen','Oben kurz halten'],['Auf der Stufe']);
 X('wadesi','Wadenheben sitzend','Beine','wr',[10,20],5,{toe:1},['Langsam in die Dehnung absenken'],['Einbeinig']);
-X('addukt','Adduktorenmaschine','Beine','wr',[10,15],5,{},['Weite nur so groß wie schmerzfrei möglich'],['Am Kabel']);
-X('abdukt','Abduktorenmaschine','Beine','wr',[10,20],5,{},['Knie nach außen drücken, Becken ruhig halten'],['Vorgebeugt','Mit Band']);
+X('addukt','Adduktorenmaschine','Beine','wr',[10,15],5,{},['Weite nur so groß wie schmerzfrei möglich'],[]);
+X('abdukt','Abduktorenmaschine','Beine','wr',[10,20],5,{},['Knie nach außen drücken, Becken ruhig halten'],['Vorgebeugt']);
 X('nordic','Nordic Curl','Beine','bw',[4,8],2.5,{part:1},['Hüfte gestreckt lassen','So langsam wie möglich ablassen'],['Mit Bandhilfe','Nur ablassen']);
 X('pistol','Pistol Squat','Beine','bw',[3,8],2.5,{part:1,uni:1},['Ferse bleibt am Boden','Zu Beginn auf eine Bank absetzen'],['Auf die Box','Mit Festhalten']);
 X('cossack','Cossack Squat','Beine','bw',[6,12],2.5,{part:1},['Gewicht auf ein Bein verlagern, das andere bleibt gestreckt','Ferse des gebeugten Beins bleibt am Boden'],['Mit Festhalten','Mit Kettlebell']);
-X('knieheb','Knieheben im Stand','Beine','bw',[10,15],2.5,{part:1},['Knie über Hüfthöhe ziehen','Oberkörper bleibt aufrecht'],['Mit Band','Am Kabel','Mit Gewicht am Fuß']);
+X('knieheb','Knieheben im Stand','Beine','bw',[10,15],2.5,{part:1},['Knie über Hüfthöhe ziehen','Oberkörper bleibt aufrecht'],['Mit Band','Mit Gewicht am Fuß']);
 X('wandsitz','Wandsitz','Beine','iso',[30,60],2.5,{},['Oberschenkel etwa waagerecht','Rücken flach an der Wand'],['Einbeinig','Mit Gewicht']);
 X('sumo','Sumo-Kreuzheben','Beine','wr',[3,6],5,{},['Knie in Richtung der Zehen drücken','Hüfte nah an die Stange bringen'],['Halbsumo','Mit Pause']);
 X('trapbar','Trap-Bar-Kreuzheben','Beine','wr',[3,8],5,{},['In der Mitte der Stange stehen','Boden wegdrücken'],['Hohe Griffe','Tiefe Griffe']);
 
 // Schultern
-X('khpress','Kurzhantel-Schulterdrücken','Schultern','wr',[8,12],2,{},['Gewicht einer Hantel eintragen','Rippen unten lassen'],['Stehend','Arnold Press','Einarmig']);
-X('frontheb','Frontheben','Schultern','wr',[10,15],1,{uni:1},['Bis Schulterhöhe heben','Nicht zurücklehnen'],['Mit Scheibe','Am Kabel']);
+X('khpress','Kurzhantel-Schulterdrücken','Schultern','wr',[8,12],2,{},['Gewicht einer Hantel eintragen','Rippen unten lassen'],['Einarmig']);
+X('frontheb','Frontheben','Schultern','wr',[10,15],1,{uni:1},['Bis Schulterhöhe heben','Nicht zurücklehnen'],['Mit Scheibe']);
 X('kabelseit','Seitheben am Kabel','Schultern','wr',[10,15],1.25,{uni:1},['Kabel läuft vor oder hinter dem Körper','Schulter unten lassen'],['Hinter dem Körper','Vorgelehnt']);
-X('revfly','Vorgebeugtes Seitheben','Schultern','wr',[10,20],1,{uni:1},['Oberkörper bleibt ruhig','Arme seitlich nach außen führen'],['Butterfly Reverse','Am Kabel']);
+X('revfly','Vorgebeugtes Seitheben','Schultern','wr',[10,20],1,{uni:1},['Oberkörper bleibt ruhig','Arme seitlich nach außen führen'],[]);
 X('facepull','Face Pull','Schultern','wr',[12,20],2.5,{},['Seil Richtung Stirn ziehen','Am Ende Hände nach hinten drehen'],['Mit Band','Sitzend']);
-X('aussen','Außenrotation am Kabel','Schultern','wr',[12,20],1.25,{uni:1},['Ellbogen bleibt am Körper','Leichtes Gewicht, saubere Bewegung'],['Mit Band','Seitlich liegend']);
-X('rotband','Außenrotation mit Band','Schultern','bw',[12,20],1,{part:1},['Ellbogen bleiben am Körper','Langsam zurückführen'],['Einarmig','Auf der Seite liegend']);
+X('aussen','Außenrotation am Kabel','Schultern','wr',[12,20],1.25,{uni:1},['Ellbogen bleibt am Körper','Leichtes Gewicht, saubere Bewegung'],[]);
+X('rotband','Außenrotation mit Band','Schultern','bw',[12,20],1,{part:1},['Ellbogen bleiben am Körper','Langsam zurückführen'],['Einarmig']);
 X('ytw','Y-T-W-Heben','Schultern','bw',[8,12],1,{part:1,teile:['Y','T','W']},['Auf dem Bauch liegen, Stirn knapp über dem Boden','Ein Satz: erst alle Y, dann alle T, dann alle W','Schulterblätter nach hinten unten ziehen, dann die Arme anheben'],['Bäuchlings auf der Flach- oder Schrägbank','Mit leichten Hanteln']);
 X('pressm','Schulterpresse','Schultern','wr',[8,12],5,{},['Griffe starten etwa auf Schulterhöhe','Rücken bleibt am Polster'],['Einarmig','Neutraler Griff']);
 X('halo','Kettlebell Halo','Schultern','wr',[8,12],2,{},['Kettlebell eng um den Kopf führen','Rippen unten halten, kein Hohlkreuz','Richtung abwechseln'],['Kniend','Mit Scheibe']);
-X('aufrud','Aufrechtes Rudern','Schultern','wr',[8,15],2.5,{},['Nur so hoch, wie die Schulter schmerzfrei bleibt','Weiter Griff ist oft angenehmer'],['Am Kabel','Kurzhanteln']);
-X('pike','Pike Push-up','Schultern','bw',[5,12],2.5,{part:1},['Hüfte bleibt hoch','Kopf vor die Hände absenken'],['Füße erhöht','Handstand an der Wand']);
+X('aufrud','Aufrechtes Rudern','Schultern','wr',[8,15],2.5,{},['Nur so hoch, wie die Schulter schmerzfrei bleibt','Weiter Griff ist oft angenehmer'],['Kurzhanteln']);
+X('pike','Pike Push-up','Schultern','bw',[5,12],2.5,{part:1},['Hüfte bleibt hoch','Kopf vor die Hände absenken'],[]);
 
 // Arme
-X('hammer','Hammercurl','Arme','wr',[8,12],1,{uni:1},['Handflächen zeigen zueinander','Gewicht einer Hantel eintragen'],['Vor dem Körper','Mit Seil am Kabel']);
-X('lhcurl','Langhantelcurl','Arme','wr',[6,12],2.5,{},['Oberkörper bleibt ruhig','Ganz strecken, dann neu beginnen'],['SZ-Stange','Enger Griff']);
-X('scott','Preacher Curl','Arme','wr',[8,12],1,{uni:1,al:'Scottcurl Scott Curl Kurzhantel'},['Oberarm liegt ganz auf','Unten kontrolliert strecken','Gewicht einer Hantel eintragen'],['Maschine','Am Kabel']);
+X('hammer','Hammercurl','Arme','wr',[8,12],1,{uni:1},['Handflächen zeigen zueinander','Gewicht einer Hantel eintragen'],[]);
+X('lhcurl','Langhantelcurl','Arme','wr',[6,12],2.5,{},['Oberkörper bleibt ruhig','Ganz strecken, dann neu beginnen'],['Enger Griff']);
+X('scott','Preacher Curl','Arme','wr',[8,12],1,{uni:1,al:'Scottcurl Scott Curl Kurzhantel'},['Oberarm liegt ganz auf','Unten kontrolliert strecken','Gewicht einer Hantel eintragen'],['Am Kabel']);
 X('scottsz','Preacher Curl mit SZ-Stange','Arme','wr',[8,12],2.5,{al:'Scottcurl Scott Curl EZ Langhantel'},['Oberarme liegen ganz auf','Unten kontrolliert strecken'],['Langhantel','Enger Griff']);
-X('kabelcurl','Bizepscurl am Kabel','Arme','wr',[10,15],2.5,{uni:1},['Ellbogen bleiben am Körper'],['Beidarmig','Hinter dem Körper','Mit Seil']);
+X('kabelcurl','Bizepscurl am Kabel','Arme','wr',[10,15],2.5,{uni:1},['Ellbogen bleiben am Körper'],['Beidarmig','Mit Seil']);
 X('hammerk','Hammercurl am Kabel','Arme','wr',[8,12],2.5,{},['Seil mit neutralem Griff halten','Ellbogen bleiben neben dem Körper'],['Einarmig']);
-X('skull','Trizepsdrücken liegend','Arme','wr',[8,12],2.5,{},['Oberarme bleiben ruhig','Stange zur Stirn oder dahinter führen'],['Kurzhanteln','Schrägbank']);
-X('ueberkopf','Trizepsdrücken über Kopf','Arme','wr',[10,15],2,{},['Unten in die Dehnung gehen','Ellbogen zeigen nach vorn'],['Am Kabel','Einarmig']);
+X('skull','Trizepsdrücken liegend','Arme','wr',[8,12],2.5,{},['Oberarme bleiben ruhig','Stange zur Stirn oder dahinter führen'],['Schrägbank']);
+X('ueberkopf','Trizepsdrücken über Kopf','Arme','wr',[10,15],2,{},['Unten in die Dehnung gehen','Ellbogen zeigen nach vorn'],['Einarmig']);
 X('trizk','Trizepsstrecken am Kabel','Arme','wr',[10,15],2.5,{},['Mit dem Rücken zum Kabelzug stehen','Oberarme bleiben ruhig neben dem Kopf'],['Mit Stange','Einarmig']);
 X('engbank','Enges Bankdrücken','Arme','wr',[6,10],2.5,{},['Etwa schulterbreit greifen','Ellbogen nah am Körper'],['Multipresse','Vom Brett']);
-X('unterarm','Unterarmcurl','Arme','wr',[12,20],1,{uni:1},['Unterarm liegt auf dem Oberschenkel','Volle Bewegung aus dem Handgelenk'],['Mit Obergriff','Hinter dem Rücken']);
+X('unterarm','Unterarmcurl','Arme','wr',[12,20],1,{uni:1},['Unterarm liegt auf dem Oberschenkel','Volle Bewegung aus dem Handgelenk'],[]);
 
 // Rumpf
-X('beinheb','Hängendes Beinheben','Rumpf','bw',[6,15],2.5,{part:1},['Becken aktiv einrollen','Nicht schwingen'],['Knie angezogen','Zehen zur Stange']);
-X('crunch','Crunch','Rumpf','bw',[10,20],2.5,{part:1},['Rippen Richtung Becken ziehen','Nicht am Kopf ziehen'],['Mit Gewicht','Auf dem Ball']);
-X('crossc','Crunch über Kreuz','Rumpf','bw',[10,20],2.5,{part:1},['Schulter zum gegenüberliegenden Knie drehen','Nicht am Kopf ziehen'],['Im Wechsel wie beim Radfahren']);
+X('beinheb','Hängendes Beinheben','Rumpf','bw',[6,15],2.5,{part:1},['Becken aktiv einrollen','Nicht schwingen'],[]);
+X('crunch','Crunch','Rumpf','bw',[10,20],2.5,{part:1},['Rippen Richtung Becken ziehen','Nicht am Kopf ziehen'],['Mit Gewicht']);
+X('crossc','Crunch über Kreuz','Rumpf','bw',[10,20],2.5,{part:1},['Schulter zum gegenüberliegenden Knie drehen','Nicht am Kopf ziehen'],[]);
 X('situp','Sit-up auf der Schrägbank','Rumpf','bw',[8,15],2.5,{part:1},['Rumpf steif und Rücken gerade lassen, nur die Hüfte beugt sich','Nicht einrollen, sonst arbeitet der Bauch statt der Hüftbeuger'],['Mit Scheibe vor der Brust','Steilere Bank']);
 X('negcrunch','Crunch auf der Schrägbank','Rumpf','bw',[8,15],2.5,{part:1},['Oberkörper Wirbel für Wirbel einrollen','Langsam ablassen'],['Mit Scheibe','Steilere Bank']);
 X('crunchm','Crunch an der Maschine','Rumpf','wr',[10,15],5,{},['Aus dem Bauch einrollen, nicht mit den Armen ziehen','Oben kurz halten'],['Schräg für die seitlichen Bauchmuskeln']);
 X('kabelcr','Crunch am Kabel','Rumpf','wr',[10,15],2.5,{},['Hüfte bleibt ruhig, der Rumpf rollt ein'],['Stehend','Schräg']);
-X('seitst','Seitstütz','Rumpf','iso',[30,60],2.5,{uni:1},['Hüfte hoch, Körper in einer Linie'],['Knie am Boden','Oberes Bein angehoben','Copenhagen']);
-X('hollow','Hollow Hold','Rumpf','iso',[20,45],2.5,{},['Unterer Rücken bleibt am Boden','Leichter: Knie anwinkeln'],['Knie gebeugt','Hollow Rocks']);
+X('seitst','Seitstütz','Rumpf','iso',[30,60],2.5,{uni:1},['Hüfte hoch, Körper in einer Linie'],['Knie am Boden','Oberes Bein angehoben']);
+X('hollow','Hollow Hold','Rumpf','iso',[20,45],2.5,{},['Unterer Rücken bleibt am Boden','Leichter: Knie anwinkeln'],['Knie gebeugt']);
 X('abwheel','Bauchroller','Rumpf','bw',[6,12],2.5,{part:1},['Kein Hohlkreuz','Nur so weit, wie der Rumpf stabil bleibt'],['Kürzerer Weg','Aus dem Stand']);
 X('pallof','Pallof Press','Rumpf','wr',[8,15],2.5,{uni:1},['Das Kabel zieht seitlich, der Rumpf dreht nicht mit','Gestreckt kurz halten'],['Kniend','Mit Band']);
 X('lsit','L-Sit','Rumpf','iso',[10,30],2.5,{},['Schultern nach unten drücken','Leichter: Knie anziehen'],['Knie angezogen','Einbeinig','Am Boden']);
-X('farmer','Farmer’s Walk','Rumpf','iso',[30,60],2,{},['Gewicht einer Hand eintragen','Aufrecht gehen, kurze Schritte'],['Einseitig','Trap Bar']);
+X('farmer','Farmer’s Walk','Rumpf','iso',[30,60],2,{},['Gewicht einer Hand eintragen','Aufrecht gehen, kurze Schritte'],['Trap Bar']);
 
 // Mobilität
 X('hang1','Dead Hang einarmig','Mobilität','iso',[10,30],2.5,{uni:1},['Schulter leicht aktiv halten','Unterstützung als Minus eintragen'],['Mit Fußhilfe','Mit Band']);
-X('vorbeuge','Vorbeuge halten','Mobilität','iso',[30,90],2.5,{},['Aus der Hüfte beugen','Knie dürfen leicht gebeugt sein'],['Sitzend','Einbeinig','Mit Gewicht']);
+X('vorbeuge','Vorbeuge halten','Mobilität','iso',[30,90],2.5,{},['Aus der Hüfte beugen','Knie dürfen leicht gebeugt sein'],['Einbeinig','Mit Gewicht']);
 X('jeff','Jefferson Curl','Mobilität','wr',[5,8],2.5,{},['Sehr leicht beginnen','Wirbel für Wirbel abrollen','Bei Rückenbeschwerden auslassen'],['Auf der Erhöhung','Mit Kurzhantel']);
-X('taube','Taube','Mobilität','iso',[30,90],2.5,{uni:1},['Becken gerade ausrichten','Kein Druck im Knie'],['Oberkörper ablegen','Auf dem Rücken']);
+X('taube','Taube','Mobilität','iso',[30,90],2.5,{uni:1},['Becken gerade ausrichten','Kein Druck im Knie'],['Oberkörper ablegen']);
 X('couch','Couch Stretch','Mobilität','iso',[30,90],2.5,{uni:1},['Gesäß anspannen','Oberkörper langsam aufrichten'],['Fuß tiefer','Mit Kissen unter dem Knie']);
 X('frosch','Frosch','Mobilität','iso',[30,90],2.5,{},['Knie weit auseinander, Innenkanten der Füße am Boden','Hüfte langsam nach hinten schieben'],['Einseitig','Mit Bewegung']);
 X('pancake','Grätsche im Sitzen','Mobilität','iso',[30,90],2.5,{},['Becken nach vorn kippen','Kniescheiben zeigen nach oben'],['Auf der Erhöhung','Mit Gewicht']);
 X('spagat','Längsspagat','Mobilität','iso',[30,60],2.5,{uni:1},['Hüfte zeigt nach vorn','Hände oder Blöcke nehmen Gewicht ab'],['Mit Blöcken','Vorderer Fuß erhöht']);
 X('brustd','Brustdehnung am Türrahmen','Mobilität','iso',[30,60],2.5,{uni:1},['Schulter unten lassen','Oberkörper sanft wegdrehen'],['Arm höher','Arm tiefer']);
-X('bruecke','Brücke','Mobilität','iso',[15,45],2.5,{},['Bewegung auf den ganzen Rücken verteilen','Durch die Schultern drücken'],['Schulterbrücke','Hände erhöht']);
-X('waded','Wadendehnung','Mobilität','iso',[30,60],2.5,{uni:1},['Hintere Ferse bleibt am Boden'],['Knie gebeugt','Auf der Stufe']);
+X('bruecke','Brücke','Mobilität','iso',[15,45],2.5,{},['Bewegung auf den ganzen Rücken verteilen','Durch die Schultern drücken'],['Hände erhöht']);
+X('waded','Wadendehnung','Mobilität','iso',[30,60],2.5,{uni:1},['Hintere Ferse bleibt am Boden'],['Auf der Stufe']);
 
 // Athletik
 X('weit','Standweitsprung','Athletik','jump',[3,5],5,{weit:1},['Mit den Armen Schwung holen','Weite bis zur hinteren Ferse messen'],['Aus dem Lauf','Einbeinig']);
 X('vert','Vertikalsprung','Athletik','jump',[3,5],1,{},['Immer gleich messen, sonst sind Werte nicht vergleichbar'],['Ohne Armschwung','Einbeinig']);
-X('swing','Kettlebell Swing','Athletik','wr',[10,20],4,{},['Kraft kommt aus der Hüfte, nicht aus den Armen','Rücken gerade'],['Einarmig','Über Kopf']);
-X('clean','Power Clean','Athletik','wr',[2,5],2.5,{},['Erst sauber lernen, dann schwer','Hüfte explosiv strecken'],['Aus dem Hang','Mit Kurzhanteln']);
-X('pushp','Push Press','Athletik','wr',[3,6],2.5,{},['Kurz einknicken, dann explosiv strecken'],['Push Jerk','Kurzhanteln']);
-X('slam','Medizinball-Slam','Athletik','wr',[5,10],1,{},['Ball mit voller Kraft auf den Boden werfen','Ball ohne starken Rückprall verwenden'],['Seitlich','Rotationswurf']);
+X('swing','Kettlebell Swing','Athletik','wr',[10,20],4,{},['Kraft kommt aus der Hüfte, nicht aus den Armen','Rücken gerade'],[]);
+X('clean','Power Clean','Athletik','wr',[2,5],2.5,{},['Erst sauber lernen, dann schwer','Hüfte explosiv strecken'],['Mit Kurzhanteln']);
+X('pushp','Push Press','Athletik','wr',[3,6],2.5,{},['Kurz einknicken, dann explosiv strecken'],['Kurzhanteln']);
+X('slam','Medizinball-Slam','Athletik','wr',[5,10],1,{},['Ball mit voller Kraft auf den Boden werfen','Ball ohne starken Rückprall verwenden'],[]);
 
 // Cardio
 X('rad','Radfahren','Cardio','cardio',[20,60],1,{},['Sattel so hoch, dass das Knie unten leicht gebeugt ist'],['Ergometer','Intervalle']);
@@ -338,6 +338,118 @@ X('ruderg','Rudergerät','Cardio','cardio',[10,30],1,{},['Reihenfolge: Beine, Ru
 X('cross','Crosstrainer','Cardio','cardio',[15,40],1,{},['Aufrecht bleiben, nicht abstützen'],['Intervalle','Rückwärts']);
 X('gehen','Gehen','Cardio','cardio',[20,60],1,{},['Zügig gehen, Arme mitschwingen'],['Bergauf','Mit Rucksack']);
 X('schwimm','Schwimmen','Cardio','cardio',[20,45],1,{},['Ruhig ins Wasser ausatmen'],['Kraul','Brust','Rücken']);
+/* ---------- Varianten als eigene Übungen ----------
+   Andere Ausführung, andere Haltung oder anderes Gerät. Was nur eine Kleinigkeit ändert (Pause, Zusatzgewicht), bleibt Text bei der Übung */
+// Brust
+X('negbank','Negativbankdrücken','Brust','wr',[6,10],2.5,{},['Füße fest unter die Rolle klemmen','Stange zur unteren Brust führen'],[]);
+X('flachfly','Fliegende auf der Flachbank','Brust','wr',[10,15],1,{},['Gewicht einer Hantel eintragen','Ellbogen leicht gebeugt lassen, nur so tief wie schmerzfrei'],[]);
+X('kabelflyu','Fliegende am Kabel von unten nach oben','Brust','wr',[10,15],2.5,{},['Rollen ganz unten einstellen','Hände vor der oberen Brust zusammenführen'],[]);
+X('kabelflyo','Fliegende am Kabel von oben nach unten','Brust','wr',[10,15],2.5,{},['Rollen ganz oben einstellen','Hände vor der Hüfte zusammenführen'],[]);
+X('liegehoch','Liegestütz mit erhöhten Händen','Brust','bw',[10,20],2.5,{part:1},['Je höher die Hände, desto leichter','Körper bleibt eine gerade Linie'],[]);
+X('liegefuss','Liegestütz mit erhöhten Füßen','Brust','bw',[8,15],2.5,{part:1},['Je höher die Füße, desto mehr arbeitet die obere Brust','Hüfte nicht durchhängen lassen'],[]);
+X('liegering','Liegestütz an Ringen','Brust','bw',[6,12],2.5,{part:1},['Ringe ruhig halten, bevor du absenkst','Oben die Handflächen leicht nach vorn drehen'],[]);
+X('dipring','Dips an Ringen','Brust','bw',[4,8],2.5,{},['Erst sicher stützen, dann absenken','Ringe nah am Körper halten'],[]);
+// Rücken
+X('rudunter','Langhantelrudern im Untergriff','Rücken','wr',[8,10],2.5,{},['Handflächen zeigen nach vorn','Stange zum Bauchnabel ziehen'],[]);
+X('pendlay','Pendlay Row','Rücken','wr',[5,8],2.5,{},['Jede Wiederholung beginnt mit der Stange am Boden','Oberkörper bleibt waagerecht'],[]);
+X('klimmneu','Klimmzug im neutralen Griff','Rücken','bw',[5,8],2.5,{},['Handflächen zeigen zueinander','Unterstützung als Minus-Gewicht eintragen'],[]);
+X('aktivhang','Schulterblatt-Klimmzug','Rücken','bw',[8,12],2.5,{part:1},['Arme bleiben gestreckt','Nur die Schulterblätter nach unten ziehen, oben kurz halten'],[]);
+X('latzugeng','Latzug im engen Griff','Rücken','wr',[8,12],2.5,{},['Handflächen zeigen zueinander','Griff zur oberen Brust ziehen, Ellbogen eng'],[]);
+X('ruderring','Rudern an Ringen','Rücken','bw',[8,15],2.5,{part:1},['Je flacher der Körper, desto schwerer','Ringe seitlich an die Rippen ziehen'],[]);
+X('kabelrudw','Kabelrudern mit weitem Griff','Rücken','wr',[10,12],2.5,{},['Ellbogen nach außen führen','Schulterblätter hinten kurz zusammenziehen'],[]);
+X('kabelrud1','Kabelrudern einarmig','Rücken','wr',[8,12],2.5,{uni:1},['Schulter vorn dehnen lassen','Oberkörper nicht mitdrehen'],[]);
+X('tbarbrust','T-Bar-Rudern brustgestützt','Rücken','wr',[8,12],2.5,{},['Brust bleibt am Polster','Ellbogen nach hinten führen'],[]);
+X('shrugkh','Schulterheben mit Kurzhanteln','Rücken','wr',[10,15],2,{},['Gewicht einer Hantel eintragen','Schultern gerade hoch, nicht kreisen'],[]);
+X('goodm','Good Morning','Rücken','wr',[8,12],2.5,{},['Leicht anfangen, Rücken bleibt gerade','Hüfte weit nach hinten schieben'],[]);
+X('superman','Superman','Rücken','bw',[10,15],2.5,{part:1},['Arme und Beine gleichzeitig anheben','Blick bleibt zum Boden'],[]);
+// Schultern
+X('yheb','Y-Heben auf der Schrägbank','Schultern','wr',[10,15],1,{},['Arme schräg nach vorn oben heben, Daumen nach oben','Sehr leichte Hanteln reichen'],[]);
+X('presssitz','Schulterdrücken sitzend','Schultern','wr',[6,10],2.5,{},['Lehne fast senkrecht stellen','Stange dicht am Gesicht vorbei drücken'],[]);
+X('khpressst','Kurzhantel-Schulterdrücken stehend','Schultern','wr',[8,12],2,{},['Gewicht einer Hantel eintragen','Gesäß und Bauch anspannen, nicht ins Hohlkreuz gehen'],[]);
+X('arnold','Arnold Press','Schultern','wr',[8,12],2,{},['Unten zeigen die Handflächen zu dir','Beim Drücken nach vorn drehen'],[]);
+X('fronthebk','Frontheben am Kabel','Schultern','wr',[10,15],2.5,{},['Kabel läuft zwischen den Beinen durch','Bis Schulterhöhe heben'],[]);
+X('revbutter','Butterfly Reverse','Schultern','wr',[10,15],5,{},['Griffe auf Schulterhöhe einstellen','Arme fast gestreckt nach hinten führen'],[]);
+X('revkabel','Reverse Fly am Kabel','Schultern','wr',[10,15],2.5,{},['Kabel über Kreuz greifen','Arme auf Schulterhöhe nach außen ziehen'],[]);
+X('aussenl','Außenrotation liegend','Schultern','wr',[12,15],1,{uni:1},['Ellbogen bleibt an der Seite','Sehr leichte Hantel, langsam bewegen'],[]);
+X('innenrot','Innenrotation am Kabel','Schultern','wr',[12,15],1,{uni:1},['Ellbogen bleibt an der Seite','Unterarm vor den Bauch ziehen'],[]);
+X('aufrudk','Aufrechtes Rudern am Kabel','Schultern','wr',[10,15],2.5,{},['Ellbogen führen die Bewegung','Nur bis Schulterhöhe ziehen'],[]);
+X('pikehoch','Pike Push-up mit erhöhten Füßen','Schultern','bw',[5,10],2.5,{part:1},['Hüfte bleibt hoch über den Schultern','Kopf vor den Händen absenken'],[]);
+X('hspu','Handstand-Liegestütz an der Wand','Schultern','bw',[3,8],2.5,{},['Fersen berühren nur leicht die Wand','Kissen unter den Kopf legen, bis die Kraft reicht'],[]);
+X('scappush','Schulterblatt-Liegestütz','Schultern','bw',[10,15],2.5,{part:1},['Ellbogen bleiben gestreckt','Brust zwischen die Schultern sinken lassen, dann den Boden wegdrücken'],[]);
+X('punch','Schulterblatt-Drücken liegend','Schultern','wr',[10,15],2,{},['Arme bleiben gestreckt','Hanteln nur aus den Schulterblättern zur Decke schieben'],[]);
+X('wallslide','Arme an der Wand hochschieben','Schultern','bw',[10,15],2.5,{part:1},['Unterarme drücken leicht gegen die Wand','Schulterblätter drehen beim Hochschieben mit'],[]);
+// Arme
+X('liegeeng','Enger Liegestütz','Arme','bw',[8,15],2.5,{part:1},['Hände etwa schulterschmal aufsetzen','Ellbogen eng am Körper führen'],[]);
+X('dipbank','Dips an der Bank','Arme','bw',[10,15],2.5,{part:1},['Rücken bleibt nah an der Bank','Nur so tief, wie die Schulter schmerzfrei bleibt'],[]);
+X('schraegcurl','Bizepscurl auf der Schrägbank','Arme','wr',[8,12],1,{uni:1},['Arme hängen senkrecht, Oberarme bleiben hinten','Unten voll dehnen'],[]);
+X('szcurl','Bizepscurl mit SZ-Stange','Arme','wr',[8,12],2.5,{},['Der gewinkelte Griff schont die Handgelenke','Ellbogen bleiben am Körper'],[]);
+X('konz','Konzentrationscurl','Arme','wr',[10,12],1,{uni:1},['Oberarm an die Innenseite des Oberschenkels lehnen','Nur der Unterarm bewegt sich'],[]);
+X('spider','Spider Curl','Arme','wr',[10,12],1,{},['Brust liegt auf der Schrägbank, Arme hängen senkrecht','Oben kurz anspannen'],[]);
+X('hammerx','Hammercurl vor dem Körper','Arme','wr',[8,12],1,{uni:1},['Hantel zur gegenüberliegenden Schulter führen','Handfläche zeigt zum Körper'],[]);
+X('scottm','Preacher Curl an der Maschine','Arme','wr',[8,12],2.5,{},['Achseln schließen oben am Polster ab','Unten nicht ganz durchfallen lassen'],[]);
+X('bayes','Bizepscurl am Kabel hinter dem Körper','Arme','wr',[10,12],1,{uni:1},['Rücken zum Kabelturm, Arm hinter dem Körper','Ellbogen bleibt hinten'],[]);
+X('obcurl','Langhantelcurl im Obergriff','Arme','wr',[8,12],2.5,{},['Handflächen zeigen nach unten','Leichter als beim normalen Curl anfangen'],[]);
+X('zottman','Zottman Curl','Arme','wr',[8,12],1,{},['Mit Handflächen nach oben hochcurlen','Oben drehen und mit Handflächen nach unten langsam ablassen'],[]);
+X('unterob','Unterarmcurl im Obergriff','Arme','wr',[12,20],1,{},['Unterarme liegen auf den Oberschenkeln','Nur der Handrücken hebt sich'],[]);
+X('unterhr','Unterarmcurl hinter dem Rücken','Arme','wr',[12,20],2.5,{},['Stange hinter dem Gesäß halten','Bis in die Finger rollen lassen, dann einrollen'],[]);
+X('wickler','Handgelenkroller','Arme','wr',[2,4],1,{},['Eine Wiederholung ist einmal ganz auf- und abrollen','Arme bleiben auf Schulterhöhe'],[]);
+X('skullkh','Trizepsdrücken liegend mit Kurzhanteln','Arme','wr',[8,12],1,{},['Hanteln neben den Kopf absenken','Oberarme bleiben stehen'],[]);
+X('trizseil','Trizepsdrücken mit Seil','Arme','wr',[10,15],2.5,{},['Unten die Seilenden auseinanderziehen','Ellbogen bleiben am Körper'],[]);
+X('triz1','Trizepsdrücken einarmig','Arme','wr',[10,15],1,{uni:1},['Ellbogen bleibt am Körper','Arm unten ganz strecken'],[]);
+X('kickback','Trizeps-Kickback','Arme','wr',[10,15],1,{uni:1},['Oberarm bleibt parallel zum Rumpf','Hinten kurz halten'],[]);
+// Beine
+X('rdlkh','Rumänisches Kreuzheben mit Kurzhanteln','Beine','wr',[8,12],2,{},['Gewicht einer Hantel eintragen','Hanteln dicht an den Beinen führen'],[]);
+X('rdl1','Rumänisches Kreuzheben einbeinig','Beine','wr',[8,12],2,{uni:1},['Hüfte bleibt waagerecht','Hinteres Bein und Rücken bilden eine Linie'],[]);
+X('presse1','Beinpresse einbeinig','Beine','wr',[8,12],5,{uni:1},['Fuß mittig auf die Platte','Becken bleibt am Polster'],[]);
+X('sissy','Sissy Squat','Beine','bw',[8,15],2.5,{part:1},['Hüfte bleibt gestreckt, Knie schieben nach vorn','Mit einer Hand festhalten'],[]);
+X('ausfallr','Ausfallschritt rückwärts','Beine','wr',[8,12],2,{uni:1},['Großer Schritt nach hinten','Gewicht bleibt auf dem vorderen Fuß'],[]);
+X('ausfallg','Ausfallschritte im Gehen','Beine','wr',[10,20],2,{},['Jeder Schritt zählt als Wiederholung','Oberkörper bleibt aufrecht'],[]);
+X('ausfalls','Ausfallschritt seitlich','Beine','wr',[8,12],2,{uni:1},['Hüfte nach hinten schieben, Fuß bleibt flach','Anderes Bein bleibt gestreckt'],[]);
+X('beugerst','Beinbeuger stehend','Beine','wr',[10,15],2.5,{uni:1},['Oberschenkel bleibt am Polster','Oben kurz anspannen'],[]);
+X('thrust1','Hip Thrust einbeinig','Beine','bw',[8,15],2.5,{part:1,uni:1},['Oberer Rücken liegt auf der Bank','Becken oben waagerecht halten'],[]);
+X('bridge1','Glute Bridge einbeinig','Beine','bw',[10,15],2.5,{part:1,uni:1},['Ein Bein bleibt gestreckt in der Luft','Über die Ferse hochdrücken'],[]);
+X('seitbein','Seitliches Beinheben liegend','Beine','bw',[12,20],2.5,{part:1,uni:1},['Zehen zeigen nach vorn, nicht nach oben','Becken kippt nicht nach hinten'],[]);
+X('clam','Muschel','Beine','bw',[12,20],2.5,{part:1,uni:1},['Füße bleiben zusammen, das obere Knie öffnet','Becken bleibt ruhig'],[]);
+X('bandgang','Seitgang mit Band','Beine','bw',[10,20],2.5,{part:1},['Leicht in die Knie, Band bleibt gespannt','Kleine Schritte, je Seite zählen'],[]);
+X('abduktk','Beinabspreizen am Kabel','Beine','wr',[12,15],2.5,{uni:1},['Manschette am äußeren Knöchel','Oberkörper bleibt aufrecht'],[]);
+X('adduktk','Beinheranziehen am Kabel','Beine','wr',[12,15],2.5,{uni:1},['Manschette am inneren Knöchel','Bein vor dem Standbein vorbeiziehen'],[]);
+X('kniehebk','Knieheben am Kabel','Beine','wr',[10,15],2.5,{uni:1},['Manschette am Fuß, Rücken zum Kabel','Knie über Hüfthöhe ziehen'],[]);
+X('kneiau','Knieheben nach außen','Beine','bw',[10,15],2.5,{part:1,uni:1},['Knie schräg nach außen heben','Oberkörper bleibt aufrecht'],[]);
+X('slraussen','Beinheben gestreckt mit Fuß nach außen','Beine','bw',[10,15],2.5,{part:1,uni:1},['Auf dem Rücken, Fußspitze zeigt nach außen','Bein nur bis Höhe des anderen Knies heben'],[]);
+X('fersezug','Ferse am Schienbein hochziehen','Beine','bw',[10,15],2.5,{part:1,uni:1},['Auf dem Rücken, Knie fällt nach außen','Ferse gleitet am anderen Schienbein bis zum Knie'],[]);
+X('wadeein','Wadenheben einbeinig','Beine','wr',[10,15],2,{uni:1},['Ferse unter die Stufe absenken','Oben kurz halten'],[]);
+X('wadem','Wadenheben an der Maschine','Beine','wr',[10,15],5,{},['Schultern unter die Polster, Knie fast gestreckt','Unten voll dehnen'],[]);
+X('wadepr','Wadendrücken an der Beinpresse','Beine','wr',[10,15],5,{},['Nur die Fußballen auf der Platte','Knie nie ganz durchdrücken'],[]);
+X('wadekn','Wadenheben mit gebeugten Knien','Beine','wr',[12,20],2,{},['Knie bleiben die ganze Zeit gebeugt','Langsam absenken'],[]);
+X('wandwad','Wadenheben im Wandsitz','Beine','bw',[12,20],2.5,{part:1},['Im Wandsitz die Fersen heben','Hüfte bleibt auf gleicher Höhe'],[]);
+X('tibwand','Zehenheben an der Wand','Beine','bw',[15,25],2.5,{part:1},['Rücken an die Wand, Füße ein Stück davor','Zehen so hoch wie möglich ziehen'],[]);
+X('tibsitz','Zehenheben im Sitzen','Beine','bw',[15,25],2.5,{part:1},['Fersen bleiben am Boden','Für mehr Last ein Gewicht auf die Zehen legen'],[]);
+X('fersengang','Fersengang','Beine','iso',[30,60],2.5,{},['Auf den Fersen gehen, Zehen bleiben oben','Kleine, ruhige Schritte'],[]);
+// Rumpf
+X('kniehang','Hängendes Knieheben','Rumpf','bw',[8,15],2.5,{part:1},['Becken am Ende nach oben rollen','Nicht schwingen'],[]);
+X('toesbar','Zehen zur Stange','Rumpf','bw',[5,10],2.5,{part:1},['Schulterblätter nach unten ziehen','Beine so gestreckt wie möglich zur Stange führen'],[]);
+X('crunchball','Crunch auf dem Ball','Rumpf','bw',[12,20],2.5,{part:1},['Unterer Rücken liegt auf dem Ball','Unten leicht über den Ball dehnen'],[]);
+X('bicycle','Fahrrad-Crunch','Rumpf','bw',[15,30],2.5,{part:1},['Ellbogen und gegenüberliegendes Knie zueinander','Langsam wechseln, unterer Rücken bleibt am Boden'],[]);
+X('revcrunch','Reverse Crunch','Rumpf','bw',[10,20],2.5,{part:1},['Becken vom Boden rollen, nicht schwingen','Langsam wieder ablegen'],[]);
+X('copen','Copenhagen Plank','Rumpf','iso',[15,40],2.5,{uni:1},['Oberes Bein liegt auf der Bank','Becken hochdrücken, Körper bleibt gerade'],[]);
+X('hollowrock','Hollow Rocks','Rumpf','bw',[10,20],2.5,{part:1},['Die Spannung aus dem Hollow Hold halten','Der ganze Körper wippt als ein Stück'],[]);
+X('russian','Russian Twist','Rumpf','wr',[16,30],1,{},['Oberkörper leicht zurücklehnen','Aus dem Rumpf drehen, nicht nur mit den Armen'],[]);
+X('holzh','Holzhacker am Kabel','Rumpf','wr',[10,15],2.5,{uni:1},['Arme fast gestreckt schräg nach unten ziehen','Hüfte und Rumpf drehen gemeinsam'],[]);
+X('koffer','Koffertragen einseitig','Rumpf','iso',[30,60],2,{uni:1},['Nur eine Seite trägt Gewicht','Aufrecht bleiben, nicht zur Seite kippen'],[]);
+// Mobilität
+X('vorbsitz','Vorbeuge im Sitzen halten','Mobilität','iso',[30,90],2.5,{},['Aus der Hüfte nach vorn kippen','Knie dürfen leicht gebeugt sein'],[]);
+X('taubrueck','Taube auf dem Rücken','Mobilität','iso',[30,60],2.5,{uni:1},['Knöchel auf das andere Knie legen','Oberschenkel zur Brust ziehen'],[]);
+X('wadedso','Wadendehnung mit gebeugtem Knie','Mobilität','iso',[30,60],2.5,{uni:1},['Hinteres Knie beugen, Ferse bleibt am Boden','Dehnt die tiefe Wade'],[]);
+// Athletik
+X('boxsitz','Box Jump aus dem Sitz','Athletik','jump',[3,5],5,{},['Füße stehen fest, dann ohne Schwung abspringen','Weich und leise landen'],[]);
+X('box1','Box Jump einbeinig','Athletik','jump',[3,5],5,{uni:1},['Mit einem Bein abspringen, auf beiden landen','Mit niedriger Box anfangen'],[]);
+X('swing1','Kettlebell Swing einarmig','Athletik','wr',[8,15],2,{uni:1},['Schultern bleiben gerade ausgerichtet','Die Kraft kommt aus der Hüfte'],[]);
+X('swingus','Kettlebell Swing über Kopf','Athletik','wr',[10,15],2,{},['Kugel mit Schwung bis über den Kopf führen','Oben Rippen unten halten'],[]);
+X('cleanh','Hang Clean','Athletik','wr',[3,5],2.5,{},['Start mit der Stange über den Knien','Hüfte explosiv strecken, Ellbogen schnell nach vorn'],[]);
+X('jerk','Push Jerk','Athletik','wr',[3,5],2.5,{},['Kurz einknicken und explosiv abdrücken','Mit gebeugten Knien unter die Stange fallen'],[]);
+X('slams','Medizinball-Slam seitlich','Athletik','wr',[6,10],1,{},['Ball über den Kopf führen, neben dem Fuß aufschlagen','Seiten abwechseln'],[]);
+X('rotwurf','Rotationswurf mit Medizinball','Athletik','wr',[5,8],1,{uni:1},['Seitlich zur Wand stehen, aus der Hüfte drehen','Ball so schnell wie möglich werfen'],[]);
+
 /* ---------- Muskelstränge ---------- Kürzel: Name */
 const ST={bo:'Obere Brust',bm:'Mittlere Brust',bu:'Untere Brust',dv:'Vordere Schulter',ds:'Seitliche Schulter',dh:'Hintere Schulter',rota:'Rotatorenmanschette',
  to:'Oberer Trapez',tm:'Mittlerer Trapez, Rhomboiden',tu:'Unterer Trapez',lat:'Latissimus',uruecken:'Rückenstrecker',
@@ -357,7 +469,20 @@ hang fb lat|tu dv;hang1 fb lat|tu obl;hocke gm vl vm|so adduktoren;hueft hueftb|
 box gm vl vm|rf ga so;weit gm vl vm|rf ga bf;vert gm vl vm|rf ga so;swing gm bf se|uruecken fb;clean gm vl vm to|bf uruecken ga;pushp dv vl vm|ds ts td;slam ao lat|au obl tl
 lauf vl vm ga|sar gm bf se so hueftb ti;rad rf vl vm|gm ga so;ruderg vl vm lat|gm tm bl bk;cross vl vm gm|ga bf;gehen ga so|gm vl ti;schwimm lat dv|tl bo ao
 schraegm bo dv|bm ts;brustiso bm|bo bu dv ts;schraegfly bo|bm dv;dipm bu ts td|bm dv tl;klimmband lat tmj|tu bl bk bra fb;latm lat tmj|tu tm bl bk bra;latein lat tmj|tu bl bk bra;ruderm lat tm|tmj tu dh bl bk;cossack vl vm gm adduktoren|rf gd se;knieheb hueftb|rf au
-rotband rota|dh tm;ytw tu tm dh|rota ds;pressm dv|ds ts td;halo dv ds|rota to ts;hammerk bra brr|bl bk;trizk tl|ts td;crossc obl ao|au hueftb;negcrunch ao|au hueftb;situp hueftb|rf ao au obl;crunchm ao|au obl`;
+rotband rota|dh tm;ytw tu tm dh|rota ds;pressm dv|ds ts td;halo dv ds|rota to ts;hammerk bra brr|bl bk;trizk tl|ts td;crossc obl ao|au hueftb;negcrunch ao|au hueftb;situp hueftb|rf ao au obl;crunchm ao|au obl
+negbank bu bm|dv ts td;flachfly bm|bo bu dv;kabelflyu bo dv|bm;kabelflyo bu|bm dv;liegehoch bu bm|ts dv td ao;liegefuss bo dv ts|bm td ao sa;liegeeng ts td|bm bu dv ao;liegering bm bu ts|bo dv td ao sa
+dipring bu ts td|bm dv tl;dipbank ts td|tl dv bu;rudunter lat bl bk|tm tmj dh uruecken;pendlay tm lat|dh tu bl bk uruecken;klimmneu lat tmj bra|tu bl bk brr fb;aktivhang tu lat|tm fb;latzugeng lat tmj|bra bl bk tm;ruderring tm lat|dh bl bk bra
+kabelrudw tm dh|lat tu bl bk;kabelrud1 lat tm|tmj dh bl bk;tbarbrust tm lat|dh tu bl bk;shrugkh to|fb;goodm uruecken bf se|gm;superman uruecken gm|tu dh;yheb tu ds|tm dh rota;presssitz dv|ds ts td to
+khpressst dv|ds ts td ao;arnold dv ds|ts td;fronthebk dv|bo ds;revbutter dh|tm rota;revkabel dh|tm rota;aussenl rota|dh;innenrot rota|bm lat;aufrudk ds to|dv bl bk
+pikehoch dv ts|ds bo td to sa;hspu dv ts|ds to td sa;scappush sa|bm dv ao;punch sa|dv bm;wallslide sa tu|ds rota;schraegcurl bl|bk bra;szcurl bl bk|bra fb;konz bk bra|bl
+spider bk bra|bl;hammerx bra brr|bl bk;scottm bk bra|bl;bayes bl|bk bra;obcurl brr fs|bra bl bk;zottman brr bl bk|bra fs fb;unterob fs|brr;unterhr fb|
+wickler fs fb|dv brr;skullkh tl ts|td;trizseil ts td|tl;triz1 ts td|tl;kickback tl ts|td;rdlkh bf se gm|uruecken fb;rdl1 bf se gm|gd uruecken;presse1 vl vm gm|rf gd
+sissy rf vl vm|ao;ausfallr vl vm gm|rf gd adduktoren;ausfallg vl vm gm|rf gd adduktoren;ausfalls vl vm gm adduktoren|gd rf;beugerst bf se|ga;thrust1 gm|gd bf se;bridge1 gm|gd bf se;seitbein gd|gm
+clam gd|gm;bandgang gd|gm vl;abduktk gd|gm;adduktk adduktoren|sar;kniehebk hueftb|rf sar;kneiau sar hueftb|gd rf;slraussen sar rf|hueftb vm;fersezug sar|hueftb adduktoren
+wadeein ga|so;wadem ga|so;wadepr ga|so;wadekn so|ga vl;wandwad so|vl vm ga;tibwand ti|;tibsitz ti|;fersengang ti|
+kniehang au hueftb|ao fb;toesbar au ao hueftb|lat fb rf;crunchball ao|au obl;bicycle obl ao|au hueftb;revcrunch au|ao hueftb;copen adduktoren obl|gd ds;hollowrock au ao|hueftb rf obl;russian obl|ao au hueftb
+holzh obl|ao lat dv;koffer obl fb|gd to;vorbsitz bf se|ga uruecken;taubrueck gm gd|;wadedso so|ga;boxsitz gm vl vm|rf ga so;box1 gm vl vm|rf ga gd so;swing1 gm bf se|obl uruecken fb
+swingus gm bf se dv|uruecken fb ds;cleanh gm vl vm to|bf uruecken ga;jerk dv vl vm|ds ts td ga;slams obl ao lat|au gm;rotwurf obl gm|ao dv`;
 {const w=t=>t.split(' ').filter(Boolean),m={};STR.split(/[;\n]/).forEach(l=>{const i=l.indexOf(' '),[a,b]=l.slice(i+1).split('|');m[l.slice(0,i)]=[w(a),w(b)]});
  EX.forEach(e=>{if(!m[e.id])throw Error('Stränge fehlen: '+e.id);[e.P,e.Q]=m[e.id]})}
 const GR=['Brust','Rücken','Beine','Schultern','Arme','Rumpf','Mobilität','Athletik','Cardio'];
@@ -431,7 +556,8 @@ async function alarm(frag){if(!TIMER)return;try{let{notifications:an,neu}=await 
 const MESS={bw:{n:'Körpergewicht',f:'kg',min:20,max:400},gr:{n:'Größe',f:'cm',min:80,max:250}};
 /* Anteil des Körpergewichts, der je Wiederholung bewegt wird. Liegestütz gemessen (Wurm u. a. 2010), Übungen am ganzen Körper 1, der Rest geschätzt nach den Anteilen der Körperteile (de Leva 1996).
    Ohne Eintrag zählt nur die Last: Band (Hilfe unbekannt), Y-T-W, eigene Übungen */
-const ANTEIL={klimm:1,chin:1,dip:1,liege:.64,liegegr:.64,pike:.7,invrow:.6,hyper:.6,bridge:.5,nordic:.9,pistol:.95,cossack:.9,knieheb:.2,beinheb:.4,crunch:.35,crossc:.35,negcrunch:.35,situp:.6,abwheel:.5};
+const ANTEIL={klimm:1,chin:1,dip:1,liege:.64,liegegr:.64,pike:.7,invrow:.6,hyper:.6,bridge:.5,nordic:.9,pistol:.95,cossack:.9,knieheb:.2,beinheb:.4,crunch:.35,crossc:.35,negcrunch:.35,situp:.6,abwheel:.5,
+ liegehoch:.5,liegefuss:.72,liegeeng:.64,liegering:.64,dipring:1,dipbank:.5,klimmneu:1,ruderring:.6,pikehoch:.8,hspu:1,sissy:.8,thrust1:.5,bridge1:.5,kneiau:.2,kniehang:.3,toesbar:.45,crunchball:.35,bicycle:.35,revcrunch:.35};
 const anteil=e=>e.t=='bw'&&ANTEIL[ohne(e.id)]||0;
 /* Körpergewicht an einem Tag: letzter Eintrag bis dahin, vor dem ersten Eintrag der erste, ohne Einträge 0 */
 const kgAm=d=>(S.bw.findLast(x=>x.d<=d)||S.bw[0])?.kg||0;
@@ -540,7 +666,20 @@ knie:'Squat (Barbell)',front:'Front Squat (Barbell)',goblet:'Goblet Squat (Kettl
 press:'Overhead Press (Barbell)|Strict Military Press (Barbell)',khpress:'Overhead Press (Dumbbell)|Shoulder Press (Dumbbell)|Seated Overhead Press (Dumbbell)',seit:'Lateral Raise (Dumbbell)',kabelseit:'Lateral Raise (Cable)',frontheb:'Front Raise (Dumbbell)',revfly:'Reverse Fly (Dumbbell)',aufrud:'Upright Row (Barbell)',pike:'Pike Push Up',pushp:'Push Press',clean:'Power Clean',
 curl:'Bicep Curl (Dumbbell)',lhcurl:'Bicep Curl (Barbell)',kabelcurl:'Bicep Curl (Cable)',hammer:'Hammer Curl (Dumbbell)',scott:'Preacher Curl (Dumbbell)',scottsz:'Preacher Curl (Barbell)',triz:'Triceps Pushdown (Cable - Straight Bar)|Triceps Pushdown (Cable)',ueberkopf:'Triceps Extension (Dumbbell)',skull:'Skullcrusher (Barbell)|Lying Triceps Extension (Barbell)',unterarm:'Wrist Curl (Dumbbell)',
 plank:'Plank',seitst:'Side Plank',crunch:'Crunch',kabelcr:'Cable Crunch',beinheb:'Hanging Leg Raise',abwheel:'Ab Wheel',hollow:'Hollow Hold',lsit:'L-Sit',farmer:'Farmers Walk',hang:'Dead Hang|Deadhang',situp:'hip flexor|Decline Sit Up',schraegm:'Incline Chest Press (Machine)',brustiso:'Iso-Lateral Chest Press (Machine)',schraegfly:'Incline Chest Fly (Dumbbell)',dipm:'Triceps Dip (Machine)|Seated Dip (Machine)',klimmband:'Pull Up (Band)',latm:'Lat Pulldown (Machine)',latein:'Lat Pulldown (Single Arm)',ruderm:'Seated Row (Machine)',cossack:'Cossack Squat',pressm:'Shoulder Press (Plate Loaded)|Shoulder Press (Machine)',halo:'Kettlebell Halo',hammerk:'Hammer Curl (Cable)',trizk:'Triceps Extension (Cable)',crossc:'Cross Body Crunch',negcrunch:'Decline Crunch',crunchm:'Crunch (Machine)',
-swing:'Kettlebell Swing',box:'Box Jump',lauf:'Running|Running (Treadmill)',gehen:'Walking',rad:'Cycling|Cycling (Indoor)',ruderg:'Rowing (Machine)',cross:'Elliptical Machine',schwimm:'Swimming'}).flatMap(([id,l])=>l.split('|').map(n=>[n.toLowerCase(),id])));
+swing:'Kettlebell Swing',box:'Box Jump',lauf:'Running|Running (Treadmill)',gehen:'Walking',rad:'Cycling|Cycling (Indoor)',ruderg:'Rowing (Machine)',cross:'Elliptical Machine',schwimm:'Swimming',
+negbank:'Decline Bench Press (Barbell)',flachfly:'Chest Fly (Dumbbell)',kabelflyu:'Low Cable Fly Crossover',kabelflyo:'High Cable Fly Crossover',liegehoch:'Incline Push Up',liegefuss:'Decline Push Up',liegeeng:'Diamond Push Up',liegering:'Ring Push Up',
+dipring:'Ring Dip',dipbank:'Bench Dip',rudunter:'Bent Over Row - Underhand (Barbell)',pendlay:'Pendlay Row (Barbell)',klimmneu:'Pull Up (Neutral Grip)',aktivhang:'Scapular Pull Up',latzugeng:'Lat Pulldown - Close Grip (Cable)',ruderring:'Ring Row',
+kabelrudw:'Seated Wide-Grip Row (Cable)',kabelrud1:'Seated Row - Single Arm (Cable)',tbarbrust:'Chest Supported T-Bar Row',shrugkh:'Shrug (Dumbbell)',goodm:'Good Morning (Barbell)',superman:'Superman',yheb:'Y Raise (Dumbbell)',presssitz:'Seated Overhead Press (Barbell)',
+khpressst:'Standing Overhead Press (Dumbbell)',arnold:'Arnold Press (Dumbbell)',fronthebk:'Front Raise (Cable)',revbutter:'Reverse Fly (Machine)',revkabel:'Reverse Fly (Cable)',aussenl:'External Rotation (Dumbbell)',innenrot:'Internal Rotation (Cable)',aufrudk:'Upright Row (Cable)',
+pikehoch:'Elevated Pike Push Up',hspu:'Handstand Push Up',scappush:'Scapular Push Up',punch:'Serratus Punch (Dumbbell)',wallslide:'Wall Slide',schraegcurl:'Incline Curl (Dumbbell)',szcurl:'Bicep Curl (EZ Bar)',konz:'Concentration Curl (Dumbbell)',
+spider:'Spider Curl (Dumbbell)',hammerx:'Cross Body Hammer Curl',scottm:'Preacher Curl (Machine)',bayes:'Bayesian Curl (Cable)',obcurl:'Reverse Curl (Barbell)',zottman:'Zottman Curl (Dumbbell)',unterob:'Reverse Wrist Curl (Dumbbell)',unterhr:'Wrist Curl - Behind the Back (Barbell)',
+wickler:'Wrist Roller',skullkh:'Skullcrusher (Dumbbell)',trizseil:'Triceps Pushdown (Cable - Rope)',triz1:'Triceps Pushdown - Single Arm (Cable)',kickback:'Triceps Kickback (Dumbbell)',rdlkh:'Romanian Deadlift (Dumbbell)',rdl1:'Single Leg Romanian Deadlift (Dumbbell)',presse1:'Single Leg Press',
+sissy:'Sissy Squat',ausfallr:'Reverse Lunge (Dumbbell)',ausfallg:'Walking Lunge (Dumbbell)',ausfalls:'Lateral Lunge (Dumbbell)',beugerst:'Standing Leg Curl (Machine)',thrust1:'Single Leg Hip Thrust',bridge1:'Single Leg Glute Bridge',seitbein:'Lying Hip Abduction',
+clam:'Clamshell',bandgang:'Lateral Band Walk',abduktk:'Hip Abductor (Cable)',adduktk:'Hip Adductor (Cable)',kniehebk:'Standing Knee Raise (Cable)',kneiau:'Outward Knee Raise',slraussen:'Straight Leg Raise (Externally Rotated)',fersezug:'Heel to Shin Slide',
+wadeein:'Single Leg Standing Calf Raise (Dumbbell)',wadem:'Standing Calf Raise (Machine)',wadepr:'Calf Press on Leg Press',wadekn:'Bent Knee Calf Raise (Dumbbell)',wandwad:'Wall Sit Calf Raise',tibwand:'Tibialis Raise',tibsitz:'Seated Tibialis Raise',fersengang:'Heel Walk',
+kniehang:'Hanging Knee Raise',toesbar:'Toes To Bar',crunchball:'Crunch (Stability Ball)',bicycle:'Bicycle Crunch',revcrunch:'Reverse Crunch',copen:'Copenhagen Plank',hollowrock:'Hollow Rock',russian:'Russian Twist (Weighted)',
+holzh:'Cable Woodchop',koffer:'Suitcase Carry',vorbsitz:'Seated Forward Fold',taubrueck:'Figure Four Stretch',wadedso:'Soleus Stretch',boxsitz:'Seated Box Jump',box1:'Single Leg Box Jump',swing1:'Single Arm Kettlebell Swing',
+swingus:'American Kettlebell Swing',cleanh:'Hang Clean (Barbell)',jerk:'Push Jerk (Barbell)',slams:'Side Ball Slam',rotwurf:'Rotational Ball Throw'}).flatMap(([id,l])=>l.split('|').map(n=>[n.toLowerCase(),id])));
 /* Selbst angelegte Namen, hinter denen vermutlich diese Übung steckt. Wird nur vorgeschlagen */
 const IMPR=[[/hip flexor|hüftbeug/i,'situp'],[/rotat/i,'rotband'],[/y\W?t\W?w/i,'ytw']];
 function csv(t){const z=[];let r=[''],q=0;t=t.replace(/^\uFEFF/,'');const tr=/^[^\n,;]*;/.test(t)?';':',';for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c!='"')r[r.length-1]+=c;else if(t[i+1]=='"'){r[r.length-1]+=c;i++}else q=0}else if(c=='"')q=1;else if(c==tr)r.push('');else if(c=='\n'){z.push(r);r=['']}else if(c!='\r')r[r.length-1]+=c}
@@ -833,12 +972,12 @@ function vHist(){const y=month.getFullYear(),m=month.getMonth(),n=new Date(y,m+1
  return top+`${messKarte('bw','Zählt beim Volumen von Klimmzügen, Dips, Liegestützen und Ähnlichem mit, je Workout mit dem Gewicht von damals, und beim geschätzten 1RM.')}${messKarte('gr')}`}
 /* Gerät je Übung, für den Filter. Eigene Übungen haben es in k */
 const GRT={lh:'Langhantel',kh:'Kurzhantel',ma:'Maschine',ka:'Kabelzug',ko:'Ohne Gerät',so:'Kettlebell, Band, Ball'},GER={};
-`lh bank knie kreuz rdl press rudern schraeg tbar shrug front thrust sumo trapbar aufrud lhcurl scottsz skull engbank jeff clean pushp
-kh khbank khschraeg schraegfly khr brustrud seit frontheb revfly khpress curl hammer scott ueberkopf unterarm goblet bss ausfall stepup wadest farmer
-ma brustm butterfly schraegm brustiso dipm latm ruderm hack presse strecker beugersi beugerli wadesi addukt abdukt pressm crunchm rad ruderg cross
-ka kabelfly latzug latein kabelrud latdr kabelseit facepull aussen triz trizk kabelcurl hammerk kabelcr pallof
-ko klimm chin klimmband invrow dip liege liegegr pike hyper bridge nordic pistol cossack knieheb wandsitz hocke ytw beinheb crunch crossc situp negcrunch plank seitst hollow lsit hang hang1 hueft vorbeuge taube couch frosch pancake spagat brustd bruecke waded box weit vert lauf gehen schwimm
-so klimmband rotband halo swing slam abwheel`.split('\n').forEach(l=>{const[k,...I]=l.split(' ');I.forEach(i=>(GER[i]??=[]).push(k))});
+`lh bank knie kreuz rdl press rudern schraeg tbar shrug front thrust sumo trapbar aufrud lhcurl scottsz skull engbank jeff clean pushp negbank rudunter pendlay goodm presssitz szcurl obcurl unterhr cleanh jerk
+kh khbank khschraeg schraegfly khr brustrud seit frontheb revfly khpress curl hammer scott ueberkopf unterarm goblet bss ausfall stepup wadest farmer flachfly shrugkh yheb khpressst arnold aussenl punch schraegcurl konz spider hammerx zottman unterob skullkh kickback rdlkh rdl1 ausfallr ausfallg ausfalls wadeein wadekn koffer
+ma brustm butterfly schraegm brustiso dipm latm ruderm hack presse strecker beugersi beugerli wadesi addukt abdukt pressm crunchm rad ruderg cross tbarbrust revbutter scottm presse1 beugerst wadem wadepr
+ka kabelfly latzug latein kabelrud latdr kabelseit facepull aussen triz trizk kabelcurl hammerk kabelcr pallof kabelflyu kabelflyo latzugeng kabelrudw kabelrud1 fronthebk revkabel innenrot aufrudk bayes trizseil triz1 abduktk adduktk kniehebk holzh
+ko klimm chin klimmband invrow dip liege liegegr pike hyper bridge nordic pistol cossack knieheb wandsitz hocke ytw beinheb crunch crossc situp negcrunch plank seitst hollow lsit hang hang1 hueft vorbeuge taube couch frosch pancake spagat brustd bruecke waded box weit vert lauf gehen schwimm liegehoch liegefuss liegeeng dipbank klimmneu aktivhang superman pikehoch hspu scappush wallslide sissy thrust1 bridge1 seitbein clam kneiau slraussen fersezug wandwad tibwand tibsitz fersengang kniehang toesbar bicycle revcrunch copen hollowrock vorbsitz taubrueck wadedso boxsitz box1
+so klimmband rotband halo swing slam abwheel liegering dipring ruderring wickler bandgang crunchball russian swing1 swingus slams rotwurf`.split('\n').forEach(l=>{const[k,...I]=l.split(' ');I.forEach(i=>(GER[i]??=[]).push(k))});
 const SORT=[['oft','Meine zuerst'],['neu','Zuletzt gemacht'],['lang','Lange nicht gemacht'],['anz','Am häufigsten'],['az','Name A bis Z']],WO=[['ja','Schon gemacht'],['nein','Noch nie'],['own','Eigene Übungen']];
 let FI={};const leer=()=>{q=grp='';FI={}};
 /* Verfeinern der Gruppen: Gruppe > Muskel > Teil. [Kennung, Name, Teile], ohne Teile ist die Kennung der Muskel selbst (ST) */
@@ -907,6 +1046,17 @@ const dMets=e=>load(e)?mets(e).concat([['sv','Volumen je Satz','kg'],['ev','Volu
 const dTop=(e,sets,m,d)=>m=='ev'?vol([{e:e.id,sets}],d)||null:m=='sv'?Math.max(...sets.filter(s=>s.k=='a').map(s=>setVol(e,s,d)))||null:top(e,sets,m,d);
 const dNum=v=>num(Math.round(v*10)/10);
 const TABS=[['sum','Übersicht'],['log','Verlauf'],['how','Ausführung']];
+/* Varianten: Übungen einer Gruppe verweisen in der Ausführung aufeinander. Eine Übung darf in mehreren Gruppen stehen */
+const FAM=`bank schraeg negbank engbank khbank;schraeg khschraeg schraegm;khbank khschraeg;brustm schraegm brustiso;kabelfly kabelflyu kabelflyo butterfly;schraegfly flachfly kabelfly
+liege liegehoch liegefuss liegeeng liegering liegegr scappush;dip dipring dipbank dipm;klimm chin klimmneu klimmband aktivhang;latzug latzugeng latein latm
+rudern rudunter pendlay brustrud;khr kabelrud1;kabelrud kabelrudw kabelrud1 ruderm;tbar tbarbrust brustrud;invrow ruderring;shrug shrugkh;hyper goodm superman
+kreuz sumo rdl trapbar;rdl rdlkh rdl1 goodm;press presssitz khpress pushp;khpress khpressst arnold pressm;seit kabelseit revfly;frontheb fronthebk;revfly revbutter revkabel;aufrud aufrudk;pike pikehoch hspu
+aussen rotband aussenl innenrot;ytw yheb wallslide aktivhang;scappush punch wallslide;curl schraegcurl konz szcurl hammer zottman;lhcurl szcurl obcurl;hammer hammerx hammerk;scott scottsz scottm spider;kabelcurl bayes
+unterarm unterob unterhr wickler;skull skullkh kickback;ueberkopf trizk;triz trizseil triz1;knie front goblet hack;goblet cossack pistol;strecker sissy;presse presse1;ausfall ausfallr ausfallg ausfalls bss stepup
+beugersi beugerli beugerst nordic;thrust thrust1 bridge bridge1;abdukt abduktk bandgang seitbein clam;addukt adduktk copen;knieheb kniehebk kneiau;slraussen fersezug kneiau;wadest wadeein wadem wadepr;wadesi wadekn wandwad;tibwand tibsitz fersengang
+beinheb kniehang toesbar;crunch crunchball bicycle crossc revcrunch;negcrunch situp;kabelcr crunchm;plank seitst;seitst copen;hollow hollowrock;pallof holzh russian;farmer koffer
+hang hang1;hueft couch;vorbeuge vorbsitz;taube taubrueck;waded wadedso;bruecke bridge;box boxsitz box1;swing swing1 swingus;clean cleanh;pushp jerk;slam slams rotwurf;weit vert;wandsitz wandwad`.split(/[;\n]/).map(l=>l.split(' '));
+const varianten=e=>[...new Set(FAM.filter(f=>f.includes(ohne(e.id))).flat())].filter(id=>id!=ohne(e.id)).map(ex0);
 const TAB={
 sum:(e,h)=>`<div class="lo">${bilder(e)}</div>
  <h2>Rekorde</h2>${h.length?`<div class="tiles">${dMets(e).map(([k,l,u])=>{const b=h.map(s=>({d:s.d,v:dTop(e,s.sets,k,s.d)})).filter(x=>x.v!=null).reduce((a,x)=>!a||x.v>a.v?x:a,null);return b?`<div><span class="lab">${l}</span><b>${dNum(b.v)} ${u}</b><small>${fd(b.d,{day:'numeric',month:'short',year:'numeric'})}</small></div>`:''}).join('')}</div>`:'<p class="mut">Noch nicht trainiert. Rekorde erscheinen nach dem ersten gespeicherten Workout.</p>'}${anteil(e)?`<p class="sm mut" style="margin-top:10px">Volumen: ${anteil(e)==1?'Körpergewicht':`etwa ${Math.round(anteil(e)*100)} % deines Körpergewichts`} plus Last.${S.bw.length?'':' '+KGFEHLT}</p>`:''}
@@ -914,7 +1064,7 @@ sum:(e,h)=>`<div class="lo">${bilder(e)}</div>
 log:(e,h)=>{if(!h.length)return'<p class="mut" style="padding:24px 0">Noch keine Einheiten mit dieser Übung.</p>';const M=dMets(e),m=M.find(x=>x[0]==met[e.id])||M[0],pts=h.map(s=>({d:s.d,v:dTop(e,s.sets,m[0],s.d)})).filter(p=>p.v!=null);
  return`${chart(pts,m[2],'ex')}${M.length>1?`<div class="chips" style="margin:8px 0 0">${M.map(x=>btn(`met:${e.id}:${x[0]}`,x[1],'chip',`aria-pressed="${x==m}"`)).join('')}</div>`:''}<h2>Workouts</h2>${h.slice().reverse().map(s=>`<section class="card ses" ${S.w?.edit?'':`data-a="edit:${s.id}:${s.i}"`}><div class="row sp" style="margin-bottom:8px"><span><b class="ct" style="font-size:18px">${fd(s.d,{day:'numeric',month:'long'})}</b><span class="cd">${fd(s.d,{weekday:'long'})}, ${s.d.slice(0,4)}</span></span>${dTop(e,s.sets,'ev',s.d)?`<span class="r"><span class="lab">Volumen</span><b>${num(Math.round(dTop(e,s.sets,'ev',s.d)))} kg</b></span>`:''}</div>${s.sets.map((x,j)=>setLine(e,s,j)).join('')}${S.w?.edit?'':btn(`edit:${s.id}:${s.i}`,'Bearbeiten','txt')}</section>`).join('')}`},
 how:e=>`${bilder(e)}${e.halt?'<p style="margin-top:14px"><b>Mit Halten:</b> bei jeder Wiederholung an der schwersten Stelle halten, ohne die Spannung zu verlieren.</p>':''}${e.t=='iso'&&FO(e)?'<p class="sm mut" style="text-align:center;margin-top:6px">Position halten</p>':''}
- ${e.tips?.length?`<h2>So geht es</h2><ol class="steps">${e.tips.map(t=>`<li>${t}</li>`).join('')}</ol>`:''}${e.v?.length?`<h2>Variationen</h2><p>${e.v.join(', ')}</p>`:''}${kannHalten(e)&&!e.halt?'<p class="sm mut" style="margin-top:14px">Auch mit Halten (Iso) möglich: im Workout über das Menü ⋮ der Übung.</p>':''}${kannHalten(e)&&(e.halt||sess(e.id+'~h').length)?btn('info:'+(e.halt?ohne(e.id):e.id+'~h'),e.halt?'Zur Übung ohne Halten':'Zur Übung mit Halten','sec','style="width:100%;margin-top:14px"'):''}`};
+ ${e.tips?.length?`<h2>So geht es</h2><ol class="steps">${e.tips.map(t=>`<li>${t}</li>`).join('')}</ol>`:''}${varianten(e).length?`<h2>Varianten</h2>${varianten(e).map(x=>`<button class="li" data-a="info:${x.id}">${klein(x)}<span class="grow"><b>${esc(x.n)}</b><br><span class="sm mut">${(x.P||[]).map(m=>ST[m]).join(', ')}</span></span></button>`).join('')}`:''}${e.v?.length?`<h2>Kleine Abwandlungen</h2><p>${e.v.join(', ')}</p>`:''}${kannHalten(e)&&!e.halt?'<p class="sm mut" style="margin-top:14px">Auch mit Halten (Iso) möglich: im Workout über das Menü ⋮ der Übung.</p>':''}${kannHalten(e)&&(e.halt||sess(e.id+'~h').length)?btn('info:'+(e.halt?ohne(e.id):e.id+'~h'),e.halt?'Zur Übung ohne Halten':'Zur Übung mit Halten','sec','style="width:100%;margin-top:14px"'):''}`};
 const PZ=[0,30,60,90,120,150,180,240,300];
 const head=t=>`<div class="dh"><h2 id="dt" tabindex="-1">${t}</h2>${btn('back',stack.length>1?'Zurück':'Schließen','txt')}</div>`;
 /* Hinweis bei gleichem Namen, sperrt nichts */

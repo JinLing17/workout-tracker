@@ -197,6 +197,116 @@ crossc:{offen:1,cam:[58,16],ger:[matte(-1.0,.65)],a:{h:[.15,0],n:-90,k:6,f:[.13,
 negcrunch:{offen:1,cam:[62,10],ger:[schraegab],a:{h:[.60,0],n:-112,k:6,f:[.12,.40,.42],kn:[.1,1,.2],am:1,rel:1,oa:[1,.42,.12],ua:[-.92,.50,.02]},b:{h:[.60,0],n:-98,r:52,k:16,f:[.12,.40,.42],kn:[.1,1,.2],am:1,rel:1,oa:[1,.42,.12],ua:[-.92,.50,.02]}},
 situp:{hand:'ne',cam:[62,10],ger:[schraegab],a:{h:[.60,0],n:-112,k:6,f:[.12,.40,.42],kn:[.1,1,.2],am:1,...GEKREUZT},b:{h:[.60,0],n:-24,k:0,f:[.12,.40,.42],kn:[.1,1,.2],am:1,...GEKREUZT}},
 crunchm:{hand:'ne',cam:[62,8],ger:[sitz([.56,0],-6),T=>{griffe(T);T.hz.forEach((h,i)=>{const s=i?-1:1,o=[.34*s,h.p[1],h.p[2]],u=[.34*s,.74,-.02];T.stab(h.p,o,.016,T.STAHL);T.stab(o,u,.022);T.quader([.34*s,.37,-.02],[.025,.37,.025]);T.quader([.34*s,.025,-.02],[.025,.025,.22])})}],a:{...SITZ,n:-6,rel:1,oa:[.35,.35,1],ua:[-.10,1,-.35]},b:{...SITZ,n:4,r:44,k:10,rel:1,oa:[.35,.35,1],ua:[-.10,1,-.35]}}});
+/* ---------- Varianten als eigene Übungen ---------- */
+/* wie: Haltungen und Geräte einer anderen Übung, Angaben für o (Übung), a und b ersetzen einzelne Werte */
+const Q=window.POSEN,wie=(id,o={},a={},b={})=>({...Q[id],...o,a:{...Q[id].a,...a},b:{...Q[id].b,...b}});
+/* kipp: Liegestütz um die Knöchel gekippt (Grad) und verschoben, für erhöhte Hände oder Füße */
+const kipp=(p,w,dy=0)=>{const[fx,fy,fz]=p.f,c=Math.cos(w*Math.PI/180),s=Math.sin(w*Math.PI/180),d=([y,z])=>[fy+dy+(y-fy)*c+(z-fz)*s,fz+(z-fz)*c-(y-fy)*s];return{...p,n:p.n-w,f:[fx,fy+dy,fz],h:d(p.h),g:[p.g[0],...d(p.g.slice(1))]}};
+const eine=(ger,s='L')=>T=>{const i=s=='L'?0:1,h=T.hz[i];ger({...T,mitte:h.p,hz:[h,h]})},ein1=(i=0)=>T=>hantel(T,T.hz[i].p,T.hz[i].q);
+const ringe=(oben=1.9)=>T=>T.hz.forEach(({p,q})=>{const c=T.add(p,[0,.115,0]),u=T.nrm([q[0],0,q[2]]),k=i=>T.add(T.add(c,u,.115*Math.sin(i*Math.PI/8)),[0,-.115*Math.cos(i*Math.PI/8),0]);for(let i=0;i<16;i++)T.stab(k(i),k(i+1),.014,KISTE);T.stab(k(8),[c[0],oben,c[2]],.007,T.GUMMI)});
+const bankquer=(z,y=.44,b=.5)=>T=>{T.quader([0,y-.04,z],[b,.04,.15],T.POLSTER,0,.03);T.beide(s=>{T.quader([(b-.1)*s,(y-.08)/2,z],[.03,(y-.08)/2,.03]);T.quader([(b-.1)*s,.025,z],[.03,.025,.16])})};
+const zweiTuerme=(z,y,kreuz)=>T=>{T.beide(s=>{turm(z,y,1.12*s)(T);T.seil(T.hz[(s>0)!=!!kreuz?0:1].p,rolleAn(z,y,1.12*s))});griffe(T)};
+const fusskabel=(z,y,x=0)=>T=>{turm(z,y,x)(T);const f=T.add(T.q.fussL,[0,.03,0]);T.stab(T.add(f,[0,-.025,0]),T.add(f,[0,.025,0]),.055,T.GUMMI);T.seil(f,rolleAn(z,y,x))};
+const SEITLAGE={h:[.17,0],n:90,ro:-90,L:{f:[0,.09,-.80],kn:[-1,0,0],fk:1,oa:[0,-.12,1],ua:[-.1,0,1]},R:{f:[0,.21,-.80],kn:[1,0,0],fk:1,g:[.40,.045,.26],hf:[.15,0,1],e:[.5,.8,-.8]}},LAGEN=(R,L={})=>({...SEITLAGE,L:{...SEITLAGE.L,...L},R:{...SEITLAGE.R,...R}});
+const LIEGT={h:[.15,0],n:-90,k:4,g:[.30,.06,.0],hf:[.1,0,1],e:[1,0,-.2]},NEG={h:[.60,0],n:-112,k:8,f:[.12,.40,.42],kn:[.1,1,.2],am:1},BRUSTLAGE={h:[.66,-.20],n:52,k:-14,f:[.17,.165,-.72],kn:[.1,-.5,1],fp:75,zh:75},bpolster=Q.brustrud.ger[1];
+const LIEGEB={L:{f:[.1,.075,.24]},R:{f:[.1,.075,-.26]}},KABELFL={...FEST,h:[.88,0],n:12,k:-8,...LIEGEB};
+Object.assign(Q,{
+negbank:{ger:[lh,schraegab],cam:[36,18],a:{...NEG,g:[.42,1.0,-.45],e:[1,-.5,.6]},b:{...NEG,g:[.42,.665,-.40],e:[1,-.8,.6]}},
+flachfly:{ger:[kh,BANK],hand:'ne',cam:[28,24],aus:12,a:{...RUECKEN,g:[.10,1.17,-.47],e:[1,-.4,0]},b:{...RUECKEN,oa:[1,-.12,.05],ua:[.85,.55,.05]}},
+kabelflyu:{cam:[16,8],hand:'st',ger:[zweiTuerme(-.25,.14)],a:{...KABELFL,oa:[.60,-1,-.05],ua:[.60,-.9,.35]},b:{...KABELFL,oa:[.22,-.05,1],ua:[-.42,.45,1]}},
+kabelflyo:{cam:[16,8],hand:'st',ger:[zweiTuerme(-.25,1.98)],a:{...KABELFL,oa:[1,.30,.12],ua:[.85,.55,.45]},b:{...KABELFL,oa:[.16,-1,.60],ua:[-.30,-.85,.75]}},
+liegehoch:{offen:1,cam:[62,10],ger:[kiste(.50,.42,.22,.4)],a:kipp(Q.liege.a,19.7),b:kipp(Q.liege.b,19.7)},
+liegefuss:{offen:1,cam:[62,10],ger:[kiste(-.92,.40,.24,.3)],a:kipp(Q.liege.a,-19.4,.40),b:kipp(Q.liege.b,-19.4,.40)},
+liegeeng:wie('liege',{cam:[50,14]},{g:[.09,.045,.42],hf:[-.25,0,1],e:[.3,.2,-1]},{g:[.09,.045,.42],hf:[-.25,0,1],e:[.3,.3,-1]}),
+liegering:wie('liegegr',{ger:[ringe(1.3)]},{},{h:[.29,.02],n:81,g:[.29,.14,.40],e:[.6,.25,-1]}),
+dipring:wie('dip',{ger:[ringe(2.0)]}),
+dipbank:{offen:1,cam:[62,8],ger:[bankquer(-.32)],a:{h:[.56,.02],n:0,f:[.1,.075,.66],kn:[0,1,.2],fp:-18,g:[.24,.485,-.21],hf:[0,-.25,1],e:[.1,.1,-1]},b:{h:[.31,.05],n:4,f:[.1,.075,.66],kn:[0,1,.2],fp:-18,g:[.24,.485,-.21],hf:[0,-.25,1],e:[.1,.3,-1]}},
+rudunter:wie('rudern',{hand:'un'},{g:[.24,.50,.20]},{g:[.24,.76,.02],e:[.2,1,-.8]}),
+pendlay:{ger:[lh],cam:[134,14],aus:8,a:{...VORGEBEUGT,h:[.80,-.28],n:84,k:-22,g:[.34,.24,.16],e:[.35,.3,-1]},b:{...VORGEBEUGT,h:[.80,-.28],n:82,k:-22,g:[.34,.67,.10],e:[.7,1,-.4]}},
+klimmneu:{hand:'ne',ger:[stange(),T=>griffe(T,.12)],frei:1,cam:[140,2],a:{...HANG,g:[.24,2.2,0]},b:{...OBEN,g:[.24,2.2,0],e:[.4,-1,.4]}},
+aktivhang:{ger:[stange()],frei:1,cam:[158,2],a:{...HANG,g:[.34,2.2,0],k:2,hub:.03,frel:[.08,-.83,-.02],h:[1.09,0]},b:{...HANG,g:[.34,2.2,0],k:-10,hub:-.05,n:-8,frel:[.08,-.83,-.02],h:[1.17,0]}},
+latzugeng:{hand:'ne',cam:[140,8],ger:[sitz([.52,0],0,0),T=>{const m=T.add(T.mitte,[0,.12,.01]);griffe(T);T.hz.forEach(h=>T.stab(h.p,m,.01,T.STAHL));T.seil(m,[0,2.05,.12]);latturm(T)}],a:{...Q.latzug.a,g:[.07,1.60,.12],e:[.6,-1,.3]},b:{...Q.latzug.b,g:[.08,1.10,.17],e:[.5,-1,-.4]}},
+ruderring:wie('invrow',{hand:'ne',ger:[ringe(1.9)]},{g:[.24,.90,-.30],e:[.5,-.8,.2]},{g:[.24,.90,-.30],e:[.5,-1,.1]}),
+kabelrudw:wie('kabelrud',{hand:'ob',cam:[128,14],ger:[Q.kabelrud.ger[0],kabel(1.12,.62,0,'stange',.45),Q.kabelrud.ger[2]]},{g:[.36,.76,.64],e:[1,-.2,0]},{g:[.38,.84,.20],e:[1,.05,-.7]}),
+kabelrud1:wie('kabelrud',{hand:'ne',ger:[Q.kabelrud.ger[0],kabel(1.12,.62,0,'links'),Q.kabelrud.ger[2]]},{g:undefined,L:{g:[.10,.72,.70],e:[.5,-1,0]},R:{g:[.15,.60,.32],e:[1,0,-.5]}},{g:undefined,L:{g:[.13,.66,.18],e:[.3,-.5,-1]},R:{g:[.15,.60,.30],e:[1,0,-.5]}}),
+tbarbrust:{hand:'ne',cam:[132,14],ger:[bpolster,T=>{griffe(T,.08);const m=T.add(T.mitte,[0,-.06,.10]),u=[0,.30,1.0],e=T.lerp(m,u,.45);T.hz.forEach(h=>T.stab(h.p,m,.016,T.STAHL));T.stab(m,u,.022,T.STAHL);T.quader([0,.15,1.0],[.04,.15,.04]);T.quader([0,.025,1.0],[.24,.025,.10]);T.beide(s=>{T.stab(e,T.add(e,[.22*s,0,0]),.016,T.STAHL);T.scheibe(T.add(e,[.16*s,0,0]),[1,0,0],.15)})}],a:Q.brustrud.a,b:Q.brustrud.b},
+shrugkh:{ger:[kh],hand:'ne',cam:[150,6],a:{...FEST,...HAENGT},b:{...FEST,...HAENGT,hub:.062}},
+goodm:{ger:[lh],cam:[112,10],aus:10,a:Q.knie.a,b:{h:[.86,-.24],n:72,k:-20,f:[.2,.075,0],kn:[.2,0,1],auf:[0,1.435,-.155],gx:.40,e:[.25,-1,-.35]}},
+superman:{offen:1,cam:[62,12],ger:[matte(-1.02,.95)],a:{h:[.135,-.05],n:88,k:-2,f:[.09,.125,-.92],kn:[0,-1,0],fp:88,rel:1,oa:[.18,1,.02],ua:[.08,1,0]},b:{h:[.14,-.05],n:80,r:-14,k:-10,f:[.09,.30,-.86],kn:[0,-1,0],am:1,fp:60,rel:1,oa:[.18,1,-.05],ua:[.08,1,0]}},
+yheb:{hand:'ne',cam:[132,14],ger:[kh,bpolster],a:{...BRUSTLAGE,oa:[.08,-1,.05],ua:[.04,-1,.10]},b:{...BRUSTLAGE,oa:[.60,.62,.80],ua:[.50,.66,.85]}},
+presssitz:{ger:[lh,sitz([.56,0],-6)],cam:[30,6],a:{...SITZ,g:[.32,1.08,.16],e:[.45,-1,.35]},b:{...SITZ,g:[.32,1.64,-.02],e:[1,-.2,.3]}},
+khpressst:{ger:[kh],cam:[30,6],aus:8,a:{...FEST,g:[.38,1.50,.03],e:[1,-1,.1]},b:{...FEST,g:[.22,1.99,-.02],e:[1,-.2,.1]}},
+arnold:wie('khpress',{},{g:[.13,1.12,.24],e:[.3,-1,.4],hand:'un'},{hand:'ob'}),
+fronthebk:{cam:[56,6],aus:8,ger:[kabel(-1.0,.14,0,'stange',.2)],a:{...FEST,f:[.19,.075,0],g:[.13,.78,.17],e:[1,0,-1]},b:{...FEST,f:[.19,.075,0],n:-2,g:[.13,1.38,.62],e:[1,-.4,0]}},
+revbutter:{cam:[146,10],hand:'st',ger:[sitz([.56,0],0,0),T=>{griffe(T,.09);T.hz.forEach((h,i)=>{const s=i?-1:1,u=[h.p[0],1.72,h.p[2]];T.stab(h.p,u,.018,T.STAHL);T.stab(u,[.12*s,1.72,.62],.022)});T.quader([0,.87,.66],[.04,.87,.04]);T.quader([0,1.72,.64],[.17,.035,.05]);T.quader([0,.98,.22],[.13,.16,.035],T.POLSTER,0,.03);T.stab([0,.98,.24],[0,.98,.64],.022)}],a:{h:[.56,0],n:4,f:[.24,.075,.30],kn:[.5,.4,1],oa:[.35,-.02,1],ua:[.05,.02,1]},b:{h:[.56,0],n:4,f:[.24,.075,.30],kn:[.5,.4,1],oa:[1,-.02,-.05],ua:[1,.04,.30]}},
+revkabel:{cam:[156,10],hand:'st',ger:[zweiTuerme(.50,1.50,1)],a:{...FEST,oa:[.10,0,1],ua:[-.30,.02,1]},b:{...FEST,n:-2,oa:[1,0,.08],ua:[1,.04,.28]}},
+aussenl:{cam:[-58,14],hand:'ne',ger:[matte(-1.0,.85),ein1(1)],a:LAGEN({g:undefined,hf:undefined,oa:[.10,.02,-1],ua:[1,-.45,0]}),b:LAGEN({g:undefined,hf:undefined,oa:[.10,.02,-1],ua:[.65,1,0]})},
+innenrot:{hand:'st',cam:[28,10],aus:8,ger:[kabel(.22,1.08,1.0,'links')],a:Q.aussen.b,b:Q.aussen.a},
+aufrudk:wie('aufrud',{ger:[kabel(.60,.14,0,'stange',.25)],cam:[42,6]}),
+pikehoch:{offen:1,cam:[72,8],ger:[kiste(-.62,.40,.24,.3)],a:{...STUETZE,h:[1.06,.18],n:162,k:-6,f:[.09,.565,-.50],g:[.24,.045,.42],hf:[.05,0,1],e:[1,.3,-.4]},b:{...STUETZE,h:[.88,.22],n:158,k:-12,f:[.09,.565,-.50],g:[.24,.045,.42],hf:[.05,0,1],e:[1,.5,-.5]}},
+hspu:{offen:1,cam:[128,6],ger:[wand(.27,1.05)],a:{h:[1.13,.02],n:178,k:-14,f:[.09,1.94,.17],kn:[0,0,-1],am:1,fp:35,g:[.25,.045,-.06],hf:[.1,0,-1],e:[1,.2,-.5]},b:{h:[.89,.02],n:172,k:-14,f:[.09,1.70,.17],kn:[0,0,-1],am:1,fp:35,g:[.25,.045,-.06],hf:[.1,0,-1],e:[1,.4,.2]}},
+scappush:wie('liege',{},{h:[.405,0],n:73},{h:[.445,-.01],n:70,r:12}),
+punch:{ger:[kh,BANK],hand:'ne',cam:[52,16],aus:12,a:{...RUECKEN,oa:[.06,1,0],ua:[0,1,0]},b:{...RUECKEN,r:12,k:0,oa:[.06,1,0],ua:[0,1,0]}},
+wallslide:{offen:1,cam:[122,8],ger:[wand(.40,1.1)],a:{...FEST,n:3,oa:[.20,-.30,1],ua:[.05,1,.12]},b:{...FEST,h:[.89,.03],n:8,k:-6,oa:[.35,.80,.62],ua:[.14,1,.16]}},
+schraegcurl:{ger:[kh,sitz([.54,0],-38,.86)],hand:'un',cam:[52,10],aus:8,a:{...SCHRAEG,n:-38,k:10,oa:[.18,-1,-.02],ua:[.20,-1,.10]},b:{...SCHRAEG,n:-38,k:10,oa:[.18,-1,.02],ua:[.10,1,.75]}},
+szcurl:wie('lhcurl',{ger:[sz]},{oa:[.04,-1,0],ua:[-.12,-1,.22]},{oa:[.04,-1,.14],ua:[-.12,1,.62]}),
+konz:{ger:[ein1(),sitz([.55,-.05],0,0)],hand:'un',cam:[26,12],a:{h:[.55,-.05],n:44,k:-8,f:[.34,.075,.34],kn:[.8,.3,1],L:{oa:[.05,-1,.02],ua:[-.12,-1,.12]},R:{g:[.30,.60,.24],e:[1,.4,-.5]}},b:{h:[.55,-.05],n:44,k:-8,f:[.34,.075,.34],kn:[.8,.3,1],L:{oa:[.05,-1,.02],ua:[-.45,.85,.40]},R:{g:[.30,.60,.24],e:[1,.4,-.5]}}},
+spider:{hand:'un',cam:[62,12],ger:[kh,bpolster],a:{...BRUSTLAGE,oa:[.05,-1,.06],ua:[.04,-1,.16]},b:{...BRUSTLAGE,oa:[.05,-1,.10],ua:[.02,.70,.85]}},
+hammerx:{ger:[kh],hand:'ne',cam:[24,6],aus:8,a:{...FEST,...HAENGT},b:{...FEST,L:{oa:[.10,-1,.16],ua:[-.75,.85,.62]},R:HAENGT}},
+bayes:{cam:[56,8],hand:'un',ger:[kabel(-1.0,.30,0,'links')],a:{...FEST,h:[.88,0],n:4,L:{f:[.1,.075,-.24],oa:[.12,-1,-.62],ua:[.06,-1,-.45]},R:{f:[.1,.075,.26],...HAENGT}},b:{...FEST,h:[.88,0],n:4,L:{f:[.1,.075,-.24],oa:[.12,-1,-.50],ua:[.02,.75,.85]},R:{f:[.1,.075,.26],...HAENGT}}},
+obcurl:wie('lhcurl',{hand:'ob'}),
+zottman:{...wie('curl'),c:{...Q.curl.b,hand:'ob'},d:{...Q.curl.a,ua:[.24,-.15,1],hand:'ob'}},
+unterob:wie('unterarm',{hand:'ob'}),
+unterhr:{ger:[lh],cam:[124,6],aus:8,a:{...FEST,oa:[.12,-1,-.24],ua:[.04,-1,-.10],hf:[0,-1,.10]},b:{...FEST,oa:[.12,-1,-.24],ua:[.04,-1,-.10],hf:[0,-.65,-1]}},
+skullkh:wie('skull',{ger:[kh,BANK],hand:'ne'}),
+trizseil:wie('triz',{hand:'ne',ger:[kabel(.80,1.98,0,'griffe')]},{ua:[-.14,.30,1]},{ua:[.20,-1,.22]}),
+triz1:{cam:[118,8],ger:[kabel(.80,1.98,0,'links')],a:{...FEST,n:8,L:{oa:[.10,-1,.06],ua:[-.12,.30,1]},R:HAENGT},b:{...FEST,n:8,L:{oa:[.10,-1,.06],ua:[-.02,-1,.26]},R:HAENGT}},
+kickback:wie('khr',{},{L:{...Q.khr.a.L,oa:[.08,.22,-1],ua:[.02,-1,.16]}},{L:{...Q.khr.b.L,oa:[.08,.22,-1],ua:[.04,.14,-1]}}),
+rdlkh:wie('rdl',{ger:[kh],cam:[118,10]},{g:[.19,.77,.15]},{g:[.19,.43,.07]}),
+rdl1:{ger:[kh],hand:'ne',cam:[108,8],a:{...FEST,...HAENGT,L:{f:[.08,.075,0]},R:{f:[.1,.16,-.14],fp:30,zh:20}},b:{h:[.89,-.04],n:80,k:-16,oa:[.05,-1,.02],ua:[.02,-1,.02],L:{f:[.06,.075,0]},R:{f:[.08,.86,-.86],kn:[0,-1,0],am:1,fp:10}}},
+presse1:wie('presse',{ger:[Q.presse.ger[0],T=>{const f=T.q.fussL;Q.presse.ger[1]({...T,q:{...T.q,fussR:[-f[0],f[1],f[2]]}})}]},{R:{f:[.20,.075,.48],kn:[.3,1,.4],fp:0}},{R:{f:[.20,.075,.48],kn:[.3,1,.4],fp:0}}),
+sissy:{hand:'st',cam:[62,8],ger:[T=>{T.stab([.42,0,.30],[.42,1.45,.30],.022);T.quader([.42,.02,.30],[.16,.02,.16])}],a:{...FEST,L:{g:[.42,1.05,.30],e:[1,-1,-.3]},R:HAENGT},b:{h:[.66,.06],n:-38,k:20,f:[.12,.15,0],fp:45,zh:45,kn:[.1,0,1],L:{g:[.42,1.05,.30],e:[1,-1,-.3]},R:{oa:[.24,-1,-.02],ua:[.22,-1,.16]}}},
+ausfallr:{ger:[kh],hand:'ne',cam:[58,8],a:{...FEST,...HAENGT},b:{h:[.52,-.40],n:6,kn:[.1,0,1],...HAENGT,L:{f:[.1,.075,0]},R:{f:[.1,.165,-.90],fp:75,zh:75,kn:[0,-1,.5]}}},
+ausfallg:{ger:[kh],hand:'ne',cam:[58,8],a:Q.ausfall.b,b:{...Q.ausfall.b,L:Q.ausfall.b.R,R:Q.ausfall.b.L},c:{...FEST,...HAENGT,L:{f:[.1,.075,0]},R:{f:[.1,.38,-.08],kn:[0,.3,1],am:1}}},
+ausfalls:{ger:[kh],hand:'ne',cam:[14,8],aus:12,a:{...FEST,hx:-.34,L:{f:[-.22,.075,0],g:[-.08,.80,.10],e:[1,0,-1]},R:{f:[.46,.075,0],g:[.60,.80,.10],e:[1,0,-1]}},b:{hx:.24,h:[.52,-.18],n:36,k:-18,L:{f:[.44,.075,0],kn:[.5,.1,1],g:[.62,.36,.10],e:[1,0,-1]},R:{f:[.46,.075,0],kn:[.1,.6,1],g:[-.14,.36,.18],e:[1,0,-1]}}},
+beugerst:{hand:'st',cam:[112,6],ger:[T=>{const a=T.q.fussL,k=T.q.usL,d=T.nrm(T.sub(a,k)),v=T.nrm(T.cross([1,0,0],d)),p=T.add(T.add(a,d,-.05),v,v[2]>0||v[1]>.5?-.09:.09);const p2=T.sub(p,[0,0,0]);T.stab(T.add(p2,[-.09,0,0]),T.add(p2,[.09,0,0]),.045,T.POLSTER);T.stab(T.add(p2,[.09,0,0]),[.28,k[1],k[2]],.018);T.stab([.28,k[1],k[2]],[.28,k[1],.36],.02);T.quader([0,.62,.17],[.20,.09,.035],T.POLSTER,0,.03);T.stab([0,.62,.19],[0,.62,.36],.022);T.beide(s=>{T.quader([.26*s,.56,.38],[.025,.56,.03]);T.stab([.26*s,1.08,.38],[T.hz[s>0?0:1].p[0],1.08,T.hz[0].p[2]],.016,T.STAHL)});T.quader([0,.025,.12],[.30,.025,.30]);griffe(T)}],a:{...FEST,n:6,h:[.95,0],f:[.1,.125,0],g:[.19,1.08,.34],e:[.6,-1,-.3]},b:{...FEST,n:8,h:[.95,0],g:[.19,1.08,.34],e:[.6,-1,-.3],L:{f:[.1,.62,-.34],am:1},R:{f:[.1,.125,0]}}},
+thrust1:{cam:[68,4],ger:[platte([0,.20,-.62],[.42,.20,.17])],a:{h:[.29,.02],n:-62,k:20,f:[.12,.075,.42],kn:[.2,1,.2],oa:[1,.02,-.25],ua:[1,-.05,.05],R:{f:[.1,.45,.80],am:1,kn:[0,1,0],fp:15}},b:{h:[.50,.02],n:-90,k:34,f:[.12,.075,.42],kn:[.2,1,.2],oa:[1,-.05,-.2],ua:[1,-.08,.05],R:{f:[.1,.62,.80],am:1,kn:[0,1,0],fp:15}}},
+bridge1:wie('bridge',{},{R:{f:[.1,.42,.76],kn:[0,1,0],am:1,fp:15}},{R:{f:[.1,.74,.68],kn:[0,1,0],am:1,fp:15}}),
+seitbein:{offen:1,cam:[-58,14],ger:[matte(-1.0,.85)],a:LAGEN({}),b:LAGEN({f:[0,.74,-.66],kn:[1,0,0]})},
+clam:{offen:1,cam:[-52,20],ger:[matte(-.75,.85)],a:LAGEN({f:[-.04,.20,-.48],kn:[1,0,-.4],fk:0,am:1},{f:[.04,.08,-.48],kn:[-1,0,-.4],fk:0,am:1}),b:LAGEN({f:[-.04,.20,-.48],kn:[.45,1,-.3],fk:0,am:1},{f:[.04,.08,-.48],kn:[-1,0,-.4],fk:0,am:1})},
+bandgang:{cam:[18,8],hand:'st',aus:4,ger:[T=>{const l=T.add(T.q.usL,[.07,.05,0]),r=T.add(T.q.usR,[-.07,.05,0]);for(const z of[-.075,.075])for(const y of[-.012,.012])band(T,T.add(l,[0,y,z]),T.add(r,[0,y,z]));for(const p of[l,r])band(T,T.add(p,[0,0,-.075]),T.add(p,[0,0,.075]))}],a:{h:[.77,-.12],n:22,k:-14,f:[.16,.075,0],kn:[.2,0,1],g:[.05,1.08,.34],e:[1,-1,-.2]},b:{h:[.77,-.12],hx:.13,n:22,k:-14,kn:[.2,0,1],L:{f:[.44,.075,0],g:[.18,1.08,.34],e:[1,-1,-.2]},R:{f:[.16,.075,0],g:[-.08,1.08,.34],e:[1,-1,-.2]}}},
+abduktk:{cam:[16,6],hand:'ne',ger:[fusskabel(.16,.14,-1.0)],a:{...FEST,...HAENGT,L:{f:[.05,.10,.14]},R:{f:[.1,.075,-.04]}},b:{...FEST,...HAENGT,hx:-.04,L:{f:[.50,.24,.08],am:1},R:{f:[.1,.075,-.04]}}},
+adduktk:{cam:[16,6],hand:'ne',ger:[fusskabel(.16,.14,1.0)],a:{...FEST,...HAENGT,hx:-.04,L:{f:[.44,.20,.08],am:1},R:{f:[.1,.075,-.04]}},b:{...FEST,...HAENGT,L:{f:[-.20,.13,.20],am:1},R:{f:[.1,.075,-.04]}}},
+kniehebk:{cam:[62,6],hand:'ne',ger:[fusskabel(-1.0,.14)],a:{...FEST,...HAENGT,L:{f:[.12,.12,-.18],fp:20},R:{f:[.1,.075,0]}},b:{...FEST,...HAENGT,L:{f:[.12,.60,.30],kn:[.1,.5,1],fp:-5},R:{f:[.1,.075,0]}}},
+kneiau:{cam:[20,6],hand:'ne',a:{...FEST,...HAENGT},b:{...FEST,...HAENGT,L:{f:[.26,.56,.20],kn:[1,.45,.55],am:1,fp:10}}},
+slraussen:{offen:1,cam:[50,14],ger:[matte(-.95,.95)],a:{...LIEGT,L:{f:[.12,.09,.82],kn:[.8,1,0],am:1,fp:8},R:{f:[.13,.08,.42],kn:[.1,1,0]}},b:{...LIEGT,L:{f:[.16,.50,.74],kn:[.8,1,0],am:1,fp:8},R:{f:[.13,.08,.42],kn:[.1,1,0]}}},
+fersezug:{offen:1,cam:[40,26],ger:[matte(-.95,.95)],a:{...LIEGT,L:{f:[.05,.12,.78],kn:[1,.5,0],am:1,fp:8},R:{f:[.1,.08,.83],kn:[0,1,0],am:1,fp:20}},b:{...LIEGT,L:{f:[-.04,.22,.42],kn:[1,.30,0],am:1,fp:8},R:{f:[.1,.08,.83],kn:[0,1,0],am:1,fp:20}}},
+wadeein:wie('wadest',{},{f:undefined,fp:undefined,zh:undefined,L:{f:[.07,.125,0],fp:-16,zh:-16},R:{f:[.09,.36,-.30],kn:[0,-.2,1],am:1,fp:20}},{f:undefined,fp:undefined,zh:undefined,L:{f:[.07,.235,0],fp:36,zh:36},R:{f:[.09,.45,-.30],kn:[0,-.2,1],am:1,fp:20}}),
+wadem:{cam:[132,8],hand:'ne',ger:[kiste(.10,.09,.12),T=>{const y=T.q.oaL[1]+.10;T.beide(s=>{T.quader([.15*s,y,.01],[.05,.035,.11],T.POLSTER,0,.03);T.stab([.15*s,y+.03,-.05],[.15*s,y+.05,.50],.022);T.stab(T.hz[s>0?0:1].p,[.15*s,y+.04,.20],.014,T.STAHL)});T.stab([-.15,y+.05,.50],[.15,y+.05,.50],.022);T.quader([0,.88,.54],[.05,.88,.04]);T.quader([0,.55,.60],[.13,.40,.05],T.GUMMI);T.quader([0,.025,.30],[.26,.025,.36]);griffe(T)}],a:{...FEST,h:[.965,0],f:[.12,.125,0],fp:-16,zh:-16,g:[.22,1.40,.24],e:[.7,-1,0]},b:{...FEST,h:[1.055,0],f:[.12,.235,0],fp:36,zh:36,g:[.22,1.49,.24],e:[.7,-1,0]}},
+wadepr:wie('presse',{ger:[Q.presse.ger[0],T=>{const w=T.A.fp>-125?.055:-.01,v=f=>[f[0],f[1]+.64*w,f[2]+.77*w];Q.presse.ger[1]({...T,q:{...T.q,fussL:v(T.q.fussL),fussR:v(T.q.fussR)}})}]},{f:[.13,.94,.61],fp:-142,kn:[.15,1,-.6]},{f:[.13,.94,.61],fp:-104,kn:[.15,1,-.6]}),
+wadekn:wie('wadest',{cam:[122,8]},{h:[.86,-.12],n:14,k:-8,f:[.12,.125,0],kn:[.12,0,1]},{h:[.95,-.10],n:14,k:-8,kn:[.12,0,1]}),
+wandwad:{...Q.wandsitz,b:{...Q.wandsitz.a,h:[.535,0],f:[.13,.17,.43],fp:36,zh:36}},
+tibwand:{offen:1,cam:[56,6],ger:[wand(-.16,1.0)],a:{...FEST,h:[.865,0],f:[.12,.075,.28],...HAENGT},b:{...FEST,h:[.865,0],f:[.12,.075,.28],fp:-34,...HAENGT}},
+tibsitz:{offen:1,cam:[56,8],ger:[sitz([.52,0],0,0)],a:{h:[.52,0],n:0,f:[.13,.075,.44],kn:[.1,.4,1],g:[.15,.63,.22],hf:[0,-.12,1],e:[1,0,-1]},b:{h:[.52,0],n:0,f:[.13,.075,.44],fp:-34,kn:[.1,.4,1],g:[.15,.63,.22],hf:[0,-.12,1],e:[1,0,-1]}},
+fersengang:{cam:[58,6],hand:'ne',a:{h:[.875,0],n:2,L:{f:[.08,.085,.26],fp:-32,oa:[.16,-1,-.28],ua:[.10,-1,.05]},R:{f:[.08,.085,-.22],fp:-26,oa:[.14,-1,.22],ua:[.02,-1,.55]}}},
+kniehang:wie('beinheb',{},{},{r:18,frel:[.08,-.20,.36],kn:[0,1,.6]}),
+toesbar:wie('beinheb',{m:{...HANG,h:[1.16,-.10],n:-8,r:12,k:4,frel:[.08,.06,.82],kn:[0,1,0]}},{},{h:[1.34,-.25],n:-16,r:12,k:8,frel:[.09,.72,.33],kn:[0,0,-1],fp:25}),
+crunchball:{offen:1,cam:[62,8],ger:[T=>T.kugel([0,.28,-.10],.28)],a:{h:[.60,.16],n:-104,k:4,f:[.17,.075,.54],kn:[.2,1,.6],rel:1,oa:[1,.42,.12],ua:[-.92,.50,.02]},b:{h:[.60,.16],n:-92,r:40,k:14,f:[.17,.075,.54],kn:[.2,1,.6],rel:1,oa:[1,.42,.12],ua:[-.92,.50,.02]}},
+bicycle:{offen:1,cam:[58,16],ger:[matte(-1.0,.95)],a:{h:[.15,0],n:-86,r:40,ro:-28,k:14,kn:[0,1,-.1],am:1,fp:15,rel:1,oa:[1,.42,.12],ua:[-.92,.50,.02],R:{f:[.10,.42,.38]},L:{f:[.10,.28,.80]}},b:{h:[.15,0],n:-86,r:40,ro:28,k:14,kn:[0,1,-.1],am:1,fp:15,rel:1,oa:[1,.42,.12],ua:[-.92,.50,.02],L:{f:[.10,.42,.38]},R:{f:[.10,.28,.80]}}},
+revcrunch:{offen:1,cam:[62,10],ger:[matte(-1.0,.65)],a:{...LIEGT,f:[.09,.52,.40],kn:[0,1,-.1],am:1,fp:20},b:{...LIEGT,h:[.27,-.06],n:-103,r:10,f:[.09,.66,.06],kn:[0,.5,-1],am:1,fp:20}},
+copen:{cam:[-68,10],hand:'st',ger:[matte(-.60,.75),bankquer(-.84,.42,.35)],a:{h:[.49,0],n:87,ro:-90,k:0,L:{f:[0,.26,-.76],kn:[-1,0,0],fk:1,oa:[0,-1,.02],ua:[-1,0,.12],hq:[0,-1,0]},R:{f:[0,.50,-.80],kn:[1,0,0],fk:1,rel:1,oa:[.22,-1,-.05],ua:[-.12,-1,.10]}}},
+hollowrock:wie('hollow',{},{h:[.17,-.02],n:-100,f:[.06,.52,.74]},{...Q.hollow.a,h:[.15,.02],n:-76,f:[.06,.20,.84]}),
+russian:{cam:[30,12],hand:'ne',ger:[matte(-.6,.75),T=>T.kugel(T.mitte,.10)],a:{h:[.14,0],n:-34,r:16,ro:-34,k:4,f:[.10,.30,.56],kn:[0,1,0],am:1,L:{g:[-.20,.42,.18],e:[.5,-1,0]},R:{g:[.40,.42,.12],e:[1,-1,-.5]}},b:{h:[.14,0],n:-34,r:16,ro:34,k:4,f:[.10,.30,.56],kn:[0,1,0],am:1,R:{g:[-.20,.42,.18],e:[.5,-1,0]},L:{g:[.40,.42,.12],e:[1,-1,-.5]}}},
+holzh:{cam:[16,8],hand:'st',aus:10,ger:[T=>{turm(.15,1.95,-1.0)(T);T.stab(T.hz[0].p,T.hz[1].p,.016,T.STAHL);T.seil(T.hz[1].p,rolleAn(.15,1.95,-1.0))}],a:{...FEST,f:[.24,.075,0],h:[.87,0],ro:-28,L:{g:[-.30,1.62,.34],e:[.5,-1,0]},R:{g:[.42,1.66,.28],e:[1,-1,0]}},b:{h:[.80,-.10],n:20,k:-10,ro:32,f:[.24,.075,0],kn:[.3,0,1],R:{g:[-.28,.76,.40],e:[.5,-.5,0]},L:{g:[.40,.72,.32],e:[1,-.5,-.5]}}},
+koffer:{...Q.farmer,ger:[ein1()],cam:[30,6]},
+vorbsitz:{offen:1,cam:[62,14],ger:[matte(-.6,1.0)],a:{h:[.13,0],n:60,r:20,k:-6,f:[.09,.09,.82],kn:[0,1,0],am:1,aus:0,g:[.13,.18,.74],hf:[0,-.1,1],e:[1,.2,-.4]}},
+taubrueck:{offen:1,cam:[14,24],ger:[matte(-1.0,.65)],a:{h:[.15,0],n:-90,k:12,L:{f:[-.06,.56,.22],kn:[1,.15,.05],am:1,fp:25,g:[.02,.40,.24],hf:[-1,.1,.1],e:[1,.2,-.6]},R:{f:[.09,.50,.46],kn:[0,1,-.25],am:1,fp:10,g:[.20,.40,.24],hf:[-1,.1,.1],e:[1,.2,-.6]}}},
+wadedso:{offen:1,cam:[112,6],ger:[wand(.62,.95,.5)],a:{h:[.74,-.02],n:12,k:-8,g:[.18,1.22,.56],hf:[0,1,0],e:[.7,-1,0],L:{f:[.1,.075,.30]},R:{f:[.1,.075,-.24]}}},
+slams:{...Q.slam,b:{h:[.60,-.26],n:54,k:-12,ro:22,f:[.20,.075,0],kn:[.35,0,1],L:{g:[.44,.24,.16],hf:[-.2,-1,.2],e:[1,.2,-.5]},R:{g:[-.20,.24,.20],hf:[.2,-1,.2],e:[1,.2,-.5]}}},
+rotwurf:{offen:1,cam:[14,8],aus:8,ger:[T=>T.kugel(T.mitte,.125),T=>T.quader([1.15,.85,.12],[.02,.85,.45],T.HELL)],a:{h:[.78,-.10],n:18,k:-6,ro:-40,f:[.26,.075,0],kn:[.35,0,1],L:{g:[-.18,.92,.24],hf:[-.4,-.2,1],e:[.6,-.6,-.4]},R:{g:[.44,.92,.12],hf:[.2,-.2,1],e:[1,-.2,-1]}},b:{h:[.85,0],hx:.05,n:6,ro:40,f:[.26,.075,0],kn:[.3,0,1],L:{g:[.60,1.20,.12],hf:[1,.1,.2],e:[.5,-1,-.4]},R:{g:[-.52,1.20,.36],hf:[-1,.1,.0],e:[.5,-1,.5]}}},
+wickler:{cam:[48,8],aus:8,a:{...FEST,oa:[.05,-.05,1],ua:[-.14,.06,1],ger:[T=>wick(T,.42)]},b:{...FEST,oa:[.05,-.05,1],ua:[-.14,.06,1],ger:[T=>wick(T,1.08)]}},
+scottm:{ger:[sitz([.54,-.05],0,0,.16),pult,T=>{griffe(T,.05);const e=T.lerp(T.q.uaL,T.q.uaR,.5);T.hz.forEach((h,i)=>{const s=i?-1:1,o=[.36*s,h.p[1],h.p[2]],d=[.36*s,e[1],e[2]];T.stab(h.p,o,.016,T.STAHL);T.stab(o,d,.02);T.stab(d,[.36*s,.05,e[2]+.06],.024)});T.stab([-.36,.05,e[2]+.06],[.36,.05,e[2]+.06],.024)}],hand:'un',cam:[52,10],a:{...POLSTERARM,ua:[0,-.45,.9]},b:{...POLSTERARM,ua:[0,1,.42]}}});
+function wick(T,y){const m=T.mitte;T.stab(T.add(m,[-.20,0,0]),T.add(m,[.20,0,0]),.02,T.STAHL);T.seil(m,[m[0],y,m[2]]);T.scheibe([m[0],y-.03,m[2]],[0,1,0],.10)}
 function maschineKnie(T,seite){T.beide(s=>{const k=T.q[s>0?'usL':'usR'],o=T.q[s>0?'osL':'osR'],d=T.nrm(T.sub(k,o)),n=T.nrm(T.cross([0,1,0],d)),v=T.mul(n,(n[0]*s>0?1:-1)*seite),p=T.add(T.add(k,d,-.05),v,.095);T.stab(T.add(p,d,-.10),T.add(p,d,.08),.045,T.POLSTER);const u=[p[0],.30,p[2]];T.stab(p,u,.02);T.stab(u,[.10*s,.30,.0],.022)})}
 /* ---------- Ablauf: welche Haltungen die App in welcher Reihenfolge zeigt ----------
    a, b und c, d stehen oben oder hier, m ist die Mitte. Eine Haltung darf mehrfach vorkommen, etwa am Ende wieder der Start.
@@ -211,6 +321,13 @@ P.box.c={h:[1.18,.20],n:26,k:-10,f:[.13,.60,.28],kn:[.2,.2,1],fp:22,oa:[.12,.45,
 P.box.d={h:[1.38,.80],n:0,f:[.14,.575,.80],kn:[.2,0,1],oa:[.12,-1,.05],ua:[.06,-1,.15]};
 P.weit.c={h:[.56,1.02],n:40,k:-20,f:[.14,.075,1.22],kn:[.25,0,1],oa:[.12,-.30,1],ua:[-.05,-.10,1]};
 P.vert.c={h:[.68,-.18],n:34,k:-16,f:[.14,.075,-.02],kn:[.25,0,1],oa:[.14,-.45,1],ua:[-.05,-.10,1]};
+P.cleanh={...P.clean,a:{h:[.82,-.18],n:40,k:-20,f:[.13,.075,0],kn:[.2,0,1],g:[.27,.56,.06],e:[1,0,-1]}};delete P.cleanh.c;
+P.jerk={...P.pushp,b:{h:[.76,-.07],n:4,f:[.18,.075,0],kn:[.35,0,1],g:[.32,1.86,-.02],e:[1,-.2,.3]},d:P.pushp.b};
+const einarm=x=>{const{g,e,...r}=x;return{...r,L:{g:[.0,g[1],g[2]],e},R:{oa:[.50,-1,-.25],ua:[.30,-1,.10]}}};
+P.swing1={...P.swing,ger:[eine(kettle())],a:einarm(P.swing.a),m:einarm(P.swing.m),b:einarm(P.swing.b)};
+P.swingus={...P.swing,c:P.swing.b,b:{...FEST,f:[.22,.075,0],n:-3,g:[.045,1.98,.04],e:[1,-.2,.3]}};
+P.box1={...P.box,a:{...P.box.a,h:[.68,-.18],L:{f:[.06,.075,-.02]},R:{f:[.1,.34,-.38],kn:[0,-.3,1],am:1,fp:15}}};
+P.boxsitz={...P.box,ger:[kiste(.80,.50),bankquer(-.34,.42,.3)],a:{h:[.52,-.32],n:26,k:-14,f:[.14,.075,.04],kn:[.2,0,1],oa:[.20,-.6,-.7],ua:[.12,-.8,-.3]}};
 zeig('bank schraeg khbank khschraeg engbank liege liegegr pike dip knie front goblet hack presse ausfall bss pistol cossack rdl','Start|Ablassen|Unten|Wieder hoch','amba');
 zeig('jeff','Start|Abrollen|Unten|Aufrollen','amba');zeig('nordic','Start|Ablassen|Unten|Zurück','amba');zeig('abwheel','Start|Ausrollen|Weit vorn|Zurückrollen','amba');
 zeig('klimm chin klimmband invrow','Hängen|Hochziehen|Oben|Ablassen','amba');
@@ -219,5 +336,10 @@ zeig('press khpress','Start|Drücken|Oben|Ablassen','amba');zeig('situp','Start|
 zeig('ruderg','Vorn|Beine drücken|Hinten|Vorrollen','amba');
 zeig('clean','Start|Ziehen|Strecken|Auffangen','acdb');zeig('pushp','Start|Einknicken|Hochdrücken|Ablassen','cabc');zeig('swing','Hinten|Hüfte strecken|Oben|Zurück','amba');
 zeig('slam','Über Kopf|Schleudern|Boden','amb');zeig('box','Absprung|Flug|Landen|Aufrichten','acbd');zeig('weit vert','Absprung|Flug|Landen','abc');zeig('ytw','Y|T|W','abc');
+zeig('negbank liegehoch liegefuss liegeeng liegering dipring dipbank pikehoch hspu goodm rdlkh rdl1 presse1 sissy ausfallr ausfalls','Start|Ablassen|Unten|Wieder hoch','amba');
+zeig('klimmneu ruderring','Hängen|Hochziehen|Oben|Ablassen','amba');zeig('thrust1 bridge1 kniehang toesbar','Start|Anheben|Oben|Ablassen','amba');zeig('presssitz khpressst arnold','Start|Drücken|Oben|Ablassen','amba');
+zeig('ausfallg','Links|Durchziehen|Rechts','acb');zeig('zottman','Start|Oben|Drehen|Ablassen','abcd');zeig('bicycle russian','Rechts|Links','ab');zeig('hollowrock','Hinten|Vorn','ab');
+zeig('cleanh','Start|Strecken|Auffangen','adb');zeig('jerk','Start|Einknicken|Auffangen|Stehen','cabd');zeig('swing1','Hinten|Hüfte strecken|Oben|Zurück','amba');zeig('swingus','Hinten|Hüfte strecken|Schulterhöhe|Über Kopf','amcb');
+zeig('boxsitz','Sitzen|Flug|Landen|Aufrichten','acbd');zeig('box1','Absprung|Flug|Landen|Aufrichten','acbd');zeig('slams','Über Kopf|Boden','ab');zeig('rotwurf','Ausholen|Werfen','ab');
 for(const p of Object.values(P))p.zeig??=p.b?[['a','Start'],['b','Ende']]:[['a','']];
 })();
