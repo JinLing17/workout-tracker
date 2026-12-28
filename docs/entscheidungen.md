@@ -173,7 +173,7 @@ Beschlossen und **umgesetzt** am 28.12.2026 (Branch `ablaufbilder`), im Browser 
 
 ## Einstellungen und Sprache
 
-Beschlossen und **umgesetzt** am 28.12.2026 (Branch `einstellungen`).
+Beschlossen und **umgesetzt** am 28.12.2026 (Branch `einstellungen`), im Browser und im Emulator geprüft, noch nicht auf einem echten Handy.
 
 - Reglersymbol oben rechts auf allen drei Hauptseiten öffnet die Einstellungen: Sprache, Aussehen (wie das Handy, hell, dunkel), Standardpause, Glocke, Impulse, Bildschirm anlassen, Daten (Export, leer anfangen, Beispieldaten), Import aus Strong, Quellen der Figur. Der Reiter "Körper & Daten" im Verlauf heißt dafür nur noch "Körper"
 - Sprachen: Deutsch (Standard, damit sich für niemanden ungefragt etwas ändert), Englisch oder wie das Handy. Andere Handysprachen als Deutsch ergeben dann Englisch
@@ -181,3 +181,4 @@ Beschlossen und **umgesetzt** am 28.12.2026 (Branch `einstellungen`).
 - Gespeichert wird immer dasselbe, unabhängig von der Sprache (Kennungen, deutsche Gruppennamen). Die Suche findet auf Englisch auch die deutschen Übungsnamen. Zahlen auf Englisch mit Punkt, Gewichte bleiben in kg
 - Die Benachrichtigungen der Pause folgen der Sprache der App. Ohne Glocke kommt die Benachrichtigung am Ende lautlos
 - "Leer anfangen" und "Beispieldaten laden" behalten die Einstellungen
+- Die Streifen hinter Status- und Navigationsleiste übernehmen die Farbe der Seite (`AppearancePlugin`), sonst wären die Symbole unsichtbar, wenn App und Handy verschieden hell sind

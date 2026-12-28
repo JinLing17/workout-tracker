@@ -367,8 +367,9 @@ let ein={...SET0};try{Object.assign(ein,JSON.parse(localStorage.getItem('wt-prot
 const EN=(ein.lang=='auto'?(navigator.language||'de').slice(0,2)!='de':ein.lang=='en')&&window.EN||null,LOC=EN?'en-GB':'de-DE',DZ=EN?'.':',';
 document.documentElement.lang=EN?'en':'de';
 if(EN){EX.forEach(e=>{const x=EN.ex[e.id];if(x)Object.assign(e,{al:(e.al||'')+' '+e.n,n:x.n,tips:x.tips,v:x.v})});for(const k in ST)ST[k]=EN.t(ST[k])}
-function thema(){const r=document.documentElement;if(ein.theme=='auto')delete r.dataset.theme;else r.dataset.theme=ein.theme;window.Capacitor?.Plugins?.SystemBars?.setStyle({style:{auto:'DEFAULT',light:'LIGHT',dark:'DARK'}[ein.theme]}).catch(()=>{})}
-thema();
+function thema(){const r=document.documentElement;if(ein.theme=='auto')delete r.dataset.theme;else r.dataset.theme=ein.theme;window.Capacitor?.Plugins?.SystemBars?.setStyle({style:{auto:'DEFAULT',light:'LIGHT',dark:'DARK'}[ein.theme]}).catch(()=>{});
+ const[red,green,blue]=getComputedStyle(document.body).backgroundColor.match(/\d+/g).map(Number);window.Capacitor?.isNativePlatform?.()&&window.Capacitor.Plugins.Appearance?.background({red,green,blue}).catch(()=>{})}
+thema();matchMedia('(prefers-color-scheme:dark)').addEventListener('change',thema);
 /* ---------- Helfer ---------- */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
