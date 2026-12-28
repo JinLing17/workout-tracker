@@ -21,7 +21,7 @@ from lesen import KNOCHEN
 BILD, FEIN, DUNKEL = 2048, .42, .22  # Kantenlänge der Bilder, wie stark Fasern und Furchen durch die Haut scheinen
 KOPF = 1.06  # Größe des Kopfs gegenüber der Vorlage
 start = time.time(); sag = lambda *a: print(f'{time.time() - start:5.1f}s', *a, flush=True)
-D = np.load(Path(__file__).parent / 'z-anatomy' / 'figur.npz'); mp, mf, mi = D['mp'].astype(float), D['mf'], D['mi']; spiegel = np.array([-1, 1, 1])
+D = np.load(Path(__file__).parent / 'z-anatomy' / 'figur.npz'); mp, mf, mi = haut.hals(D['mp'].astype(float)), D['mf'], D['mi']; spiegel = np.array([-1, 1, 1])
 ME = np.concatenate([mp, mp * spiegel]); MF = np.concatenate([mf, mf[:, ::-1] + len(mp)]); MI = np.concatenate([mi, mi]); w = haut.geschlossen(ME[MF].mean(1)) < .9; MF_, MI_ = MF[w], MI[w]
 tausch = np.array([KNOCHEN.index(k[:-1] + {'L': 'R', 'R': 'L'}[k[-1]]) if k[-1] in 'LR' else i for i, k in enumerate(KNOCHEN)])
 
@@ -53,10 +53,10 @@ def dicht():
         teile.append(('hand' + s, p, k.reshape(-1, 3), na[u] @ R.T, W[u], None)); gel['quer' + s] = R @ q0
     u, k = np.unique(D['ff'], return_inverse=True); p, F = D['fp'][u].astype(float), k.reshape(-1, 3); fw = np.zeros((len(p), len(KNOCHEN))); fw[np.arange(len(p)), [KNOCHEN.index('fussL' if x > 0 else 'fussR') for x in p[:, 0]]] = 1; teile.append(('fuss', p, F, haut.normalen(p, F), fw, None))
     koerper = [(haut.raender(p, haut.geschlossen(p), .10), F[haut.geschlossen(p)[F].min(1) > .02]) for _, p, F, *_ in teile]
-    v, f = haut.ziehhaut((ME, MF), (D['kp'].astype(float), D['kf']), koerper); sag('Haut gezogen', len(f))
+    v, f = haut.ziehhaut((ME, MF), (haut.hals(D['kp'].astype(float)), D['kf']), koerper); sag('Haut gezogen', len(f))
     zk = [haut.geschlossen(p) > .02 for _, p, *_ in teile]; QP, QN = (np.concatenate([t[i][z] for t, z in zip(teile, zk)]) for i in (1, 3)); v, f = haut.anschmiegen(v, f, haut.geschlossen(v), QP, QN)
     u, k = np.unique(f, return_inverse=True); v, f = v[u], k.reshape(-1, 3)
-    # Form: genau auf die Muskeln legen, schmale Spalten überbrücken, Hals beruhigen, Hose als eigener Stoff
+    # Form: genau auf die Muskeln legen, schmale Spalten überbrücken, Hals beruhigen, Schritt glatt
     EN = haut.normalen(ME, MF_); z0 = haut.geschlossen(v); N = haut.normalen(v, f); G = haut.mitteln(f, len(v))
     for _ in range(4): N = einh(N + G @ N)
     t, _, _ = haut.durchschauen(v, N, (ME, MF_), EN); ok = np.isfinite(t) & (np.abs(t) < .011); g = ok * 1.; t = np.where(ok, t, 0)
@@ -72,11 +72,8 @@ def dicht():
     rz = (glocke(z0 * (1 - z0) * 5))[:, None]
     for _ in range(25): v = v + rz * .6 * (G @ v - v)
     v = haut.anschmiegen(v, f, haut.geschlossen(v), QP, QN)[0]
-    ho = (haut.hose(v) > 0) * 1.; b = v.copy(); sch = (glocke((.075 - np.abs(v[:, 0])) / .03) * glocke((.895 - v[:, 1]) / .03) * glocke((v[:, 1] - .755) / .03))[:, None]
-    for _ in range(350): b = b + .7 * sch * (G @ b - b)  # Schritt: glatter Stoff
-    for _ in range(60): b = b + .6 * ho[:, None] * (G @ b - b)
-    bn = haut.normalen(b, f)
-    v = np.where(ho[:, None] > 0, b + bn * (.0045 * np.clip(haut.hose(v) / .003, 0, 1))[:, None], v)
+    sch = haut.schritt(v)[:, None]
+    for _ in range(350): v = v + .7 * sch * (G @ v - v)
     # Gewichte: von der entsprechenden Stelle des MakeHuman-Körpers, dann über die Haut geglättet
     li = (h.v[:, 0] > -.001) & (h.gilt > .3); flagge = lambda x, y, a: a * .12 * glocke((1.36 - y) / .05); QO = np.concatenate([h.ORT[li, :3], teile[0][1], teile[1][1], teile[3][1]]); QW = np.concatenate([W[li], *(teile[i][4] for i in (0, 1, 3))]); QA = np.concatenate([h.ORT[li, 6], np.zeros(len(teile[0][1])), np.ones(len(teile[1][1])), np.zeros(len(teile[3][1]))])
     o = QO[:, 0] > -.001; baum = cKDTree(np.concatenate([QO, flagge(*QO.T[:2], QA)[:, None]], 1)[o]); QW = QW[o]; a = np.abs(v[:, 0]); arm = glocke((a - np.interp(v[:, 1], [.70, 1.06, 1.25, 1.33], [.198, .168, .158, .150])) / .006 + .5)
@@ -100,14 +97,14 @@ def dicht():
     for _ in range(3): Ng = einh(Ng + G @ Ng)
     t, w, nm = haut.durchschauen(p, Ng, (ME, MF_), EN); tiefe = np.where(np.isfinite(t) & (t > -.007), t, 0); gm = tiefe.copy()
     for _ in range(14): gm = G @ gm
-    hf = np.clip(haut.hose(p) / .012, -1, 1); hs = hf > 0; a = np.abs(p[:, 0]); achsel = glocke((a - .125) / .02) * glocke((.215 - a) / .02) * glocke((p[:, 1] - 1.12) / .05) * glocke((1.34 - p[:, 1]) / .03) * glocke((np.abs(N[:, 0]) - .45) / .3); wz = (1 - .75 * achsel) * (1 - z0) * (1 - .8 * haut.ruhe(p)) * ~hs; furche = np.clip((gm - tiefe - .0004) / .0032, 0, 1); furche = (.5 * furche + .5 * (G @ furche)) * wz; m = np.where((w >= 0) & (t > np.where(hs, -.02, -.006)), MI_[np.maximum(w, 0)], -2)
+    sch = haut.schritt(p); a = np.abs(p[:, 0]); achsel = glocke((a - .125) / .02) * glocke((.215 - a) / .02) * glocke((p[:, 1] - 1.12) / .05) * glocke((1.34 - p[:, 1]) / .03) * glocke((np.abs(N[:, 0]) - .45) / .3); wz = (1 - .75 * achsel) * (1 - z0) * (1 - .8 * haut.ruhe(p)) * (1 - sch); furche = np.clip((gm - tiefe - .0004) / .0032, 0, 1); furche = (.5 * furche + .5 * (G @ furche)) * wz; m = np.where((w >= 0) & (t > np.where(sch > .1, -.02, -.006)), MI_[np.maximum(w, 0)], -2)
     Q = p * [1, 1, 1]; Q[:, 0] = np.abs(Q[:, 0]); code = np.where(m == -2, 99, anatomie.farbe(np.where(m < 0, -1, m), Q)[0]); code = bauchmuskeln(code, Q); nz = einh(N * (1 - FEIN * wz)[:, None] + nm * (FEIN * wz)[:, None]) - N; sag('Zeichnung', len(p))
     # Jeder Punkt bekommt den Muskel, der ringsum überwiegt: glatte Grenzen statt Fransen
     da = np.flatnonzero(code != 99); d, k = cKDTree(p[da]).query(p, 90, workers=-1); g = np.exp(-(d / .0075) ** 2) + 1e-9; best = np.zeros(len(p)); neu = np.full(len(p), 63)
     for c in np.unique(code[da]): s = (g * (code[da][k] == c)).sum(1); w = s > best; best[w] = s[w]; neu[w] = c
     grob_ = da[::7]; q = np.flatnonzero(achsel > .3); d2, k = cKDTree(p[grob_]).query(p[q], 140, workers=-1); g = np.exp(-(d2 / .016) ** 2) + 1e-9; best = np.zeros(len(q))
     for c in np.unique(code[grob_]): s = (g * (code[grob_][k] == c)).sum(1); w = s > best; best[w] = s[w]; neu[q[w]] = c
-    neu[(d[:, 0] > .02) | (z0 > .5)] = 63; hoch = [(p, F, nz, furche, neu, np.full(len(p), .95), hf)]; sag('Muskelgrenzen')
+    neu[(d[:, 0] > .02) | (z0 > .5)] = 63; neu[(a < .03) & (p[:, 2] < -.05) & (p[:, 1] > .845) & (p[:, 1] < .890 + 1.4 * a)] = MUSKELN.index('gm'); hoch = [(p, F, nz, furche, neu, np.full(len(p), .95))]; sag('Muskelgrenzen')
     for name, p, F, n, w, roh in teile:
         z = haut.geschlossen(p); F = F[z[F].min(1) > .90]; grob.append((p, F, w)); X = np.concatenate([p, n, roh if roh is not None else np.zeros((len(p), 4))], 1)
         for _ in range(2 if name == 'kopf' else 1): X, F = haut.verfeinern(X, F)
@@ -115,7 +112,7 @@ def dicht():
         if name == 'kopf':
             x, y, zt = np.abs(X[:, 6]), X[:, 7], X[:, 8]; H, B = h.HAAR, h.BRAUE; k = np.clip((y - np.interp(zt, *H) + .10 * np.clip(x - .035, 0, 1) * (zt > .08)) / np.where(zt > .08, .012, .045) + .5, 0, 1) * (y > .78); ton = ton * (1 - k) + .17 * k
             ton *= 1 - .65 * np.exp(-(((x - B[0]) / .017) ** 4 + ((y - B[1] + 9 * (x - B[0]) ** 2) / .0036) ** 2)) * (zt > .08); a = h.v[h.ist_auge & (h.v[:, 0] > 0)].mean(0); r = np.hypot(x - a[0], y - a[1]); ton = np.where(X[:, 9] > .99, np.where(r < .0026, .06, np.where(r < .0062, .32, .95)), ton)
-        n = einh(X[:, 3:6]); hoch.append((X[:, :3], F, n - haut.normalen(X[:, :3], F), np.zeros(len(X)), np.full(len(X), 63), ton, np.full(len(X), -1.)))
+        n = einh(X[:, 3:6]); hoch.append((X[:, :3], F, n - haut.normalen(X[:, :3], F), np.zeros(len(X)), np.full(len(X), 63), ton))
     kn_y = lambda y: .905 + (y - kn['upperleg01.L'][0][1]) * 1.042
     gel |= dict(becken=[0, .905, -.015], bauch=[0, kn_y(kn['spine04'][0][1]), -.030], brust=[0, kn_y(kn['spine03'][1][1]), -.040], hals=kopf_(kn['neck01'][0]), kopf=kopf_(kn['head'][0]), scheitel=kopf_(kn['head'][1]))
     for s, m in (('L', 1), ('R', -1)): gel |= {k + s: np.array(q) * [m, 1, 1] for k, q in dict(schulter=(.022, 1.405, -.005), oa=M['schulter'], ua=M['ellbogen'], hand=M['hand'], os=M['huefte'], us=M['knie'], fuss=M['fuss'], zehen=(.085, .02, .085)).items()}
@@ -140,7 +137,7 @@ for (p, F, w), ziel in zip(grob, (68000, 15000, 5000, 5000, 7000)):
 teil = np.repeat(np.arange(len(P)), [len(p) for p in P]); P, N, W, F = (np.concatenate(q) for q in (P, N, W, FF)); sag('Dreiecke', len(F), 'Punkte', len(P))
 ao = sichtbar(P, F, (P[:0], F[:0]), n=80, tief=.05)[1]; HP, HN, HX = [], [], []
 ao = np.where(P[:, 1] < .16, np.maximum(ao, .8), ao)  # Ferse: Haut und Fuß liegen übereinander und würden sich beschatten
-for p, f, nz, fu, co, ton, hs in hoch: u = np.unique(f); q, n = buff(p, f); HP.append(q[u]); HN.append(einh(n + nz)[u]); HX.append(np.stack([fu, co, ton, hs], 1)[u])
+for p, f, nz, fu, co, ton in hoch: u = np.unique(f); q, n = buff(p, f); HP.append(q[u]); HN.append(einh(n + nz)[u]); HX.append(np.stack([fu, co, ton], 1)[u])
 ht = np.repeat(np.arange(len(HP)), [len(p) for p in HP]); HP, HN, HX = (np.concatenate(q) for q in (HP, HN, HX))
 # Naht: im Übergang zu Kopf, Faust und Fuß dieselbe Beleuchtung auf beiden Seiten
 k = cKDTree(P).query(P, 24, workers=-1)[1]; naht = (teil[k] != teil[:, None]).any(1); ao = np.where(naht, np.maximum(ao, np.sort(ao[k], 1)[:, 16]), ao)
@@ -197,7 +194,7 @@ nah = tuple(ndimage.distance_transform_edt(~da, return_distances=False, return_i
 def bild(w, art, **kw): z = np.zeros((BILD, BILD, w.shape[1]), np.uint8); z[da] = np.round(np.clip(w, 0, 1) * 255); z = z[nah]; b = io.BytesIO(); Image.fromarray(z if z.shape[2] == 3 else z[..., 0]).save(b, art, **kw); return b.getvalue()
 
 
-b_n = bild(bn * .5 + .5, 'JPEG', quality=86, subsampling=0); b_f = bild(np.stack([1 - DUNKEL * bx[:, 0], ta, bx[:, 2]], 1), 'JPEG', quality=84, subsampling=0); b_m = bild(((code + 64 * (bx[:, 3] > 0)) / 255)[:, None], 'WEBP', lossless=True, method=4)
+b_n = bild(bn * .5 + .5, 'JPEG', quality=86, subsampling=0); b_f = bild(np.stack([1 - DUNKEL * bx[:, 0], ta, bx[:, 2]], 1), 'JPEG', quality=84, subsampling=0); b_m = bild((code / 255)[:, None], 'WEBP', lossless=True, method=4)
 
 # ---------- Punkte an den Schnittkanten verdoppeln und ablegen ----------
 eck = np.concatenate([F.reshape(-1, 1), np.repeat(st, 3)[:, None]], 1); _, i, k = np.unique(eck, axis=0, return_index=True, return_inverse=True); u = F.reshape(-1)[i]; I = k.reshape(-1, 3); I = I[np.argsort(I.min(1), kind='stable')]; assert len(u) < 65536, len(u)

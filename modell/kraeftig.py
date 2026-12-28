@@ -10,6 +10,7 @@ GLIEDER = [
     ((.092, .905, -.015), (.084, .455, -.018), .130, [(-.10, .0), (.10, .08), (.40, .18), (.70, .18), (.93, .03), (1., 0)]),  # Oberschenkel
     ((.084, .455, -.030), (.074, .075, -.052), .085, [(.0, .0), (.12, .10), (.30, .34), (.50, .20), (.75, .0)]),  # Unterschenkel
 ]
+SCHMAL = .08
 # Kuppen: Mitte, Reichweite je Achse, Verschiebung nach außen
 KUPPEN = [
     ((.095, 1.300, .090), (.095, .075, .10), (.008, .0, .034)),  # Brust
@@ -35,4 +36,5 @@ def kraeftig(P, staerke=1.):
     for c, w, v in KUPPEN: e = np.exp(-(((Q - np.array(c)) / np.array(w)) ** 2).sum(1)); D += e[:, None] * np.array(v) * np.stack([mitte, np.ones_like(mitte), np.ones_like(mitte)], 1)
     # Breitere Schultern: Arm samt Hand als Ganzes nach außen, Taille etwas breiter
     y = Q[:, 1]; innen = np.interp(y, [1.06, 1.32], [.158, .045]); D[:, 0] += .004 * glocke((Q[:, 0] - innen) / np.interp(y, [1.06, 1.32], [.030, .14])) * glocke((y - .66) / .06 + (Q[:, 0] - .19) / .03) * glocke((1.56 - y) / .08); D[:, 0] += .11 * Q[:, 0] * np.exp(-((y - 1.06) / .10) ** 2) * (1 - glocke((Q[:, 0] - .16) / .03))
-    Q = Q + D * staerke; Q[:, 0] *= s[:, 0]; return Q
+    # Insgesamt schmaler, der Kopf behält seine Breite
+    Q = Q + D * staerke; Q[:, 0] *= 1 - SCHMAL * glocke((1.46 - y) / .09); Q[:, 0] *= s[:, 0]; return Q

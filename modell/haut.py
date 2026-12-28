@@ -21,7 +21,7 @@ def normalen(P, F):
 def geschlossen(P):
     """1 = Haut wie im Modell (Kopf, Hände, Füße), 0 = Muskeln liegen frei"""
     x, y, z = np.abs(P[:, 0]), P[:, 1], P[:, 2]; hals = np.interp(z, [-.06, .0, .06], [1.500, 1.468, 1.455])
-    return np.maximum.reduce([glocke((y - hals) / .035) * np.maximum(glocke((.092 - x) / .02), y > 1.53), glocke((.885 - y) / .045) * (x > .195), glocke((.135 - y) / .05)])
+    return np.maximum.reduce([glocke((y - hals + .035) / .070) * np.maximum(glocke((.092 - x) / .02), y > 1.53), glocke((.885 - y) / .045) * (x > .195), glocke((.135 - y) / .05)])
 
 
 def ruhe(P):
@@ -29,9 +29,14 @@ def ruhe(P):
     return glocke((P[:, 1] - 1.39) / .04) * glocke((.125 - np.abs(P[:, 0])) / .03)
 
 
-def hose(P):
-    """Abstand zum Saum in Metern, innen positiv"""
-    x, y = np.abs(P[:, 0]), P[:, 1]; return np.minimum(np.minimum(y - .70, 1.005 + .10 * x - y), np.interp(y, [.70, 1.06], [.198, .168]) - x)
+def hals(P):
+    """Der Hals des Muskelmodells ist schmaler als der des Kopfs: auf dessen Breite bringen, sonst steht der Kopf wie auf einem Kragen"""
+    x, y = np.abs(P[:, 0]), P[:, 1]; Q = P.copy(); w = glocke((y - 1.385) / .085) * glocke((.115 - x) / .055); Q[:, 0] *= 1 + .30 * w; Q[:, 2] = -.022 + (P[:, 2] + .022) * (1 + .10 * w); return Q
+
+
+def schritt(P):
+    """Schritt: bleibt glatt wie bei einer Puppe"""
+    x, y = np.abs(P[:, 0]), P[:, 1]; return np.maximum(glocke((.075 - x) / .03) * glocke((.895 - y) / .03) * glocke((y - .755) / .03), glocke((.045 - x) / .03) * glocke((.975 - y) / .04) * glocke((y - .84) / .03) * (P[:, 2] < -.03))  # vorn, dahinter das Steißbein
 
 
 def raster(P, F):
