@@ -4,7 +4,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const app = join(dirname(fileURLToPath(import.meta.url)), '..');
-const www = join(app, 'www');
+const www = join(app, process.argv[2] == 'web' ? 'web' : 'www'); // web: Grundlage für web-app.mjs
 const html = readFileSync(join(app, '..', 'prototype', 'index.html'), 'utf8');
 const online = /<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com[^>]*>/;
 if (!online.test(html)) throw new Error('Schrift-Link im Prototyp nicht gefunden');
@@ -17,4 +17,4 @@ copyFileSync(join(app, '..', 'prototype', 'en.js'), join(www, 'en.js'));
 cpSync(join(app, '..', 'prototype', 'bilder'), join(www, 'bilder'), { recursive: true });
 writeFileSync(join(www, 'index.html'), html.replace(online,
   '<style>@font-face{font-family:"Hanken Grotesk";src:url(hanken.woff2) format("woff2");font-weight:100 900}</style>'));
-console.log('www aktualisiert');
+console.log(www + ' aktualisiert');

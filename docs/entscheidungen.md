@@ -9,8 +9,8 @@ Stand: 27.12.2026, aus dem gemeinsamen Durchgang. Hintergrund: [recherche.md](re
 | Trainingsarten | Kraft, Muskelaufbau, Mobilität, Athletik; Cardio weniger wichtig, aber dabei |
 | Orte | spielt keine Rolle. Es werden nur Workouts getrackt, der Unterschied liegt in den gewählten Übungen |
 | Nutzer | ich und Freunde, jeder für sich |
-| Plattform | Android nativ. iOS vorerst draußen |
-| Pausen-Alarm | muss auch bei gesperrtem Handy kommen |
+| Plattform | Android nativ. iPhone als Web-App über den Browser (28.12.2026, siehe unten), keine native iOS-App |
+| Pausen-Alarm | muss auch bei gesperrtem Handy kommen. Ausnahme Web-App: nur bei offener App |
 | Daten | lokal auf dem Gerät, kein Konto, kein eigener Server, Export als Datei, dazu die verschlüsselte Android-Sicherung (siehe unten) |
 
 ## Tracking
@@ -216,3 +216,15 @@ Beschlossen und **umgesetzt** am 28.12.2026, im Emulator (Android 16) geprüft: 
 - Android legt die Daten automatisch im Google-Konto des Nutzers ab, etwa einmal pro Nacht, wenn die Sicherung am Handy eingeschaltet ist. Einen eigenen Server gibt es weiterhin nicht, der Export bleibt
 - Nur verschlüsselt: Ohne Displaysperre und unter Android 8 wird nichts hochgeladen
 - Gesichert wird nur der Speicher der Oberfläche (`backup_rules.xml`). Ob schon nach der Erlaubnis für Benachrichtigungen gefragt wurde, merkt sich Android je Gerät, nach einer Wiederherstellung fragt die App also neu
+
+## Web-App für das iPhone
+
+Beschlossen und **umgesetzt** am 28.12.2026 (Branch `iphone-web`). Geprüft in Edge mit iPhone-Kennung, auch ohne Server. Veröffentlicht bei Cloudflare (Workers, nur Dateien): Ordner `app/web` im Projekt über "New deployment" hochladen. Cloudflare leitet `/index.html` auf `/` um, deshalb verpackt `sw.js` umgeleitete Antworten neu, sonst scheitert das zweite Öffnen. Dort zweites Öffnen und Start ohne Netz in Edge geprüft. **Nicht geprüft: echtes iPhone und Safari.** Die Adresse nicht wechseln, die Einträge hängen daran.
+
+- Bauen: in `app/` `npm run web`, Ergebnis in `app/web/` (nicht im Git). Grundlage bleibt `prototype/index.html`; `web-app.mjs` ergänzt Manifest, Symbole und den Service Worker aus `sw.js`. Die Android-App enthält davon nichts
+- Ohne Netz: Oberfläche sofort, die Bilder (rund 17 MB) lädt der erste Start im Hintergrund nach. Muss vollständig offline gehen (Vorgabe): Die Startseite zeigt den Stand in Prozent, bis alles da ist, danach steht in den Einstellungen "Offline bereit". Nach einem Abbruch lädt die App von selbst weiter. Eine neue Fassung gilt erst, wenn die App ganz geschlossen war, geladen werden dann nur geänderte Bilder
+- Bewusst schwächer als Android: Das Pausenende meldet sich nur bei offener App und eingeschaltetem Bildschirm, das steht auch im Timer. Dokumentiert sind für Web-Apps nur Benachrichtigungen über einen Server, und den gibt es nicht. Vibration kann das iPhone im Browser nicht, der Schalter fehlt dort
+- In Safari steht auf der Startseite der Hinweis, die App zuerst zum Home-Bildschirm hinzuzufügen: Safari darf Daten nach sieben Tagen Nutzung ohne Besuch der Seite löschen
+- Export auf dem iPhone über das Teilen-Menü, eine automatische Sicherung gibt es nicht
+- Braucht iOS 17.5 (Farben mit `light-dark()`), ältere Browser zeigen einen Hinweis. Bildschirm anlassen klappt vom Home-Bildschirm laut WebKit ab iOS 18.4
+- Am iPhone zu prüfen: Glocke (auch im Lautlos-Modus und neben laufender Musik), Export und Einlesen, Abstände oben und unten, Start ohne Netz

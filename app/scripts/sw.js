@@ -1,0 +1,50 @@
+/* Offline-Betrieb der Web-App. web-app.mjs setzt STAND, KERN und BILDER ein.
+   Eine neue Fassung übernimmt erst, wenn die App ganz geschlossen war. So mischen sich nie zwei Fassungen, auch nicht mitten im Workout */
+const STAND = '__STAND__', KERN = __KERN__, BILDER = __BILDER__;
+const K = 'kern-' + STAND, B = 'bilder', schluessel = p => p + '?v=' + BILDER[p];
+const pfad = url => decodeURIComponent(url.slice(registration.scope.length).split(/[?#]/)[0]) || 'index.html';
+
+/* Manche Anbieter (Cloudflare) leiten index.html auf / um. Eine umgeleitete Antwort nimmt der Browser nicht als Startseite an, deshalb / holen und sonst neu verpacken */
+async function kern(c, p) {
+  const r = await fetch(p == 'index.html' ? './' : p, { cache: 'reload' });
+  if (!r.ok) throw new Error(p + ' ' + r.status);
+  await c.put(p, r.redirected ? new Response(await r.blob(), { headers: r.headers }) : r);
+}
+self.addEventListener('install', e => e.waitUntil(caches.open(K).then(c => Promise.all(KERN.map(p => kern(c, p))))));
+self.addEventListener('activate', e => e.waitUntil((async () => {
+  for (const n of await caches.keys()) if (n.startsWith('kern-') && n != K) await caches.delete(n);
+  const c = await caches.open(B), gut = new Set(Object.keys(BILDER).map(p => new URL(schluessel(p), registration.scope).href));
+  for (const r of await c.keys()) if (!gut.has(r.url)) await c.delete(r);
+  await clients.claim();
+})()));
+
+async function bild(p) {
+  const c = await caches.open(B), da = await c.match(schluessel(p));
+  if (da) return da;
+  const r = await fetch(p, { cache: 'no-cache' });
+  if (r.ok) await c.put(schluessel(p), r.clone()).catch(() => {});
+  return r;
+}
+self.addEventListener('fetch', e => {
+  const u = e.request.url;
+  if (e.request.method != 'GET' || !u.startsWith(registration.scope)) return;
+  const p = pfad(u);
+  if (BILDER[p]) e.respondWith(bild(p));
+  else if (KERN.includes(p)) e.respondWith(caches.open(K).then(c => c.match(p)).then(r => r || fetch(e.request)));
+});
+
+/* Bilder nach und nach holen. Die Seite fragt nach, bis alle da sind. So geht es auch nach einem Abbruch weiter */
+let laeuft = null;
+async function fuellen() {
+  const c = await caches.open(B), da = new Set((await c.keys()).map(r => r.url));
+  const offen = Object.keys(BILDER).filter(p => !da.has(new URL(schluessel(p), registration.scope).href));
+  await Promise.all([1, 2, 3, 4].map(async () => { while (offen.length) await bild(offen.shift()).catch(() => {}); }));
+}
+self.addEventListener('message', e => {
+  if (e.data != 'bilder') return;
+  e.waitUntil(caches.open(B).then(c => c.keys()).then(k => {
+    const gut = new Set(Object.keys(BILDER).map(p => new URL(schluessel(p), registration.scope).href)), da = k.filter(r => gut.has(r.url)).length;
+    e.source.postMessage({ da, von: gut.size });
+    if (da < gut.size) return laeuft ??= fuellen().catch(() => {}).finally(() => { laeuft = null; });
+  }));
+});

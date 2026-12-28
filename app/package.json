@@ -3,7 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "sync": "node scripts/copy-web.mjs && cap sync android"
+    "sync": "node scripts/copy-web.mjs && cap sync android",
+    "web": "node scripts/copy-web.mjs web && node scripts/web-app.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^9.2.1",
