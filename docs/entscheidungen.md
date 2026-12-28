@@ -137,6 +137,8 @@ Beschlossen am 27.12.2026, **umgesetzt** am 27.12.2026 (Branch `uebungsdetails`)
 ## Gespeichertes Workout bearbeiten
 
 - Verlauf, Workout öffnen, "Workout bearbeiten". Derselbe Bildschirm wie im Training, ohne Pausen und Abhaken: alle Sätze zählen, der Papierkorb löscht einen Satz. Datum und Dauer sind änderbar
+- Auch aus dem Verlauf einer Übung: Karte antippen öffnet das Workout direkt bei dieser Übung. Nach Speichern, Abbrechen oder Zurück ist wieder derselbe Übungsverlauf offen
+- Zurück-Geste beim Bearbeiten: ohne Änderung sofort zurück, sonst Frage "Speichern oder verwerfen"
 - Gilt erst nach "Speichern", danach rückgängig machbar. "Abbrechen" lässt alles, wie es war. Ein laufendes Workout läuft im Hintergrund weiter
 - "Zuletzt" zeigt nur Werte von vor diesem Workout. Rekorde rechnen sich neu
 - "Übung ersetzen" im Menü ⋮, auch im laufenden Training. Gleiche Art von Übung behält alle Werte, bei anderer Art bleiben nur die Wiederholungen, dann bitte prüfen
