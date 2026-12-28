@@ -1,6 +1,6 @@
 # Ausführung der Übungen: Quellen und Belege
 
-Stand: 28.12.2026. Alle 225 Übungen wurden durchgesehen, die Hinweise unter „So geht es“ neu geschrieben (Einrichten, Bewegen, häufigster Fehler) und fünf Bilder korrigiert. Die Hinweise ersetzen keine Betreuung vor Ort und keine ärztliche Beratung.
+Stand: 28.12.2026. Alle 225 Übungen wurden durchgesehen, die Hinweise unter „So geht es“ neu geschrieben (Einrichten, Bewegen, häufigster Fehler) und die Bilder von 28 Übungen korrigiert. Die Hinweise ersetzen keine Betreuung vor Ort und keine ärztliche Beratung.
 
 ## Wie gut ist das belegt?
 
@@ -53,7 +53,24 @@ Auch Stufe A heißt meist: kleine Gruppen, Muskelaktivität (EMG) oder Modellrec
 
 ## Bilder
 
-Korrigiert: Aufrechtes Rudern (Stange und Kabel: weiter Griff, Ellbogen tiefer), Dips an der Bank (flacher), Seitgang mit Band (Band an den Knöcheln), Pike Push-up (Kopf vor statt hinter den Händen). Mit den neuen Texten verglichen wurden 65 der 225 Übungen, vor allem solche mit geänderten Aussagen. Die übrigen nicht erneut.
+Die Bilder aller 225 Übungen wurden mit den Hinweisen verglichen, nach Augenmaß und bei Verdacht mit den Zahlen in `modell/posen.js`. Korrigiert:
+
+- Aufrechtes Rudern (Stange und Kabel): weiter Griff, Ellbogen tiefer
+- Dips an der Bank: flacher
+- Seitgang mit Band: Band an den Knöcheln
+- Pike Push-up: Kopf vor statt hinter den Händen
+- Schrägbank (Stange, Kurzhanteln, Fliegende): Lehne 30 statt 40 Grad
+- Frontkniebeuge, Power Clean, Hang Clean: Ellbogen vor der Stange, Stange in den Händen
+- Push Press, Jerk: Ellbogen vor der Stange statt hinter dem Rücken
+- Rudern an Ringen: Ringe an den Rippen statt vor dem Gesicht
+- Goblet Squat: Ellbogen eng statt weit abgespreizt
+- Fliegende am Kabel: Rollen auf Schulterhöhe
+- Schulterheben mit Stange: weiterer Griff
+- Crunch, Crunch über Kreuz, auf der Schrägbank, auf dem Ball, Fahrrad-Crunch: unterer Rücken bleibt liegen, kein halber Sit-up
+- Hollow Hold und Hollow Rocks: flacher
+- Hängendes Beinheben und Knieheben: Becken rollt ein
+- Superman: nur wenige Zentimeter hoch
+- Medizinball-Slam seitlich: Ball neben dem Fuß
 
 ## Offen
 
