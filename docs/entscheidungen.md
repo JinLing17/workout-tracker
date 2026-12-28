@@ -240,7 +240,7 @@ Beschlossen und **umgesetzt** am 28.12.2026, im Emulator (Android 16) geprüft: 
 
 ## Web-App für das iPhone
 
-Beschlossen und **umgesetzt** am 28.12.2026 (Branch `iphone-web`). Geprüft in Edge mit iPhone-Kennung, auch ohne Server. Veröffentlicht bei Cloudflare (Workers, nur Dateien): Ordner `app/web` im Projekt über "New deployment" hochladen. Cloudflare leitet `/index.html` auf `/` um, deshalb verpackt `sw.js` umgeleitete Antworten neu, sonst scheitert das zweite Öffnen. Dort zweites Öffnen und Start ohne Netz in Edge geprüft. **Nicht geprüft: echtes iPhone und Safari.** Die Adresse nicht wechseln, die Einträge hängen daran.
+Beschlossen und **umgesetzt** am 28.12.2026 (Branch `iphone-web`). Geprüft in Edge mit iPhone-Kennung, auch ohne Server. Veröffentlicht bei Cloudflare (Workers, nur Dateien) unter `workout-tracker.fabiankievelitz.workers.dev`, siehe "Veröffentlichen". Cloudflare leitet `/index.html` auf `/` um, deshalb verpackt `sw.js` umgeleitete Antworten neu, sonst scheitert das zweite Öffnen. Dort zweites Öffnen und Start ohne Netz in Edge geprüft. **Nicht geprüft: echtes iPhone und Safari.** Die Adresse nicht wechseln, die Einträge hängen daran.
 
 - Bauen: in `app/` `npm run web`, Ergebnis in `app/web/` (nicht im Git). Grundlage bleibt `prototype/index.html`; `web-app.mjs` ergänzt Manifest, Symbole und den Service Worker aus `sw.js`. Die Android-App enthält davon nichts
 - Ohne Netz: Oberfläche sofort, die Bilder (rund 17 MB) lädt der erste Start im Hintergrund nach. Muss vollständig offline gehen (Vorgabe): Die Startseite zeigt den Stand in Prozent, bis alles da ist, danach steht in den Einstellungen "Offline bereit". Nach einem Abbruch lädt die App von selbst weiter. Eine neue Fassung gilt erst, wenn die App ganz geschlossen war, geladen werden dann nur geänderte Bilder
@@ -250,6 +250,14 @@ Beschlossen und **umgesetzt** am 28.12.2026 (Branch `iphone-web`). Geprüft in E
 - Export auf dem iPhone über das Teilen-Menü, eine automatische Sicherung gibt es nicht
 - Braucht iOS 17.5 (Farben mit `light-dark()`), ältere Browser zeigen einen Hinweis. Bildschirm anlassen klappt vom Home-Bildschirm laut WebKit ab iOS 18.4
 - Am iPhone zu prüfen: Glocke (auch im Lautlos-Modus und neben laufender Musik), Export und Einlesen, Abstände oben und unten, Start ohne Netz
+
+### Veröffentlichen
+
+Beschlossen und **umgesetzt** am 28.12.2026: ein Befehl am eigenen Rechner statt automatisch bei jedem Commit, damit ein Fehler nicht ungewollt bei allen landet.
+
+- In `app/`: `npm run deploy`, zum Üben ohne Hochladen `npm run deploy:probe`. Einmalig vorher `npm install` und `npm run cloudflare:login`
+- Gebaut wird immer der eingecheckte Stand von `main` in einem eigenen Ordner, egal welcher Branch offen ist. Dann läuft `web-test.mjs` (stummer Edge, 13 Prüfungen). Nur wenn alles stimmt, wird hochgeladen, danach werden alle Dateien mit der Seite verglichen
+- Der Name in `app/wrangler.jsonc` ist Teil der Adresse. Nicht ändern, die Einträge der Nutzer hängen an der Adresse (am 28.12.2026 einmal von `fragrant-bread-fd8f` umbenannt)
 
 ### Sicherheit von Import und Eingaben
 
