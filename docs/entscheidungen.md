@@ -205,3 +205,5 @@ Beschlossen und **umgesetzt** am 28.12.2026 (Branch `ux-top-fuenf`), im Browser 
 - RIR wird beim ersten Mal mit einem Satz erklärt. Uhr, Reiter und Dialogtitel brechen bei sehr großer Schrift um
 
 Offen: Soll Android die Daten zusätzlich automatisch im Google-Konto sichern (Auto Backup)? Das widerspricht "kein Server" nur teilweise und ist nicht entschieden.
+
+**Offen: automatische Android-Sicherung.** Im Emulator (Android 16, lokaler Transport) am 28.12.2026 ausprobiert: Mit `allowBackup="true"` waren nach Deinstallation und Neuinstallation 300 Workouts und die Einstellungen unverändert zurück, mit dem heutigen `false` nichts. Eingebaut ist sie nicht, weil die Daten dann auch im Google-Konto des Nutzers liegen. Nicht geprüft: echter Weg über Google und ein zweites Handy.
