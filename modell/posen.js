@@ -238,7 +238,7 @@ superman:{offen:1,cam:[62,12],ger:[matte(-1.02,.95)],a:{h:[.15,-.05],n:87,k:-2,f
 yheb:{hand:'ne',cam:[132,14],ger:[kh,bpolster],a:{...BRUSTLAGE,oa:[.08,-1,.05],ua:[.04,-1,.10]},b:{...BRUSTLAGE,oa:[.60,.62,.80],ua:[.50,.66,.85]}},
 presssitz:{ger:[lh,sitz([.56,0],-6)],cam:[30,6],a:{...SITZ,g:[.32,1.08,.16],e:[.45,-1,.35]},b:{...SITZ,g:[.32,1.64,-.02],e:[1,-.2,.3]}},
 khpressst:{ger:[kh],cam:[30,6],aus:8,a:{...FEST,g:[.38,1.50,.03],e:[1,-1,.1]},b:{...FEST,g:[.22,1.99,-.02],e:[1,-.2,.1]}},
-arnold:wie('khpress',{},{g:[.165,1.12,.24],e:[.3,-1,.4],hand:'un'},{hand:'ob'}),
+arnold:{...wie('khpress',{},{g:[.165,1.12,.24],e:[.3,-1,.4],hand:'un'},{hand:'ob'}),m:{...Q.khpress.a,g:[.33,1.32,.12],e:[1,-1,.25],hand:'ne'}}, // Mitte: Unterarm halb gedreht, Handflächen zueinander
 fronthebk:{cam:[56,6],aus:8,ger:[kabel(-1.0,.14,0,'stange',.2)],a:{...FEST,f:[.19,.075,0],g:[.13,.78,.17],e:[1,0,-1]},b:{...FEST,f:[.19,.075,0],n:-2,g:[.13,1.38,.62],e:[1,-.4,0]}},
 revbutter:{cam:[146,10],hand:'st',ger:[sitz([.56,0],0,0),T=>{griffe(T,.09);T.hz.forEach((h,i)=>{const s=i?-1:1,u=[h.p[0],1.72,h.p[2]];T.stab(h.p,u,.018,T.STAHL);T.stab(u,[.12*s,1.72,.62],.022)});T.quader([0,.87,.66],[.04,.87,.04]);T.quader([0,1.72,.64],[.17,.035,.05]);T.quader([0,.98,.22],[.13,.16,.035],T.POLSTER,0,.03);T.stab([0,.98,.24],[0,.98,.64],.022)}],a:{h:[.56,0],n:4,f:[.24,.075,.30],kn:[.5,.4,1],oa:[.35,-.02,1],ua:[.05,.02,1]},b:{h:[.56,0],n:4,f:[.24,.075,.30],kn:[.5,.4,1],oa:[1,-.02,-.05],ua:[1,.04,.30]}},
 revkabel:{cam:[156,10],hand:'st',ger:[zweiTuerme(.50,1.50,1)],a:{...FEST,oa:[.10,0,1],ua:[-.30,.02,1]},b:{...FEST,n:-2,oa:[1,0,.08],ua:[1,.04,.28]}},
@@ -339,7 +339,7 @@ zeig('ruderg','Vorn|Beine drücken|Hinten|Vorrollen','amba');
 zeig('clean','Start|Ziehen|Strecken|Auffangen','acdb');zeig('pushp','Start|Einknicken|Hochdrücken|Ablassen','cabc');zeig('swing','Hinten|Hüfte strecken|Oben|Zurück','amba');
 zeig('slam','Über Kopf|Schleudern|Boden','amb');zeig('box','Absprung|Flug|Landen|Aufrichten','acbd');zeig('weit vert','Absprung|Flug|Landen','abc');zeig('ytw','Y|T|W','abc');
 zeig('negbank liegehoch liegefuss liegeeng liegering dipring dipbank pikehoch hspu goodm rdlkh rdl1 presse1 sissy ausfallr ausfalls','Start|Ablassen|Unten|Wieder hoch','amba');
-zeig('klimmneu ruderring','Hängen|Hochziehen|Oben|Ablassen','amba');zeig('thrust1 bridge1 kniehang toesbar','Start|Anheben|Oben|Ablassen','amba');zeig('presssitz khpressst arnold','Start|Drücken|Oben|Ablassen','amba');
+zeig('klimmneu ruderring','Hängen|Hochziehen|Oben|Ablassen','amba');zeig('thrust1 bridge1 kniehang toesbar','Start|Anheben|Oben|Ablassen','amba');zeig('presssitz khpressst','Start|Drücken|Oben|Ablassen','amba');zeig('arnold','Start|Drehen|Oben|Zurückdrehen','amba');
 zeig('ausfallg','Links|Durchziehen|Rechts','acb');zeig('zottman','Start|Oben|Drehen|Ablassen','abcd');zeig('bicycle russian','Rechts|Links','ab');zeig('hollowrock','Hinten|Vorn','ab');
 zeig('cleanh','Start|Strecken|Auffangen','adb');zeig('jerk','Start|Einknicken|Auffangen|Stehen','cabd');zeig('swing1','Hinten|Hüfte strecken|Oben|Zurück','amba');zeig('swingus','Hinten|Hüfte strecken|Schulterhöhe|Über Kopf','amcb');
 zeig('boxsitz','Sitzen|Flug|Landen|Aufrichten','acbd');zeig('box1','Absprung|Flug|Landen|Aufrichten','acbd');zeig('slams','Über Kopf|Boden','ab');zeig('rotwurf','Ausholen|Werfen','ab');

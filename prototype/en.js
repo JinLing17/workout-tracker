@@ -657,6 +657,7 @@ Ziehen = Pull
 Strecken = Extend
 Auffangen = Catch
 Einknicken = Dip
+Zurückdrehen = Rotate back
 Hüfte strecken = Extend hips
 Über Kopf = Overhead
 Schleudern = Throw

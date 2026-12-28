@@ -1227,7 +1227,8 @@ async function wach(){const an=!!(S.w&&!S.w.edit&&ein.wach&&document.visibilityS
  licht={};try{const l=await navigator.wakeLock.request('screen');licht=l;l.addEventListener('release',()=>{if(licht==l)licht=null})}catch{licht=null}}
 document.addEventListener('visibilitychange',()=>{wach();if(S.w&&document.visibilityState=='visible')alarm()});if(S.w)alarm();
 /* Meldungen stehen über Pausenleiste und Ziffernblock */
-const place=()=>{const f=D.open&&D.querySelector('.df');$('#toast').style.bottom=(f?f.offsetHeight+parseFloat(getComputedStyle(D).paddingBottom):innerHeight-$('#main').getBoundingClientRect().bottom)+12+'px'};
+/* Kleine Fenster haben ihre Knöpfe ganz unten: Meldung darüber statt darauf */
+const place=()=>{const f=D.open&&D.querySelector('.df');$('#toast').style.bottom=(f?f.offsetHeight+parseFloat(getComputedStyle(D).paddingBottom):D.open&&D.className=='short'?Math.min(D.offsetHeight,innerHeight-90):innerHeight-$('#main').getBoundingClientRect().bottom)+12+'px'};
 /* Mit Rückgängig 10 s. Eine Meldung ohne Knopf verdrängt es nicht, sie steht solange darüber */
 let tt,tu=0;function toast(t,u){const e=$('#toast'),n=Date.now(),dazu=!u&&undo&&!e.hidden;
  if(dazu){e.querySelector('.neu')?.remove();e.firstElementChild.insertAdjacentHTML('afterbegin',`<span class="neu">${esc(t)}</span>`)}
