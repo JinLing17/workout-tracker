@@ -395,23 +395,6 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 
 /* ---------- Zustand ---------- */
 const KEY='wt-proto-1';
-const DEF={bank:[75,0],knie:[95,2],kreuz:[120,0],rdl:[70,0],press:[42.5,1],seit:[9,0],rudern:[60,2],khr:[26,1],klimm:[0,2],dip:[5,0],bss:[16,0],curl:[12,1],hang:[0,0],hueft:[0,0],box:[60,0]};
-const DEMOBW=[80.6,80.4,80.7,80.9,81.1,81,81.4,81.3,81.6];
-function seed(){
- const P=[['bank','klimm','press','seit'],['knie','rdl','hang'],['kreuz','rudern','dip','curl'],['box','bss','khr','hang']];
- const O=[53,51,49,46,44,42,39,37,35,32,30,28,25,23,21,18,16,14,11,9,7,4,3,2],cnt={},h=[];
- O.forEach((o,i)=>{const s={id:'s'+i,d:ago(o),dur:50+i*7%25,items:P[i%4].map(id=>{
-  const e=ex0(id),[b,ph]=DEF[id],n=ph+(cnt[id]=(cnt[id]??-1)+1),c=Math.min(3,e.z[1]-e.z[0]+1),top=n%c==c-1;
-  const kg=b+Math.floor(n/c)*e.st,r=top?e.z[1]:e.z[1]-c+1+n%c,sets=[];
-  if(e.t=='iso')for(let k=0;k<2;k++){const v=Math.min(e.z[0]+n*2-k*4,58);sets.push({k:'a',kg:0,s:v,...(e.uni&&{sR:v-3})})}
-  else if(e.t=='jump')for(let k=0;k<3;k++)sets.push({k:'a',cm:60+Math.floor(n/2)*5,r:4});
-  else{if(kg>=60)sets.push({k:'w',kg:rnd(kg/2,2.5),r:8});
-   for(let k=0;k<3;k++){const q=k==2&&!top?r-1:r;sets.push({k:'a',kg,r:q,...(e.uni&&{rR:q}),rir:top?2-(k>0):k==2?0:1})}}
-  return{e:id,sets}})};h.push(s)});
- h.push({id:'m1',d:ago(5),dur:22,items:[{e:'hueft',sets:[{k:'a',kg:0,s:45,sR:40},{k:'a',kg:0,s:45,sR:42}]},{e:'hocke',sets:[{k:'a',kg:0,s:60}]}]});
- h.push({id:'c1',d:ago(12),dur:31,items:[{e:'lauf',sets:[{k:'a',min:30,km:5.1}]}]});
- h.sort((a,b)=>a.d<b.d?-1:1);
- return{hist:h,own:[],bw:[56,49,42,35,28,21,14,7,1].map((o,i)=>({d:ago(o),kg:DEMOBW[i],demo:1})),rest:{},w:null}}
 function ex0(id){return EX.find(e=>e.id==id)}
 /* Unlesbare Daten nicht überschreiben: der Rohtext zieht unter einen eigenen Schlüssel um und lässt sich als Datei sichern.
  Klappt schon das nicht, bleibt der alte Stand unangetastet (gesperrt) und die Warnung zum Speichern steht oben */
@@ -421,10 +404,12 @@ const KEYD=KEY+'-defekt';let S,defekt=null,gesperrt=false;
  try{defekt=localStorage.getItem(KEYD)}catch{}}
 const neuS=()=>({hist:[],own:[],bw:[],gr:[],rest:{},w:null});
 S={...neuS(),...S};
-/* Erfundene Beispieldaten: nur auf Wunsch geladen und jederzeit einzeln entfernbar. Eigene Daten bleiben dabei stehen */
-const istDemo=h=>/^(s\d+|m1|c1)$/.test(h.id),mitDemo=()=>S.hist.some(istDemo),nachTag=(a,b)=>a.d<b.d?-1:a.d>b.d?1:0;
-/* Ältere Stände haben das Körpergewicht der Beispieldaten ohne Kennzeichen gespeichert */
-const ohneDemo=()=>{if(!mitDemo())return S;const neu=(S.bw||[]).some(x=>x.demo);return{...S,hist:S.hist.filter(h=>!istDemo(h)),bw:(S.bw||[]).filter((x,i)=>neu?!x.demo:x.kg!=DEMOBW[i])}};
+const nachTag=(a,b)=>a.d<b.d?-1:a.d>b.d?1:0;
+/* Frühere Stände brachten erfundene Beispieldaten mit. Die Kennungen s…, m1 und c1 hatten nur sie, eigene Workouts beginnen mit w. Beim Start und beim Einlesen alter Exporte fallen sie weg.
+ Ihr Körpergewicht war zuerst ohne Kennzeichen (demo) gespeichert, dann zählt der Wert an seiner Stelle */
+const istDemo=h=>/^(s\d+|m1|c1)$/.test(h.id);
+if(S.hist.some(istDemo)||S.bw.some(x=>x.demo)){const neu=S.bw.some(x=>x.demo),B=[80.6,80.4,80.7,80.9,81.1,81,81.4,81.3,81.6];
+ S={...S,hist:S.hist.filter(h=>!istDemo(h)),bw:S.bw.filter((x,i)=>neu?!x.demo:x.kg!=B[i])};if(S.w?.edit&&istDemo({id:S.w.edit}))S.w=S.w.park||null}
 const save=()=>{S.rst=rest;S.set=ein;let ok=!gesperrt;if(ok)try{localStorage.setItem(KEY,JSON.stringify(S))}catch{ok=false}$('#voll').hidden=ok};
 let tab='train',stack=[],pick=new Set,q='',grp='',met={},month=new Date(),sel=null,rest=null,sw=null,pad=null,lastSet=null,undo=null,beeped=false,ac=null;
 month.setDate(1);
@@ -587,12 +572,12 @@ function impPlan(text){const f=strong(text),alt=new Set(S.hist.map(h=>h.id)),neu
   return x});
  return{...f,neu,...impDauer(neu),N:N.sort((a,b)=>!!b.opt-!!a.opt||b.s-a.s)}}
 /* Vergessen zu beenden: Workouts mit mehr als der doppelten üblichen Dauer (Median). mittel = Durchschnitt aller anderen, dw = gewählte Möglichkeit */
-function impDauer(neu){const da=S.hist.filter(h=>!istDemo(h)).map(h=>h.dur),D=neu.map(w=>w.dur).concat(da).sort((a,b)=>a-b),grenze=2*D[D.length>>1],ok=D.filter(d=>d<=grenze);
+function impDauer(neu){const da=S.hist.map(h=>h.dur),D=neu.map(w=>w.dur).concat(da).sort((a,b)=>a-b),grenze=2*D[D.length>>1],ok=D.filter(d=>d<=grenze);
  return{lang:D.length<4?[]:neu.filter(w=>w.dur>grenze).map(w=>({w,alt:w.dur})),mittel:Math.round(ok.reduce((a,b)=>a+b,0)/ok.length)}}
 const lange=m=>m>=2880?Math.round(m/1440)+' Tage':m>=300?Math.round(m/60)+' Stunden':m+' min';
 function impOpt(x,k){const o=x.opt[k];x.w=k;x.ziel=o.ziel||'';x.mod=o.mod||'';x.weg=o.weg}
-/* Eigene Übungen anlegen und die Workouts übernehmen. Erfundene Beispieldaten fallen dabei weg */
-function impDo(p){const alt=S,b=ohneDemo(),own=[...S.own],rest={...S.rest},impz={...S.impz},Z={};
+/* Eigene Übungen anlegen und die Workouts übernehmen */
+function impDo(p){const alt=S,b=S,own=[...S.own],rest={...S.rest},impz={...S.impz},Z={};
  p.N.forEach((x,i)=>{let id=x.ziel;if(!x.weg&&!id){id='o'+Date.now()+i;own.push({id,...x.roh})}impz[x.n]={z:id||'',m:x.mod,weg:x.weg};if(x.weg)return;Z[x.n]={id,m:IMPM[x.mod]||(s=>s),t:x.mod=='teile'};if(p.rest[x.n]&&rest[id]==null)rest[id]=p.rest[x.n]});
  const E=id=>own.find(o=>o.id==id)||ex0(id),satz=(e,s)=>({k:s.k,...({wr:{kg:s.kg,r:s.r},bw:{kg:s.kg,r:s.r},iso:{kg:s.kg,s:s.s},cardio:{min:Math.round(s.s/6)/10,km:s.km}})[e.t],...(e.uni?e.t=='iso'?{sR:s.s}:{rR:s.r}:e.teile?{rT:s.rT??s.r,rW:s.rW??s.r}:{}),...(s.rir!=null&&{rir:s.rir})});
  const dazu=p.neu.map(w=>({id:w.id,d:w.d,dur:w.dur,items:w.items.filter(i=>Z[i.n]).map(i=>({e:Z[i.n].id,sets:(Z[i.n].t?i.sets.flatMap((s,k,a)=>k%3?[]:[{...s,rT:a[k+1].r,rW:a[k+2].r}]):i.sets).map(s=>satz(E(Z[i.n].id),Z[i.n].m(s)))}))})).filter(w=>w.items.length);
@@ -603,7 +588,7 @@ const nW=n=>n==1?'1 Workout':n+' Workouts';
 let sich=null;
 function sichPlan(text){let x;try{x=JSON.parse(text)}catch{}if(!x||!Array.isArray(x.hist))throw Error('Das ist kein Export, den die App lesen kann.');
  const L=v=>Array.isArray(v)?v.filter(y=>y&&typeof y=='object'):[],O=v=>Object.entries(v&&typeof v=='object'?v:{}),z=v=>typeof v=='number'&&isFinite(v),id=v=>typeof v=='string'&&/^[\w~-]{1,60}$/.test(v),tag=v=>typeof v=='string'&&/^\d{4}-\d\d-\d\d$/.test(v)&&iso(day(v))==v,str=v=>L([v]).length?v.filter(m=>Object.hasOwn(ST,m)):[];
- const b=ohneDemo(),da=new Set(b.own.map(o=>o.id)),own=L(x.own).filter(o=>id(o.id)&&typeof o.n=='string'&&o.n.trim()&&Object.hasOwn(TYPES,o.t)&&!ex0(o.id)).map(o=>({id:o.id,n:o.n.slice(0,80),g:GR.includes(o.g)?o.g:'Athletik',k:Object.hasOwn(GRT,o.k)?o.k:'',t:o.t,uni:o.uni?1:0,z:Array.isArray(o.z)&&o.z.length==2&&o.z.every(z)?o.z:o.t=='iso'?[30,60]:[8,12],st:z(o.st)&&o.st>0?o.st:2.5,tips:[],v:[],P:str(o.P),Q:str(o.Q),...(o.weg&&{weg:1}),...(ex0(o.bild)&&{bild:o.bild})}));
+ const b=S,da=new Set(b.own.map(o=>o.id)),own=L(x.own).filter(o=>id(o.id)&&typeof o.n=='string'&&o.n.trim()&&Object.hasOwn(TYPES,o.t)&&!ex0(o.id)).map(o=>({id:o.id,n:o.n.slice(0,80),g:GR.includes(o.g)?o.g:'Athletik',k:Object.hasOwn(GRT,o.k)?o.k:'',t:o.t,uni:o.uni?1:0,z:Array.isArray(o.z)&&o.z.length==2&&o.z.every(z)?o.z:o.t=='iso'?[30,60]:[8,12],st:z(o.st)&&o.st>0?o.st:2.5,tips:[],v:[],P:str(o.P),Q:str(o.Q),...(o.weg&&{weg:1}),...(ex0(o.bild)&&{bild:o.bild})}));
  const E=i=>ex0(ohne(i))||b.own.concat(own).find(o=>o.id==ohne(i)),satz=(e,s)=>{const n={k:['w','d','p'].includes(s.k)?s.k:'a'};for(const f of['kg','kgR','r','rR','rT','rW','s','sR','cm','min','km','rir','h'])if(z(s[f]))n[f]=s[f];for(const[f]of fields(e))if(f==bs(f))n[f]??=0;return n};
  let weg=0;const W=L(x.hist).filter(h=>!istDemo(h)).flatMap(h=>{const items=L(h.items).filter(i=>id(i.e)&&L(i.sets).length);if(!id(h.id)||!tag(h.d)||!items.length){weg++;return[]}
   if(items.some(i=>!E(i.e)))throw Error('Die Datei enthält Übungen, die diese Version nicht kennt. Bitte zuerst die App aktualisieren.');
@@ -614,7 +599,7 @@ function sichPlan(text){let x;try{x=JSON.parse(text)}catch{}if(!x||!Array.isArra
   rest:Object.fromEntries(O(x.rest).filter(([k,v])=>id(k)&&z(v)&&v>=0)),uni:Object.fromEntries(O(x.uni).filter(([k])=>ex0(k)).map(([k,v])=>[k,v?1:0])),
   impz:Object.fromEntries(O(x.impz).filter(([,v])=>v&&(v.z===''||id(v.z)&&E(v.z))).map(([k,v])=>[k,{z:v.z,m:Object.hasOwn(IMPM,v.m)?v.m:v.m=='teile'?v.m:'',weg:v.weg?1:undefined}]))}}
 /* Was hier schon steht, gewinnt. Auch Pausenzeiten und links/rechts kommen nur dazu, wo noch nichts eingestellt ist */
-function sichDo(p){const alt=S,b=ohneDemo(),U=Object.entries(p.uni).filter(([k])=>!(k in(b.uni||{}))).map(([k,v])=>[ex0(k),ex0(k).uni,v]);
+function sichDo(p){const alt=S,b=S,U=Object.entries(p.uni).filter(([k])=>!(k in(b.uni||{}))).map(([k,v])=>[ex0(k),ex0(k).uni,v]);
  S={...b,hist:b.hist.concat(p.neu).sort(nachTag),own:b.own.concat(p.own),rest:{...p.rest,...b.rest},uni:{...p.uni,...b.uni},impz:{...p.impz,...b.impz},bw:(b.bw||[]).concat(p.bw).sort(nachTag),gr:(b.gr||[]).concat(p.gr).sort(nachTag)};
  U.forEach(([e,,v])=>e.uni=v);render();toast(p.neu.length?nW(p.neu.length)+' übernommen':'Export übernommen',()=>{zurueck(alt)();U.forEach(([e,v])=>e.uni=v)})}
 let imp=null;const impNeu=()=>{const y=D.querySelector('.db').scrollTop;sheet();D.querySelector('.db').scrollTop=y};
@@ -710,7 +695,7 @@ const setLine=(e,it,j)=>{const s=it.sets[j];return`<div class="st ${s.k=='w'?'w'
 const wList=()=>`${S.hist.slice(-hn).reverse().map(wCard).join('')||'<p class="mut">Noch keine Workouts.</p>'}${S.hist.length>hn?btn('more','Weitere anzeigen','sec','style="width:100%;background:var(--card)"'):''}`;
 const kopf=(t,x='')=>`<div class="row sp" ${x}><h1>${t}</h1><button class="mo zr" data-a="opt" aria-label="Einstellungen">${IC.zahn}</button></div>`;
 function vStart(){return`${kopf('Training')}<div style="margin:18px 0 26px">${btn('start','Leeres Workout starten','pri')}</div>
- ${defekt?`<div class="tip" style="margin-bottom:22px"><p class="sm"><b>Deine bisherigen Daten sind nicht lesbar.</b> Sie sind als Kopie aufgehoben, nichts davon wurde überschrieben.</p><div class="row" style="gap:18px">${btn('defex','Kopie speichern','txt','style="padding:0"')}${btn('defweg','Kopie löschen','txt','style="padding:0"')}</div></div>`:''}${S.hist.length?(mitDemo()?`<div class="tip" style="margin-bottom:22px"><p class="sm">Das sind erfundene Beispieldaten zum Ausprobieren.</p>${btn('demoweg','Beispieldaten entfernen','txt','style="padding:0"')}</div>`:'')+`<h2>Zuletzt</h2>${wList()}`:`<p class="mut">Nach dem ersten Workout siehst du hier Volumen, Rekorde und trainierte Muskeln. Eingaben bleiben nur auf diesem Gerät.</p><div style="margin-top:14px">${btn('reset','Beispieldaten ansehen','txt','style="padding:0"')}</div>`}`}
+ ${defekt?`<div class="tip" style="margin-bottom:22px"><p class="sm"><b>Deine bisherigen Daten sind nicht lesbar.</b> Sie sind als Kopie aufgehoben, nichts davon wurde überschrieben.</p><div class="row" style="gap:18px">${btn('defex','Kopie speichern','txt','style="padding:0"')}${btn('defweg','Kopie löschen','txt','style="padding:0"')}</div></div>`:''}${S.hist.length?`<h2>Zuletzt</h2>${wList()}`:`<p class="mut">Nach dem ersten Workout siehst du hier Volumen, Rekorde und trainierte Muskeln. Eingaben bleiben nur auf diesem Gerät.</p>`}`}
 const IC={
  cup:'<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3h10v2h4v3.5a4.5 4.5 0 0 1-4.6 4.5A5.5 5.5 0 0 1 13 15.9V18h3.5v3h-9v-3H11v-2.1A5.5 5.5 0 0 1 7.6 13 4.500 4.500 0 0 1 3 8.500V5h4zM5 7v1.500A2.500 2.500 0 0 0 7 11V7zm12 0v4a2.500 2.500 0 0 0 2-2.500V7z"/></svg>',
  bin:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>',
@@ -739,7 +724,7 @@ function prev(it,j,l){const k=it.sets[j].k,n=it.sets.slice(0,j).filter(s=>s.k==k
 const setName=(it,j)=>it.sets[j].k=='a'?'Satz '+it.sets.slice(0,j+1).filter(s=>s.k=='a').length:KIND[it.sets[j].k];
 const plain=v=>num(v).replace(EN?/,/g:/\./g,'');
 /* RIR wird nur beim ersten Mal erklärt */
-const rirNeu=()=>!ein.rir&&!S.hist.some(h=>!istDemo(h)&&h.items.some(i=>i.sets.some(s=>s.rir!=null)));
+const rirNeu=()=>!ein.rir&&!S.hist.some(h=>h.items.some(i=>i.sets.some(s=>s.rir!=null)));
 const rirRow=(s,a)=>`<div class="rir" data-fk="r${kid(s)}" role="group" aria-label="Wiederholungen in Reserve"><span class="sm mut">RIR</span>${[0,1,2,3,4].map(r=>`<button data-a="${a}:${r}" aria-pressed="${s.rir===r}">${r==4?'4+':r}</button>`).join('')}</div>`;
 /* Antippen eines fertigen Satzes öffnet erst die RIR-Leiste, bei offener Leiste ändert es die Werte */
 /* Bearbeiten eines gespeicherten Workouts: läuft im selben Bildschirm wie das Training. S.w.edit = id im Verlauf, S.w.park = währenddessen laufendes Workout.
@@ -912,7 +897,7 @@ opt:()=>{const ja=(k,l)=>`<label class="row" style="min-height:48px"><input type
  <h2>Aussehen</h2>${chipW('ein:theme:',[['auto','Wie das Handy'],['light','Hell'],['dark','Dunkel']],ein.theme)}
  <h2>Pause</h2><label class="sm mut" for="ep">Pause, wenn für die Übung nichts eingestellt ist</label><select class="in" id="ep" data-ein="pause" style="margin:6px 0">${PZ.map(p=>`<option value="${p}" ${p==ein.pause?'selected':''}>${p?mmss(p):'Aus'}</option>`).join('')}</select><p class="sm mut">Halteübungen bleiben bei 1:00, Cardio ohne Pause.</p>${ja('glocke','Glocke am Ende der Pause')}${ja('impuls','Vibration am Ende der Pause')}
  <h2>Im Workout</h2>${ja('wach','Bildschirm anlassen')}
- <h2>Daten</h2><div class="row wrap">${btn('export','Export speichern')}${btn('impf','Export einlesen')}${mitDemo()?btn('demoweg','Beispieldaten entfernen'):btn('reset','Beispieldaten laden')}${btn('leeren','Alles löschen')}</div><p class="sm mut" style="margin-top:10px">Der Export ist deine Sicherung. Beim Einlesen kommt dazu, was hier fehlt, Vorhandenes bleibt unverändert.</p>
+ <h2>Daten</h2><div class="row wrap">${btn('export','Export speichern')}${btn('impf','Export einlesen')}${btn('leeren','Alles löschen')}</div><p class="sm mut" style="margin-top:10px">Der Export ist deine Sicherung. Beim Einlesen kommt dazu, was hier fehlt, Vorhandenes bleibt unverändert.</p>
  <h2>Aus anderer App übernehmen</h2><p class="sm mut" style="margin-bottom:10px">Strong: Einstellungen, Daten exportieren. Die CSV-Datei hier auswählen, vor dem Speichern siehst du, was übernommen wird.</p><input type="file" id="impf" hidden>${btn('impf','Strong-Datei auswählen')}
  <h2>Über die App</h2><p class="sm mut">Figur: Muskeln nach Z-Anatomy, The open source atlas of anatomy (CC BY-SA 4.0) und BodyParts3D, The Database Center for Life Science (CC BY-SA 2.1 Japan), angepasst. Körper aus MakeHuman (CC0).</p></div>`},
 filt:()=>{const n=treffer().length;return head('Filtern und sortieren')+`<div class="db"><span class="lab">Sortieren</span>${chipW('fs:sort:',SORT,S.sort||'oft')}<span class="lab">Gerät</span>${chipW('fs:ger:',Object.entries(GRT),FI.ger)}<span class="lab">Trainiert</span>${chipW('fs:wo:',WO,FI.wo)}<label class="lab" for="fm">Muskel</label><select class="in" id="fm" style="margin-top:8px"><option value="">Alle Muskeln</option>${Object.entries(ST).sort((a,b)=>a[1].localeCompare(b[1],LOC)).map(([k,l])=>`<option value="${k}" ${FI.mus==k?'selected':''}>${l}</option>`).join('')}</select></div><div class="df">${btn('back',n==1?'1 Übung zeigen':n+' Übungen zeigen','pri')}${btn('fs0','Zurücksetzen','txt','style="width:100%;margin-top:6px"')}</div>`},
@@ -932,12 +917,12 @@ imp:()=>{const p=imp,offen=p.N.filter(x=>x.opt&&x.w==null).length+(p.lang.length
  const wahl=(x,i)=>`<select class="in" data-imp="${i}" aria-label="Übung für ${esc(x.n)}">${x.opt?`<option value="?" ${x.w==-1?'':'selected'}>Andere Übung wählen</option>`:`<option value="">Als eigene Übung anlegen</option><option value="!">Nicht übernehmen</option>`}${GR.map(g=>[g,all().filter(e=>e.g==g&&x.geht.includes(e.id))]).filter(y=>y[1].length).map(([g,l])=>`<optgroup label="${g}">${l.map(e=>`<option value="${e.id}" ${(x.opt?x.w==-1:!x.weg)&&e.id==x.ziel?'selected':''}>${esc(e.n)}</option>`).join('')}</optgroup>`).join('')}</select>`;
  const zeile=(x,y='')=>`<div class="imp"><span><b>${esc(x.n)}</b><span class="sm mut">${nS(x.s)}</span></span>${y}${wahl(x,p.N.indexOf(x))}</div>`;
  return head('Aus Strong übernehmen')+`<div class="db">${p.neu.length?`<div class="tiles" style="grid-template-columns:repeat(3,1fr)"><div><small>Workouts</small><b>${p.neu.length}</b></div><div><small>Sätze</small><b>${saetze}</b></div><div><small>Übungen</small><b>${p.N.length}</b></div></div>
- <p class="sm mut" style="margin-top:12px">${dat(p.neu[0])} bis ${dat(p.neu.at(-1))}. ${da?nW(da)+' schon vorhanden, werden übersprungen. ':''}${p.weg?`${p.weg} Zeilen ohne lesbaren Satz ausgelassen. `:''}${mitDemo()?'Die erfundenen Beispieldaten werden dabei entfernt. ':''}Pausenzeiten je Übung werden übernommen, wo du hier noch keine eingestellt hast.</p>
+ <p class="sm mut" style="margin-top:12px">${dat(p.neu[0])} bis ${dat(p.neu.at(-1))}. ${da?nW(da)+' schon vorhanden, werden übersprungen. ':''}${p.weg?`${p.weg} Zeilen ohne lesbaren Satz ausgelassen. `:''}Pausenzeiten je Übung werden übernommen, wo du hier noch keine eingestellt hast.</p>
  ${F.length||p.lang.length?`<h2>Bitte entscheiden (${F.length+!!p.lang.length})</h2>${p.lang.length?`<div class="imp"><span><b>Ungewöhnlich lange Dauer</b><span class="sm mut">${nW(p.lang.length)}</span></span><p class="sm mut">Vermutlich nicht beendet. Deine anderen Workouts dauern im Schnitt ${p.mittel} min. Einzelne Werte kannst du unten ändern.</p><div class="chips wrapc">${[`Durchschnitt nehmen (${p.mittel} min)`,'So lassen'].map((l,k)=>btn('impd:'+k,l,'chip',`aria-pressed="${p.dw==k}"`)).join('')}</div>${p.lang.map(({w,alt},i)=>`<label class="dau"><span>${fd(w.d)}<span class="sm mut"> · in Strong ${lange(alt)}</span></span><input class="in" inputmode="numeric" data-dauer="${i}" value="${w.dur}" aria-label="Dauer in Minuten, ${fd(w.d)}"><span class="sm mut">min</span></label>`).join('')}</div>`:''}${F.map(x=>{const i=p.N.indexOf(x);return zeile(x,`<p class="sm mut">${esc(x.frage)}</p><div class="chips wrapc">${x.opt.map((o,k)=>btn(`impo:${i}:${k}`,esc(o.l),'chip',`aria-pressed="${x.w==k}"`)).join('')}</div>`)}).join('')}`:''}
  ${K.length?`<h2>Erkannt (${K.length})</h2><p class="sm mut">Stimmt etwas nicht, wähle die richtige Übung aus.</p>${K.map(x=>zeile(x)).join('')}`:''}`:`<p>${p.w.length?'Alle Workouts aus dieser Datei sind schon da.':'In der Datei steht kein Workout.'}</p>`}</div><div class="df">${p.neu.length?btn('impdo',offen?`Noch ${offen} zu entscheiden`:nW(p.neu.length)+' übernehmen','pri',offen?'disabled style="opacity:.5"':''):btn('back','Fertig','pri')}</div>`},
 sich:()=>{const p=sich,n=p.neu.length,k=p.bw.length+p.gr.length,dat=w=>fd(w.d,{day:'numeric',month:'long',year:'numeric'}),was=n+k+p.own.length;
  return head('Export einlesen')+`<div class="db">${was?`<div class="tiles" style="grid-template-columns:repeat(3,1fr)"><div><small>Workouts</small><b>${n}</b></div><div><small>Körperwerte</small><b>${k}</b></div><div><small>Übungen</small><b>${p.own.length}</b></div></div>${n?`<p class="sm mut" style="margin-top:12px">${dat(p.neu[0])} bis ${dat(p.neu.at(-1))}.</p>`:''}`:'<p>Alles aus dieser Datei ist schon da.</p>'}
- ${p.da?`<p class="sm mut" style="margin-top:8px">${nW(p.da)} schon vorhanden, unverändert.</p>`:''}${p.weg?`<p class="sm mut" style="margin-top:8px">${nW(p.weg)} nicht lesbar, ausgelassen.</p>`:''}${was&&mitDemo()?'<p class="sm mut" style="margin-top:8px">Die erfundenen Beispieldaten werden dabei entfernt.</p>':''}</div><div class="df">${was?btn('sichdo',n?nW(n)+' übernehmen':'Übernehmen','pri'):btn('back','Fertig','pri')}</div>`},
+ ${p.da?`<p class="sm mut" style="margin-top:8px">${nW(p.da)} schon vorhanden, unverändert.</p>`:''}${p.weg?`<p class="sm mut" style="margin-top:8px">${nW(p.weg)} nicht lesbar, ausgelassen.</p>`:''}</div><div class="df">${was?btn('sichdo',n?nW(n)+' übernehmen':'Übernehmen','pri'):btn('back','Fertig','pri')}</div>`},
 leeren:()=>{const n=S.hist.length;return head('Alles löschen?')+`<div class="db"><p>${n?nW(n)+' und alle':'Alle'} Einträge zu Körpergewicht und Größe werden gelöscht.${S.w?' Auch das laufende Workout.':''}</p><p class="sm mut" style="margin-top:8px">Eigene Übungen, Pausenzeiten und Einstellungen bleiben.</p></div><div class="df">${btn('empty',n?nW(n)+' löschen':'Einträge löschen','pri','style="background:var(--del);color:light-dark(#fff,#1c0705)"')}${btn('export','Vorher Export speichern','txt','style="width:100%;margin-top:6px"')}</div>`},
 new:({id})=>{const e=S.own.find(o=>o.id==id),da=e&&benutzt(id),n=e?e.n:q.trim(),w=(a,b)=>a==b?'selected':'';return head(e?'Übung bearbeiten':'Eigene Übung')+`<div class="db"><p class="sm mut">Name</p><input class="in" id="nn" aria-label="Name" value="${esc(n)}"><div id="nd" class="sm" role="status">${doppelt(n,id)}</div><p class="sm mut" style="margin-top:12px">Was wird erfasst?</p><select class="in" id="nt" aria-label="Was wird erfasst?" ${da?'disabled':''}>${Object.entries(TYPES).map(([k,l])=>`<option value="${k}" ${w(k,e?.t)}>${l}</option>`).join('')}</select>${da?'<p class="sm mut" style="margin-top:4px">Fest, weil die Übung schon in Workouts vorkommt.</p>':''}<p class="sm mut" style="margin-top:12px">Gruppe</p><select class="in" id="ng" aria-label="Gruppe">${GR.map(g=>`<option value="${g}" ${w(g,e?e.g:grp)}>${g}</option>`).join('')}</select><p class="sm mut" style="margin-top:12px">Gerät</p><select class="in" id="nk" aria-label="Gerät"><option value="">Keine Angabe</option>${Object.entries(GRT).map(([k,l])=>`<option value="${k}" ${w(k,e?.k)}>${l}</option>`).join('')}</select><label class="row" style="min-height:48px;margin-top:8px"><input type="checkbox" id="nu" ${e?.uni?'checked':''} style="width:22px;height:22px;accent-color:var(--ac)">Links und rechts getrennt</label></div><div class="df">${btn('create',e?'Speichern':'Anlegen','pri')}${e&&!(da&&e.weg)?btn('odel:'+id,da?'Übung ausblenden':'Übung löschen','txt','style="width:100%;margin-top:6px;color:var(--del)"')+(da?'<p class="sm mut" style="text-align:center">Alte Workouts und der Verlauf bleiben.</p>':''):''}</div>`},
 mess:({k,d})=>{const m=MESS[k],x=(S[k]||[]).find(x=>x.d==d);return head(m.n)+`<div class="db"><p class="sm mut">Datum</p><input class="in" type="date" id="md" value="${d||ago(0)}" max="${ago(0)}"><p class="sm mut" style="margin-top:12px">${m.n} in ${m.f}</p><input class="in" id="mv" inputmode="decimal" value="${x?num(x[m.f]):''}"></div><div class="df">${btn('msave','Speichern','pri')}${x?btn('mdel','Eintrag löschen','txt','style="width:100%;margin-top:6px"'):''}</div>`},
@@ -1084,8 +1069,7 @@ mdel:()=>{const{k,d}=stack.at(-1),b=S[k];S[k]=b.filter(x=>x.d!=d);back();render(
 export:()=>datei(`workout-tracker-${iso(new Date)}.json`,JSON.stringify(S,null,1),'Export'),
 defex:()=>datei(`workout-tracker-defekt-${iso(new Date)}.txt`,defekt,'Kopie'),
 defweg:()=>{const b=defekt;localStorage.removeItem(KEYD);defekt=null;render();toast('Kopie gelöscht',()=>{localStorage.setItem(KEYD,b);defekt=b})},
-reset:()=>{const b=S,d=seed();S={...S,hist:S.hist.concat(mitDemo()?[]:d.hist).sort(nachTag),bw:(S.bw||[]).concat(d.bw.filter(x=>!(S.bw||[]).some(y=>y.d==x.d))).sort(nachTag)};shut();render();toast('Beispieldaten geladen',zurueck(b))},
-demoweg:()=>{const b=S;S=ohneDemo();if(S.w?.edit&&istDemo({id:S.w.edit}))S={...S,w:S.w.park||null};shut();render();toast('Beispieldaten entfernt',zurueck(b))},leeren:()=>open('leeren'),sichdo:()=>{const p=sich;shut();sichDo(p)},
+leeren:()=>open('leeren'),sichdo:()=>{const p=sich;shut();sichDo(p)},
 impf:()=>$('#impf').click(),impd:k=>{imp.dw=+k;imp.lang.forEach(x=>x.w.dur=+k?x.alt:imp.mittel);impNeu()},impo:(i,k)=>{impOpt(imp.N[i],+k);impNeu()},impdo:()=>{const p=imp;stack=[];sheet();impDo(p)},
 empty:()=>{const b=S;S={hist:[],own:S.own,bw:[],gr:[],rest:S.rest,uni:S.uni,per:S.per,w:null};rest=null;sel=null;shut();render();toast('Alles gelöscht',zurueck(b))}
 };
