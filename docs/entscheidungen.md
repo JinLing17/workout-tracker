@@ -113,7 +113,7 @@ Beschlossen am 27.12.2026, **umgesetzt** am 27.12.2026 (Branch `uebungsdetails`)
 - Aufbau der Figur: Muskeln und Knochen aus Z-Anatomy (CC BY-SA 4.0, `modell/z-anatomy/`), kräftiger gemacht (`modell/kraeftig.py`), darüber eine Haut gezogen (`modell/haut.py`). Kopf, Fäuste und Knochengewichte aus MakeHuman (CC0, `modell/mensch.py`). Verworfen: gezeichnete Muskelumrisse (wirkten wie Rüstungsplatten), aufgemalte Muskeln (flach), freiliegende Muskeln mit aufgesetztem Kopf (verstörend)
 - `python modell/bauen.py` erzeugt das Modell mit Fäusten, mit `HAND=offen` als Umgebungsvariable das mit flachen Händen (Liegestütz, Dehnen). `node modell/bilder.mjs` zeichnet daraus `prototype/bilder/` und `prototype/koerper.js` (beides nicht von Hand ändern). Stellungen und Geräte aller Übungen stehen in `modell/posen.js`. Die App selbst enthält kein 3D, nur die fertigen Bilder
 - Lizenz: Z-Anatomy und BodyParts3D müssen in der App genannt werden (Verlauf > Körper & Daten), die daraus erzeugte Figur steht unter derselben Lizenz. Bilder aus Strong und Hevy sind nur Stilmuster, nichts daraus wird übernommen
-- Alle 123 Übungen haben Bilder der Figur, auch die kleinen Vorschaubilder. Halteübungen und Ausdauer (außer Rudergerät) haben ein Bild, alle anderen Start und Ende. Übungen aus drei Teilen (`teile`) haben ein Bild je Teil. Neue Übung: Eintrag in `EX` und Stellung in `modell/posen.js`, dann `bilder.mjs`. Eigene Übungen zeigen den Anfangsbuchstaben oder mit `bild` die Bilder einer anderen Übung
+- Alle 124 Übungen haben Bilder der Figur, auch die kleinen Vorschaubilder. Halteübungen und Ausdauer (außer Rudergerät) haben ein Bild, alle anderen Start und Ende. Übungen aus drei Teilen (`teile`) haben ein Bild je Teil. Neue Übung: Eintrag in `EX` und Stellung in `modell/posen.js`, dann `bilder.mjs`. Eigene Übungen zeigen den Anfangsbuchstaben oder mit `bild` die Bilder einer anderen Übung
 
 ## Technik
 
@@ -126,6 +126,13 @@ Beschlossen am 27.12.2026, **umgesetzt** am 27.12.2026 (Branch `uebungsdetails`)
 
 - Schwelle für Steigerungsvorschläge (im Prototyp: alle Arbeitssätze am oberen Ziel, letzter Satz mit RIR ≥ 1)
 - Liste der zusätzlichen Wunschübungen
+
+## Halten (Iso) und Liegestütz auf Griffen
+
+- Jede Übung mit Wiederholungen gibt es auch mit Halten: Menü ⋮, "Mit Halten (Iso)", dann 1 bis 10 Sekunden oder mehr. Gemeint ist Halten bei jeder Wiederholung an der schwersten Stelle
+- Mit Halten hat eigene letzte Werte, eigenen Verlauf und eigene Rekorde (dazu "Haltezeit je Satz" = Wdh. × Sekunden), weil weniger Wiederholungen sonst wie ein Rückschritt aussehen. Einmal genutzt, steht es als eigener Eintrag in der Übungsliste. Technisch: id mit Endung `~h`, Sekunden als `h` am Satz
+- Nicht bei Y-T-W, reinen Halteübungen, Sprüngen und Cardio
+- "Liegestütz" ist auf dem Boden, "Liegestütz auf Griffen" ist eine eigene Übung, weil man tiefer kommt
 
 ## Gespeichertes Workout bearbeiten
 
