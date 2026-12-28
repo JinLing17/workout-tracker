@@ -407,7 +407,6 @@ function syncTimer(){const end=rest&&rest.end>Date.now()?rest.end:null;if(!TIMER
  (end?TIMER.start({endAt:end}):TIMER.cancel()).catch(e=>toast('Pausen-Alarm nicht verfügbar: '+(e.message||e)))}
 
 /* ---------- Trainingslogik ---------- */
-const body=()=>S.bw.at(-1)?.kg??75;
 /* Körpermaße mit Verlauf: Schlüssel im Zustand, Feld am Eintrag. Die Listen sind nach Datum sortiert, je Tag ein Eintrag */
 const MESS={bw:{n:'Körpergewicht',f:'kg',min:20,max:400},gr:{n:'Größe',f:'cm',min:80,max:250}};
 /* Anteil des Körpergewichts, der je Wiederholung bewegt wird. Liegestütz gemessen (Wurm u. a. 2010), Übungen am ganzen Körper 1, der Rest geschätzt nach den Anteilen der Körperteile (de Leva 1996).
@@ -446,16 +445,16 @@ function fmt(e,s){const R=reps(s),k=duo(s.kg,s.kgR,e.t=='wr'?num:signed),any=s.k
 /* Bei Übungen aus drei Teilen zählt für Rekorde die Summe */
 const best=s=>s.rT!=null?s.r+s.rT+s.rW:Math.max(s.r||0,s.rR||0),low=s=>Math.min(s.r,s.rR??s.r,s.rT??s.r,s.rW??s.r);
 const lowS=s=>s.sR!=null?Math.min(s.s,s.sR):s.s;
-/* 1RM der stärkeren Seite */
-const e1=(e,s)=>{const v=[[s.kg,s.r],[s.kgR??s.kg,s.rR]].filter(([,r])=>r>=1&&r<=10).map(([g,r])=>{const k=g+(e.t=='bw'?body():0);return r==1?k:k*(1+r/30)});return v.length?Math.max(...v):null};
+/* 1RM der stärkeren Seite, bei Körpergewichtsübungen mit dem Gewicht vom Tag d. Ohne eingetragenes Gewicht keins */
+const e1=(e,s,d)=>{const w=e.t=='bw'?kgAm(d):0;if(e.t=='bw'&&!w)return null;const v=[[s.kg,s.r],[s.kgR??s.kg,s.rR]].filter(([,r])=>r>=1&&r<=10).map(([g,r])=>{const k=g+w;return r==1?k:k*(1+r/30)});return v.length?Math.max(...v):null};
 const METRICS={wr:[['e1','Geschätztes 1RM','kg'],['kg','Gewicht','kg']],bw:[['r','Wiederholungen','Wdh.'],['kg','Zusatzlast','kg'],['e1','Geschätztes 1RM','kg']],iso:[['s','Haltezeit','s'],['kg','Last','kg']],jump:[['cm','Höhe','cm']],cardio:[['km','Strecke','km'],['min','Zeit','min']]};
 const mets=e=>METRICS[e.t].filter(([m])=>!(m=='e1'&&e.t=='bw'&&(e.part||e.id[0]=='o'))).map(x=>e.weit&&x[0]=='cm'?['cm','Weite','cm']:x).concat(e.halt?[['th','Haltezeit je Satz','s']]:[]);
-const val=(e,s,m)=>m=='th'?(s.r+(s.rR||0))*(s.h||0):m=='e1'?e1(e,s):m=='r'?best(s):m=='s'?Math.max(s.s,s.sR||0):m=='kg'?Math.max(s.kg,s.kgR??s.kg):s[m];
+const val=(e,s,m,d)=>m=='th'?(s.r+(s.rR||0))*(s.h||0):m=='e1'?e1(e,s,d):m=='r'?best(s):m=='s'?Math.max(s.s,s.sR||0):m=='kg'?Math.max(s.kg,s.kgR??s.kg):s[m];
 const work=it=>it.sets.filter(s=>s.k=='a');
 const sess=(id,H=S.hist)=>H.flatMap(h=>h.items.filter(i=>i.e==id&&work(i).length).map(i=>({d:h.d,sets:i.sets,id:h.id,i:h.items.indexOf(i)})));
 /* Beim Bearbeiten zählt als "Zuletzt" nur, was vor diesem Workout war */
 const last=id=>{const n=S.w?.edit?S.hist.findIndex(h=>h.id==S.w.edit):-1;return sess(id,n<0?S.hist:S.hist.slice(0,n)).at(-1)};
-const top=(e,sets,m)=>{const v=sets.filter(s=>s.k=='a').map(s=>val(e,s,m)).filter(x=>x!=null);return v.length?Math.max(...v):null};
+const top=(e,sets,m,d)=>{const v=sets.filter(s=>s.k=='a').map(s=>val(e,s,m,d)).filter(x=>x!=null);return v.length?Math.max(...v):null};
 /* Steigerung nur bei klarer Datenlage: gleiche Last in allen Arbeitssätzen, alle am oberen Ziel, letzter Satz mit RIR >= 1 */
 function suggest(e){const l=last(e.id);if(!l||!e.z||!['wr','bw','iso'].includes(e.t))return;
  const a=l.sets.filter(s=>s.k=='a'),k=a[0].kg;if(a.length<2||a.some(s=>s.kg!=k||(s.kgR??k)!=k))return;
@@ -503,8 +502,8 @@ function startRest(s,set){rest={end:Date.now()+s*1000,len:s,dt:set.dt};beeped=fa
 /* Glocke im Browser. In der App spielt das System dieselbe Glocke, auch bei gesperrtem Handy */
 function beep(){if(TIMER)return;try{[[1,.1,1.5],[2,.055,2.2],[2.76,.045,3],[5.4,.02,5.5]].forEach(([f,v,d])=>{const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.frequency.value=830*f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0005,n+6/d);o.connect(g).connect(ac.destination);o.start();o.stop(n+6/d)})}catch{}}
 function stopSw(){if(!sw)return;sw.s[sw.f]=Math.max(1,Math.round((Date.now()-sw.t)/1000));sw=null}
-function records(items,before){return items.flatMap(it=>{const e=ex(it.e),old=before.flatMap(h=>h.items.filter(x=>x.e==it.e).flatMap(x=>x.sets));if(!old.length)return[];
- return mets(e).filter(([m])=>m!='min').flatMap(([m,l,u])=>{const a=top(e,it.sets,m),b=top(e,old,m);return a!=null&&b!=null&&a>b+.01?[{e,l,u,v:a,old:b}]:[]})})}
+function records(items,before,d){return items.flatMap(it=>{const e=ex(it.e),old=before.flatMap(h=>h.items.filter(x=>x.e==it.e).map(x=>[x.sets,h.d]));if(!old.length)return[];
+ return mets(e).filter(([m])=>m!='min').flatMap(([m,l,u])=>{const a=top(e,it.sets,m,d),v=old.map(([s,t])=>top(e,s,m,t)).filter(x=>x!=null),b=v.length?Math.max(...v):null;return a!=null&&b!=null&&a>b+.01?[{e,l,u,v:a,old:b}]:[]})})}
 
 /* ---------- Import aus anderen Apps ----------
  Namen der Übungen in Strong -> Übung hier */
@@ -624,7 +623,7 @@ const setsN=h=>h.items.reduce((n,i)=>n+i.sets.filter(s=>s.k!='w').length,0);
 /* Name eines Workouts: die beiden Gruppen mit den meisten Sätzen */
 function wName(h){const c={};h.items.forEach(i=>{const g=ex(i.e)?.g;if(g)c[g]=(c[g]||0)+i.sets.length});return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>x[0]).join(' & ')||'Workout'}
 const bestSet=(e,sets)=>{const m=mets(e)[0][0],a=sets.filter(s=>s.k=='a');return a.reduce((x,s)=>!x||(val(e,s,m)??0)>(val(e,x,m)??0)?s:x,null)||sets[0]};
-const prs=h=>records(h.items,S.hist.slice(0,S.hist.indexOf(h)));
+const prs=h=>records(h.items,S.hist.slice(0,S.hist.indexOf(h)),h.d);
 const kpis=h=>{const v=Math.round(vol(h.items,h.d));return`<span class="kpi"><span><small>Dauer</small><b>${h.dur} <i>min</i></b></span>${v?`<span><small>Volumen</small><b>${num(v)} <i>kg</i></b></span>`:''}<span><small>Sätze</small><b>${setsN(h)}</b></span></span>`};
 const prTxt=n=>n==1?'1 Rekord':n+' Rekorde';
 const wCard=h=>{const p=prs(h).length;return`<button class="card" data-a="wo:${h.id}"><span class="row" style="align-items:flex-start"><span class="grow"><span class="ct">${wName(h)}</span><span class="cd">${fd(h.d,{weekday:'long',day:'numeric',month:'long'})}</span>${p?`<span class="prb">${IC.cup}${prTxt(p)}</span>`:''}</span><span class="mini">${bodyMap(heat(effort(h.items)),'','',true)}</span></span>${kpis(h)}
@@ -762,7 +761,7 @@ const vLib=()=>`<h1 style="margin-bottom:14px">Übungen</h1>${filt()}<div id="li
 const KGFEHLT='Trag dein Körpergewicht unter Verlauf, Körper & Daten ein, bis dahin zählt nur die Last.';
 /* Kennzahlen der Detailseite: zusätzlich Volumen je Satz und je Einheit */
 const dMets=e=>load(e)?mets(e).concat([['sv','Volumen je Satz','kg'],['ev','Volumen je Einheit','kg']]):mets(e);
-const dTop=(e,sets,m,d)=>m=='ev'?vol([{e:e.id,sets}],d)||null:m=='sv'?Math.max(...sets.filter(s=>s.k=='a').map(s=>setVol(e,s,d)))||null:top(e,sets,m);
+const dTop=(e,sets,m,d)=>m=='ev'?vol([{e:e.id,sets}],d)||null:m=='sv'?Math.max(...sets.filter(s=>s.k=='a').map(s=>setVol(e,s,d)))||null:top(e,sets,m,d);
 const dNum=v=>num(Math.round(v*10)/10);
 const TABS=[['sum','Übersicht'],['log','Verlauf'],['how','Ausführung']];
 const TAB={
