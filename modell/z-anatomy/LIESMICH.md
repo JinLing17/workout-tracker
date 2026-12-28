@@ -12,5 +12,5 @@ Namensnennung (Pflicht):
 - BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan
 - Z-Anatomy - The open source atlas of anatomy - CC-BY-SA 4.0
 
-Weitergabe unter gleichen Bedingungen: Das gilt für `muskeln.npz`, `figur.npz` und alles daraus Erzeugte: `modell/figur-modell*.js`, `prototype/koerper.js`, `prototype/koerper-frau.js`, `prototype/bilder/`.
+Weitergabe unter gleichen Bedingungen: Das gilt für `muskeln.npz`, `figur.npz` und alles daraus Erzeugte: `modell/figur-modell*.js`, `prototype/koerper.js`, `prototype/bilder/`.
 Der Hinweis steht in der App unter Verlauf > Körper & Daten.

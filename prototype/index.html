@@ -156,10 +156,8 @@ ul{margin:0;padding-left:20px}li{margin:4px 0}
 table{width:100%;border-collapse:collapse;font-size:15px}td{padding:9px 0;border-bottom:1px solid var(--line);vertical-align:top}
 #toast{position:fixed;z-index:5;left:50%;bottom:calc(76px + var(--sb));transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:var(--rad);padding:2px 14px;display:flex;gap:12px;align-items:center;width:max-content;max-width:92%}
 #toast[hidden]{display:none}#toast .neu{display:block}[tabindex="-1"]{outline:none}#voll{margin:8px 16px 0}#voll[hidden]{display:none}#toast button{font-weight:700;text-decoration:underline}
-.figw{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}.figw button{border:2px solid var(--line);border-radius:var(--rad);padding:10px 0 8px;font-weight:600}.figw button[aria-pressed=true]{border-color:var(--ac)}.figw span{display:block;height:210px;margin:0 auto 6px;aspect-ratio:440/960;overflow:hidden}.figw img{height:100%;width:auto;max-width:none;display:block}
 </style>
 <script src="koerper.js" defer></script>
-<script src="koerper-frau.js" defer></script>
 <script src="en.js"></script>
 </head>
 <body>
@@ -493,7 +491,7 @@ const KIND={w:'Aufwärmen',d:'Drop',p:'Rest-Pause'};
 
 /* ---------- Einstellungen ----------
  S.set, hier schon gelesen, weil Zahlen und Namen davon abhängen. Fehlende Werte kommen aus SET0 */
-const SET0={lang:'de',figur:'mann',theme:'auto',pause:180,wach:true,glocke:true,impuls:true};
+const SET0={lang:'de',theme:'auto',pause:180,wach:true,glocke:true,impuls:true};
 let ein={...SET0};try{Object.assign(ein,JSON.parse(localStorage.getItem('wt-proto-1'))?.set)}catch{}
 const EN=(ein.lang=='auto'?(navigator.language||'de').slice(0,2)!='de':ein.lang=='en')&&window.EN||null,LOC=EN?'en-GB':'de-DE',DZ=EN?'.':',';
 document.documentElement.lang=EN?'en':'de';
@@ -748,13 +746,12 @@ let imp=null;const impNeu=()=>{const y=D.querySelector('.db').scrollTop;sheet();
 
 /* ---------- Bilder ----------
  prototype/bilder und koerper.js, erzeugt von modell/bilder.mjs. FOTO: Höhe bei 840 Breite, Folge der Bilder, ihre Namen. Eigene Übungen haben keine oder zeigen mit bild die einer anderen */
-/* Zwei Figuren, gewählt in den Einstellungen. Die Frau hat eigene Bilder (bilder/frau, koerper-frau.js) mit denselben Namen */
-const FRAU=()=>ein.figur=='frau',FO=e=>(FRAU()?window.FOTO_FRAU:window.FOTO)?.[e.bild||e.id],BO=()=>FRAU()?'bilder/frau/':'bilder/';
-const bildK=e=>FO(e)?`<img src="${BO()}${e.bild||e.id}.webp" width="132" height="132" loading="lazy" alt="">`:`<b aria-hidden="true">${esc(e.n[0].toUpperCase())}</b>`;
+const FO=e=>window.FOTO?.[e.bild||e.id];
+const bildK=e=>FO(e)?`<img src="bilder/${e.bild||e.id}.webp" width="132" height="132" loading="lazy" alt="">`:`<b aria-hidden="true">${esc(e.n[0].toUpperCase())}</b>`;
 const klein=(e,a='')=>`<span class="th"${a&&` data-a="${a}"`}>${bildK(e)}</span>`;
 const klickBild=e=>FO(e)?`<button class="th" data-a="info:${e.id}" aria-label="${esc(e.n)} öffnen">${bildK(e)}</button>`:klein(e);
 /* Ablauf einer Übung in Bildern, Antippen öffnet die Großansicht */
-const bildU=(e,k)=>`${BO()}${e.bild||e.id}-${k}.webp`;
+const bildU=(e,k)=>`bilder/${e.bild||e.id}-${k}.webp`;
 const bilder=e=>{const f=FO(e);if(!f)return'';const n=f[1].length;
  return`<div class="mov ${n<2?'eins':n==3?'two drei':'two'}">${[...f[1]].map((k,i)=>`<button data-a="bild:${e.id}:${i}" aria-label="${f[2][i]||'Bild'} vergrößern"><img src="${bildU(e,k)}" width="840" height="${f[0]}" alt="${f[2][i]||'Ausführung'}">${n<2?'':`<span class="sm mut">${n>2&&!e.teile?i+1+'. ':''}${f[2][i]}</span>`}</button>`).join('')}</div>`};
 /* Großansicht: wischen blättert, zwei Finger oder doppelt tippen vergrößert */
@@ -772,15 +769,15 @@ function gvAuf(ev){const p=gp.get(ev.pointerId);if(!p)return;const g=g0;gp.delet
  gvStart(ev)}
 /* Muskelkarte: Bild der Figur von vorn und hinten (koerper.js), jeder Muskel wird hier eingefärbt. fill(m) liefert die Farbe, plain ist die kleine Fassung */
 let KB=null;const KC=new Map;
-function kLaden(){const fig=ein.figur,K=FRAU()?window.KARTE_FRAU:window.KARTE;if(!K)return;const l=u=>new Promise((ok,no)=>{const b=new Image;b.onload=()=>ok(b);b.onerror=no;b.src=u}),d=(b,s)=>{const c=document.createElement('canvas');c.width=K.b/s;c.height=K.h/s;const x=c.getContext('2d');x.imageSmoothingEnabled=b.glatt;x.imageSmoothingQuality='high';x.drawImage(b,0,0,c.width,c.height);return x.getImageData(0,0,c.width,c.height)};
- Promise.all([l(K.form),l(K.muskel)]).then(([f,m])=>{if(fig!=ein.figur)return;f.glatt=true;m.glatt=false;KB=[1,4].map(s=>({f:d(f,s),m:d(m,s),fig}));render();if(D.open)sheet()}).catch(console.error)}
+function kLaden(){const K=window.KARTE;if(!K)return;const l=u=>new Promise((ok,no)=>{const b=new Image;b.onload=()=>ok(b);b.onerror=no;b.src=u}),d=(b,s)=>{const c=document.createElement('canvas');c.width=K.b/s;c.height=K.h/s;const x=c.getContext('2d');x.imageSmoothingEnabled=b.glatt;x.imageSmoothingQuality='high';x.drawImage(b,0,0,c.width,c.height);return x.getImageData(0,0,c.width,c.height)};
+ Promise.all([l(K.form),l(K.muskel)]).then(([f,m])=>{f.glatt=true;m.glatt=false;KB=[1,4].map(s=>({f:d(f,s),m:d(m,s)}));render();if(D.open)sheet()}).catch(console.error)}
 const RGB=new Map,rgb=(c,k)=>{k+=c;if(!RGB.has(k)){const p=document.createElement('i');p.style.color=c;document.body.append(p);const x=document.createElement('canvas').getContext('2d');x.fillStyle=getComputedStyle(p).color;p.remove();x.fillRect(0,0,1,1);RGB.set(k,x.getImageData(0,0,1,1).data)}return RGB.get(k)};
 /* Kleine Figuren in Listen sind teuer, deshalb entstehen sie nach dem Zeichnen der Seite, eine nach der anderen */
 const KW=new Map;let kwT=0;
 function kNach(){kwT=0;for(const[id,f]of KW){KW.delete(id);const b=document.querySelector(`img[data-kn="${id}"]`);if(!b)continue;b.src=f();b.removeAttribute('data-kn');break}if(KW.size)kwT=setTimeout(kNach)}
 let kwN=0;
 function bodyMap(fill,act,label,plain){const cls=plain?'':` class="karte" role="img" aria-label="${label}"${act?` data-karte="${act}"`:''}`,box=`viewBox="0 0 880 960"`;if(!KB)return`<svg ${box}${plain?' aria-hidden="true"':cls}></svg>`;
- const cs=KARTE.muskeln.map(m=>fill(m)||''),art=getComputedStyle(document.documentElement).getPropertyValue('--mus')+matchMedia('(prefers-color-scheme:dark)').matches+document.documentElement.dataset.theme+KB[0].fig,key=plain+cs.join()+art;
+ const cs=KARTE.muskeln.map(m=>fill(m)||''),art=getComputedStyle(document.documentElement).getPropertyValue('--mus')+matchMedia('(prefers-color-scheme:dark)').matches+document.documentElement.dataset.theme,key=plain+cs.join()+art;
  const mal=()=>{let u=KC.get(key);if(u)return u;const{f,m}=KB[plain?1:0],C=cs.map(c=>c&&rgb(c,art)),o=new ImageData(f.width,f.height),a=f.data,z=o.data;for(let p=0;p<z.length;p+=4){const n=m.data[p],c=C[n],s=a[p]/255;z[p+3]=a[p+3];for(let d=0;d<3;d++)z[p+d]=c?c[d]*Math.min(1,s*1.12):a[p]}
   const c=document.createElement('canvas');c.width=f.width;c.height=f.height;c.getContext('2d').putImageData(o,0,0);u=c.toDataURL('image/webp',.92);const V=[...KC.keys()].filter(k=>k.startsWith('true')==!!plain);if(V.length>=(plain?400:20))KC.delete(V[0]);KC.set(key,u);return u};
  if(plain&&!KC.has(key)){KW.set(++kwN,mal);kwT||=setTimeout(kNach);return`<img data-kn="${kwN}" width="70" height="76" alt="">`}
@@ -1075,17 +1072,15 @@ function doppelt(n,id){const f=s=>falten(s).n.replace(/[^a-z0-9]+/g,' ').trim(),
  return e.weg?`<p style="margin-top:6px">„${N}“ gibt es schon, ist aber ausgeblendet.</p>${btn('oshow:'+e.id,'Wieder einblenden','txt','style="padding:0"')}`:`<p style="margin-top:6px">„${N}“ gibt es schon.</p>`}
 const ja=(k,l)=>`<label class="row" style="min-height:48px"><input type="checkbox" data-ein="${k}" ${ein[k]?'checked':''} style="width:22px;height:22px;accent-color:var(--ac)">${l}</label>`;
 const spracheW=()=>chipW('ein:lang:',[['auto','Wie das Handy'],['de','Deutsch'],['en','English']],ein.lang),themaW=()=>chipW('ein:theme:',[['auto','Wie das Handy'],['light','Hell'],['dark','Dunkel']],ein.theme);
-const figurW=()=>`<div class="figw">${[['mann','Mann',window.KARTE],['frau','Frau',window.KARTE_FRAU]].map(([k,l,K])=>btn('ein:figur:'+k,(K?`<span><img src="${K.form}" alt=""></span>`:'')+l,'',`aria-pressed="${ein.figur==k}"`)).join('')}</div>`;
 const pauseW=()=>`<label class="sm mut" for="ep">Pause, wenn für die Übung nichts eingestellt ist</label><select class="in" id="ep" data-ein="pause" style="margin:6px 0">${PZ.map(p=>`<option value="${p}" ${p==ein.pause?'selected':''}>${p?mmss(p):'Aus'}</option>`).join('')}</select><p class="sm mut">Halteübungen bleiben bei 1:00, Cardio ohne Pause.</p>${ja('glocke','Glocke am Ende der Pause')}${ja('impuls','Vibration am Ende der Pause')}`;
 /* Einrichtung beim ersten Start in drei Schritten, alles freiwillig und später änderbar. einr = offen, beim Schließen gilt sie als erledigt */
 let einr=false;const START=['Willkommen','Über dich','Beim Training'];
 const messW=k=>{const m=MESS[k],x=S[k].at(-1);return`<label class="sm mut" for="s${k}" style="display:block;margin-top:14px">${m.n} in ${m.f}</label><input class="in" id="s${k}" inputmode="decimal" autocomplete="off" value="${x?num(x[m.f]):''}" style="margin-top:6px">`};
 const DLG={
-start:({n=0})=>head(START[n])+`<div class="db"><p class="sm mut">Schritt ${n+1} von 3</p>${[()=>`<h2>Sprache</h2>${spracheW()}<h2>Figur</h2><p class="sm mut">Zeigt dir die Ausführung der Übungen und welche Muskeln du trainiert hast.</p>${figurW()}`,
+start:({n=0})=>head(START[n])+`<div class="db"><p class="sm mut">Schritt ${n+1} von 3</p>${[()=>`<h2>Sprache</h2>${spracheW()}<h2>Aussehen</h2>${themaW()}`,
  ()=>`${messW('gr')}${messW('bw')}<p class="sm mut" style="margin-top:14px">Beides ist freiwillig. Dein Gewicht zählt beim Volumen von Klimmzügen, Dips, Liegestützen und Ähnlichem mit. Den Verlauf findest du später unter Verlauf, Körper.</p>`,
- ()=>`<h2>Aussehen</h2>${themaW()}<h2>Pause</h2>${pauseW()}<h2>Im Workout</h2>${ja('wach','Bildschirm anlassen')}<h2>Du kommst von Strong?</h2><p class="sm mut" style="margin-bottom:10px">In Strong: Einstellungen, Daten exportieren. Die CSV-Datei hier auswählen.</p><input type="file" id="impf" hidden>${btn('impf','Strong-Datei auswählen')}`][n]()}</div><div class="df">${btn('stweiter',n<2?'Weiter':'Loslegen','pri')}${n<2?btn('stende','Überspringen','txt','style="width:100%;margin-top:6px"'):'<p class="sm mut" style="text-align:center;margin-top:10px">Alles lässt sich später in den Einstellungen ändern.</p>'}</div>`,
+ ()=>`<h2>Pause</h2>${pauseW()}<h2>Im Workout</h2>${ja('wach','Bildschirm anlassen')}<h2>Du kommst von Strong?</h2><p class="sm mut" style="margin-bottom:10px">In Strong: Einstellungen, Daten exportieren. Die CSV-Datei hier auswählen.</p><input type="file" id="impf" hidden>${btn('impf','Strong-Datei auswählen')}`][n]()}</div><div class="df">${btn('stweiter',n<2?'Weiter':'Loslegen','pri')}${n<2?btn('stende','Überspringen','txt','style="width:100%;margin-top:6px"'):'<p class="sm mut" style="text-align:center;margin-top:10px">Alles lässt sich später in den Einstellungen ändern.</p>'}</div>`,
 opt:()=>{return head('Einstellungen')+`<div class="db"><h2 style="margin-top:6px">Sprache</h2>${spracheW()}
- <h2>Figur</h2>${figurW()}
  <h2>Aussehen</h2>${themaW()}
  <h2>Pause</h2>${pauseW()}
  <h2>Im Workout</h2>${ja('wach','Bildschirm anlassen')}
@@ -1199,7 +1194,7 @@ opt:()=>open('opt'),
 stweiter:()=>{const n=stack.at(-1).n||0;if(n==1){const alt={gr:S.gr,bw:S.bw};for(const k of['gr','bw']){const v=$('#s'+k).value.trim(),x=S[k].at(-1);if(v&&(!x||v!=num(x[MESS[k].f]))&&!messSetz(k,ago(0),v,ago(0))){Object.assign(S,alt);$('#s'+k).focus();return}}save()}
  $('#toast').hidden=true;n<2?open('start',{n:n+1}):shut()},stende:()=>shut(),
 /* Die Sprache steckt in Namen und Zahlen, deshalb lädt die Seite dafür neu und öffnet die Einstellungen wieder */
-ein:(k,v)=>{if(ein[k]==v)return;ein[k]=v;save();if(k=='lang'){if(!einr)try{sessionStorage.setItem('opt',1)}catch{}location.reload();return}if(k=='figur')kLaden();thema();const y=D.querySelector('.db').scrollTop;render();sheet();D.querySelector('.db').scrollTop=y},
+ein:(k,v)=>{if(ein[k]==v)return;ein[k]=v;save();if(k=='lang'){if(!einr)try{sessionStorage.setItem('opt',1)}catch{}location.reload();return}thema();const y=D.querySelector('.db').scrollTop;render();sheet();D.querySelector('.db').scrollTop=y},
 bild:(id,i)=>open('bild',{id,i:+i}),gvz:i=>gvZeig(+i),filt:()=>open('filt'),
 fs:(k,v)=>{if(k=='sort'){S.sort=v;save()}else FI[k]=FI[k]==v?'':v;filtNeu()},fs0:()=>{FI={mus:FI.mus};S.sort='oft';save();filtNeu()},
 mus:m=>{$('#mn').innerHTML='<b style="color:var(--ink)">'+ST[m]+'</b>'},
