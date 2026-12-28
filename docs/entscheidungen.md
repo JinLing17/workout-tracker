@@ -104,6 +104,8 @@ Beschlossen am 27.12.2026, **umgesetzt** am 27.12.2026 (Branch `uebungsdetails`)
 - Jede Einheit und jede Übung ist eine eigene Karte auf abgesetztem Hintergrund. Feste Rollen: große fette Zahl = Wert, kleine graue Zeile = Bezeichnung, Gold = Rekord
 - Workouts heißen nach den beiden Gruppen mit den meisten Sätzen (z. B. "Rücken & Brust")
 - Hauptmuskeln groß und gefüllt, unterstützende klein und nur umrandet, in getrennten Blöcken
+- Alle Diagramme (Verlauf, je Übung, Körpergewicht) zeigen den Durchschnitt je Zeitraum: Einzeln, Woche (Standard, ab Montag) oder Monat. Die Wahl gilt überall und bleibt gespeichert. Angezeigt werden die letzten 30 Punkte. Rekorde und die Workout-Karten zeigen weiter einzelne Werte
+- Bereich Training: unter dem Startknopf die letzten zehn Workouts, "Weitere anzeigen" lädt je 20 nach, wie im Verlauf
 - Bereich Verlauf: Diagramm oben (Volumen, Sätze oder Dauer), darunter alle Workouts. Kalender sowie Körper & Daten haben eigene Reiter
 - Nach dem Beenden: Zusammenfassung mit Dauer, Volumen, Sätzen, Rekorden (mit altem Wert), trainierten Muskeln und Übungen. Dieselbe Ansicht öffnet sich später aus dem Verlauf
 - Bilder der Übungen und Muskelkarte zeigen dieselbe Figur, Vorbild ist Strong (`docs/referenz/strong-*.png`): eine durchgehende helle Haut, unter der die Muskeln leicht sichtbar sind, kurzes dunkles Haar, dunkle Hose. In den Übungsbildern Hauptmuskeln orange, Hilfsmuskeln blassrot, Hintergrund immer weiß. Arbeiten Gesäß oder Hüftbeuger, scheinen sie durch die Hose
