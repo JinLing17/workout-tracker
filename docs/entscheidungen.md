@@ -114,6 +114,11 @@ Beschlossen am 27.12.2026, **umgesetzt** am 27.12.2026 (Branch `uebungsdetails`)
 - Muskelkarte (Übung, laufendes Workout, Zusammenfassung, Verlauf): die Figur von vorn und hinten. Die App färbt die Muskeln selbst ein. Antippen nennt den Namen und umrandet genau diesen Muskel (vorn und hinten, beide Seiten), kein Kasten um das ganze Bild. Dazu passende Einträge auf derselben Seite werden mit umrandet: Muskelnamen, Zeilen der Satzliste und die Übungen eines gespeicherten Workouts. Nochmal oder daneben tippen hebt die Auswahl auf
 - Trainierte Muskeln eines Workouts: Farbe und Balken folgen gleichmäßig den Sätzen, von fast weiß bis voll rot ab 8 Sätzen (vorher ab 5 und schon ein Satz kräftig, dadurch sah alles gleich aus). Unterstützende Sätze zählen halb, Aufwärmsätze nicht. Feste Skala, damit Workouts untereinander vergleichbar bleiben. Darunter die direkt trainierten Muskeln als Balken (kräftig = direkt, blass = unterstützend, "3 + 6"), nur unterstützende klein mit Anzahl. Dieselbe Ansicht im laufenden Workout und in der Zusammenfassung
 - Aufbau der Figur: Muskeln und Knochen aus Z-Anatomy (CC BY-SA 4.0, `modell/z-anatomy/`), kräftiger gemacht (`modell/kraeftig.py`, dort auch die Breite: 8 % schmaler als zuerst, der Hals auf die Breite des Kopfs gebracht, damit der Kopf zum Körper passt), darüber eine Haut gezogen (`modell/haut.py`). Kopf, Fäuste und Knochengewichte aus MakeHuman (CC0, `modell/mensch.py`). Verworfen: gezeichnete Muskelumrisse (wirkten wie Rüstungsplatten), aufgemalte Muskeln (flach), freiliegende Muskeln mit aufgesetztem Kopf (verstörend)
+- Eine Figur, ein Mann, etwas weniger muskulös als zuerst; die Muskelstränge an Brust und Bauch liegen unter einer glatten Haut (`modell/gestalt.py`). **Verworfen am 28.12.2026: Frau als zweite Figur.** Sie war aus der männlichen Anatomie umgeformt und sah unnatürlich aus. Ein gleichwertiges offenes Muskelmodell einer Frau aus Körperscans gibt es nach unserer Suche nur für Hüfte und Beine; das modellierte Modell von CheRa (Sketchfab, CC BY) wollte Fabian nicht
+- Griff: Stangen und Hanteln liegen dort, wo sich die Finger der Faust schließen (`HOHL` in `modell/figur.js`), gemessen am Modell. Verschränkte Arme und aufgestützte Hände nutzen das Modell mit flachen Händen. Bilder nicht nur als kleine Vorschau prüfen: Fehler an Händen sieht man erst groß
+- Griff messen statt ansehen: jede Faust muss die Stange umschließen. Die Kettlebell wird bei Goblet, Cossack mit Gewicht, Pistol mit Gewicht und Halo an beiden Seiten des Griffs gehalten, die Kurzhantel beim Überkopfstrecken liegt mit der oberen Scheibe auf beiden Handflächen
+- Hand- und Sprunggelenk: Fuß und Hand ziehen die Haut nur direkt am Gelenk mit. Dazwischen liegt je ein halb gedrehter Knochen (`HALB` in `modell/figur.js`), sonst wird das Gelenk im Knick flach. Der Unterarm ist zur Hand hin gedreht und das Handgelenk 20 % dicker als in der Vorlage (`unterarm`, `handgelenk` in `modell/haut.py`)
+- Boden: kein Körperteil liegt mehr als etwa 1 cm unter Boden oder Matte (Ausnahme Schwimmen, im Wasser). Im Zehenstand knicken die Zehen am Ballen ab (`zh` in `modell/posen.js`, Gewichte `fussgewicht` in `modell/bauen.py`). Flache Hände brauchen als Ziel mindestens 6 cm Höhe, auf der Matte 7 cm
 - `python modell/bauen.py` erzeugt das Modell mit Fäusten, mit `HAND=offen` als Umgebungsvariable das mit flachen Händen (Liegestütz, Dehnen). `node modell/bilder.mjs` zeichnet daraus `prototype/bilder/` und `prototype/koerper.js` (beides nicht von Hand ändern). Stellungen und Geräte aller Übungen stehen in `modell/posen.js`. Die App selbst enthält kein 3D, nur die fertigen Bilder
 - Lizenz: Z-Anatomy und BodyParts3D müssen in der App genannt werden (Einstellungen > Über die App), die daraus erzeugte Figur steht unter derselben Lizenz. Bilder aus Strong und Hevy sind nur Stilmuster, nichts daraus wird übernommen
 - Alle 225 Übungen haben Bilder der Figur, auch die kleinen Vorschaubilder. Halteübungen und Ausdauer (außer Rudergerät) haben ein Bild, kleine Übungen für ein Gelenk Start und Ende, die übrigen einen Ablauf aus drei oder vier Bildern (`zeig` am Ende von `modell/posen.js`). Übungen aus drei Teilen (`teile`) haben ein Bild je Teil. Neue Übung: Eintrag in `EX` und Stellung in `modell/posen.js`, dann `bilder.mjs`. Eigene Übungen zeigen den Anfangsbuchstaben oder mit `bild` die Bilder einer anderen Übung
@@ -173,7 +178,13 @@ Beschlossen und **umgesetzt** am 28.12.2026 (Branch `ablaufbilder`), im Browser 
 - "Weitere anzeigen" lädt die Karten im Hintergrund, die App bleibt dabei bedienbar. Beim Wechsel des Reiters beginnt die Liste wieder bei zehn
 - Jeder der 39 Muskeln (auch jeder Teil) hat mindestens drei Übungen, bei denen er Hauptmuskel ist (28.12.2026). Dafür kamen 101 Übungen dazu
 - Varianten mit anderer Ausführung, Haltung oder anderem Gerät sind eigene Übungen, mit eigenem Verlauf. Sie stehen in der Ausführung unter "Varianten" mit Bild und lassen sich antippen. `FAM` in `index.html` legt fest, welche Übungen aufeinander verweisen
-- Was nur eine Kleinigkeit ändert (Pause, Halten, Zusatzgewicht, Griffbreite), bleibt Text unter "Kleine Abwandlungen"
+- Jede Übung hat drei bis vier Hinweise unter "So geht es": Einrichten, Bewegen, häufigster Fehler. Quellen und wie gut jede Übung belegt ist stehen in [ausfuehrung.md](ausfuehrung.md). Neue oder geänderte Hinweise dort eintragen.
+- Was nur eine Kleinigkeit ändert (Halten, Griffbreite), bleibt Text unter "Kleine Abwandlungen"
+- Jeder der 39 Muskeln hat mindestens zwei Steigerungen, bei denen er Hauptmuskel ist (28.12.2026). Sie stehen in der Ausführung unter "Steigerung", von leicht nach schwer, die aktuelle Übung ist markiert. `STEIG` und `STUFE` in `index.html`
+  - Gleiche Bewegung mit Last, Hilfe oder anderem Hebel (Cossack Squat mit Gewicht) ist eine Stufe derselben Übung: eigenes Bild (`Übung_stufe` in `posen.js`) und Anleitung, wo das Gewicht hinkommt. Eingetragen wird sie bei der Übung, damit der Verlauf zusammenbleibt
+  - Eine andere Bewegung (Pistol Squat) ist eine eigene Übung und lässt sich antippen
+  - Bei Muskeln, die vor allem mit Gewichten trainiert werden, ist die nächste Stufe eine schwerere Art derselben Übung (langsam ablassen, Pause). Sie nutzt ein vorhandenes Bild
+  - Wann es weitergeht, steht bei jeder der 225 Übungen, auch ohne eigene Stufen. Wiederholungen aus dem Zielbereich der Übung
 - Übungen filtern nach Gerät und ob schon trainiert, zusätzlich zu Suche und Gruppe. Sortieren: Meine zuerst (Standard), Zuletzt gemacht, Lange nicht gemacht, Am häufigsten, Name. Die Sortierung bleibt gespeichert, Filter gelten bis zur nächsten Auswahl. Eigene Übungen können ein Gerät bekommen
 
 ## Einstellungen und Sprache
@@ -187,6 +198,15 @@ Beschlossen und **umgesetzt** am 28.12.2026 (Branch `einstellungen`), im Browser
 - Die Benachrichtigungen der Pause folgen der Sprache der App. Ohne Glocke kommt die Benachrichtigung am Ende lautlos
 - "Alles löschen" behält die Einstellungen
 - Die Streifen hinter Status- und Navigationsleiste übernehmen die Farbe der Seite (`AppearancePlugin`), sonst wären die Symbole unsichtbar, wenn App und Handy verschieden hell sind
+
+## Einrichtung beim ersten Start
+
+Beschlossen und **umgesetzt** am 28.12.2026 (Branch `figur-und-einrichtung`), im Browser und im Emulator geprüft, noch nicht auf einem echten Handy.
+
+- Drei kurze Schritte: Sprache und Aussehen; Größe und Körpergewicht; Pause, Glocke, Vibration, Bildschirm, Import aus Strong. Alles freiwillig, "Überspringen" beendet sie
+- Größe und Gewicht werden als heutiger Eintrag im Verlauf gespeichert, nicht als eigene Einstellung
+- Erscheint nur, wenn noch nichts gespeichert ist. Wer schon Daten hat, sieht sie nach dem Update nicht. Auch nach "Alles löschen" kommt sie nicht wieder
+- Zurück geht einen Schritt zurück. Sprachwechsel lädt die Seite neu und bleibt in der Einrichtung
 
 ## Aus der UX-Prüfung
 
@@ -225,6 +245,7 @@ Beschlossen und **umgesetzt** am 28.12.2026 (Branch `iphone-web`). Geprüft in E
 - Ohne Netz: Oberfläche sofort, die Bilder (rund 17 MB) lädt der erste Start im Hintergrund nach. Muss vollständig offline gehen (Vorgabe): Die Startseite zeigt den Stand in Prozent, bis alles da ist, danach steht in den Einstellungen "Offline bereit". Nach einem Abbruch lädt die App von selbst weiter. Eine neue Fassung gilt erst, wenn die App ganz geschlossen war, geladen werden dann nur geänderte Bilder
 - Bewusst schwächer als Android: Das Pausenende meldet sich nur bei offener App und eingeschaltetem Bildschirm, das steht auch im Timer. Dokumentiert sind für Web-Apps nur Benachrichtigungen über einen Server, und den gibt es nicht. Vibration kann das iPhone im Browser nicht, der Schalter fehlt dort
 - In Safari steht auf der Startseite der Hinweis, die App zuerst zum Home-Bildschirm hinzuzufügen: Safari darf Daten nach sieben Tagen Nutzung ohne Besuch der Seite löschen
+- Die Einrichtung beim ersten Start kommt auf dem iPhone erst in der App vom Home-Bildschirm, nicht in Safari. Sonst verdeckt sie den Hinweis, und die Angaben landen am falschen Ort
 - Export auf dem iPhone über das Teilen-Menü, eine automatische Sicherung gibt es nicht
 - Braucht iOS 17.5 (Farben mit `light-dark()`), ältere Browser zeigen einen Hinweis. Bildschirm anlassen klappt vom Home-Bildschirm laut WebKit ab iOS 18.4
 - Am iPhone zu prüfen: Glocke (auch im Lautlos-Modus und neben laufender Musik), Export und Einlesen, Abstände oben und unten, Start ohne Netz

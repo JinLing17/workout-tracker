@@ -34,6 +34,21 @@ def hals(P):
     x, y = np.abs(P[:, 0]), P[:, 1]; Q = P.copy(); w = glocke((y - 1.385) / .085) * glocke((.115 - x) / .055); Q[:, 0] *= 1 + .30 * w; Q[:, 2] = -.022 + (P[:, 2] + .022) * (1 + .10 * w); return Q
 
 
+def handgelenk(P, mehr=.20):
+    """Das Handgelenk der Vorlagen ist mit 14 cm Umfang zu dünn für die kräftigen Unterarme"""
+    s = np.where(P[:, :1] < 0, -1, 1) * [1, 0, 0] + [0, 1, 1]; Q = P * s; a, h = np.array([.217, 1.118, -.040]), np.array([.268, .845, .035]); u = einh(h - a)
+    w = Q - h; t = w @ u; q = w - np.outer(t, u); g = mehr * glocke((t + .135) / .10) * glocke((.055 - t) / .06) * (np.linalg.norm(q, axis=1) < .07) * (Q[:, 0] > .195); return (Q + q * g[:, None]) * s
+
+
+def unterarm(P, grad=95):
+    """Das Muskelmodell steht mit den Handflächen nach vorn, die Hände der Figur mit dem Daumen nach vorn. Der Unterarm dreht sich dafür vom Ellbogen bis zum Handgelenk mit, sonst trifft seine breite auf ihre schmale Seite"""
+    a, h = np.array([.217, 1.118, -.040]), np.array([.268, .845, .035]); l = np.linalg.norm(h - a); u = (h - a) / l; s = np.where(P[:, :1] < 0, -1, 1) * [1, 0, 0] + [0, 1, 1]
+    Q = P * s; w = Q - a; t = w @ u / l; laengs = np.outer(w @ u, u); q = w - laengs; am = (t > 0) & (np.linalg.norm(q, axis=1) < .085) & (Q[:, 0] > np.interp(Q[:, 1], [.70, 1.06, 1.25], [.198, .168, .158]))
+    g = np.radians(grad) * np.clip((t - .06) / .88, 0, 1); g = g * am; d = q * np.cos(g)[:, None] + np.cross(u, q) * np.sin(g)[:, None]
+    quer = einh(np.array([1., 0, 0]) - u[0] * u); d -= .0085 * glocke((t - .40) / .52)[:, None] * quer  # zur Mitte der Hand
+    return handgelenk(np.where(am[:, None], a + laengs + d, Q) * s)
+
+
 def schritt(P):
     """Schritt: bleibt glatt wie bei einer Puppe"""
     x, y = np.abs(P[:, 0]), P[:, 1]; return np.maximum(glocke((.075 - x) / .03) * glocke((.895 - y) / .03) * glocke((y - .755) / .03), glocke((.045 - x) / .03) * glocke((.975 - y) / .04) * glocke((y - .84) / .03) * (P[:, 2] < -.03))  # vorn, dahinter das Steißbein

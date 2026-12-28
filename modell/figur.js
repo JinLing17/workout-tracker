@@ -15,7 +15,8 @@ const kurz=(a,b)=>{a=nrm(a);b=nrm(b);const v=cross(a,b),c=dot(a,b);if(c<-.9999)r
 const dirMix=(a,b,u)=>app(slerp(EINS,kurz(a,b),u),nrm(a));
 
 /* ---------- Skelett ---------- */
-const J=K.gelenke,GRIFF=.085,L={};for(const s of'LR'){L['oa'+s]=len(sub(J['ua'+s],J['oa'+s]));L['ua'+s]=len(sub(J['hand'+s],J['ua'+s]));L['os'+s]=len(sub(J['us'+s],J['os'+s]));L['us'+s]=len(sub(J['fuss'+s],J['us'+s]))}
+/* Abstand vom Handgelenk zum Griff: bei der flachen Hand zwischen den Fingern, bei der Faust dort, wo sich die Finger schließen, HOHL zur Handfläche hin */
+const J=K.gelenke,HOHL=.020,L={};for(const s of'LR'){L['oa'+s]=len(sub(J['ua'+s],J['oa'+s]));L['ua'+s]=len(sub(J['hand'+s],J['ua'+s]));L['os'+s]=len(sub(J['us'+s],J['os'+s]));L['us'+s]=len(sub(J['fuss'+s],J['us'+s]))}
 const zwei=(S,T,a,b,pol)=>{const v=sub(T,S),d=Math.min(len(v),(a+b)*.9985),x=nrm(v),c=(a*a+d*d-b*b)/(2*d),h=Math.sqrt(Math.max(0,a*a-c*c)),p=nrm(add(pol,x,-dot(pol,x)));return{m:add(add(S,x,c),p,h),e:add(S,x,d)}};
 /* Stellung aus posen.js: u = 0 ist Start, u = 1 Ende. L und R überschreiben Angaben für eine Seite */
 /* Haltung zwischen A und B, t von 0 bis 1. Fehlt eine Angabe auf einer Seite, gilt die der anderen, bei Winkeln 0 */
@@ -29,19 +30,20 @@ function stellung(P,u='a'){const A=P[u]||(u=='m'?misch(P.a,P.b,.5):P.a),w=(s,k,d
  const n=A.n||0,r=A.r||0,k=A.k||0,W=ry(A.w||0),dr=x=>mm(W,mm(rx(n),mm(ry(A.ro||0),rx(x))));q.becken=[A.hx||0,...A.h];
  R.becken=dr(0);R.bauch=dr(r*.5);R.brust=dr(r);R.hals=dr(r+k*.5);R.kopf=dr(r+k);
  const kette=(c,p)=>q[c]=add(q[p],app(R[p],sub(J[c],J[p])));kette('bauch','becken');kette('brust','bauch');kette('hals','brust');kette('kopf','hals');q.scheitel=add(q.kopf,app(R.kopf,sub(J.scheitel,J.kopf)));
- const last=A.auf?add(q.brust,app(R.brust,sub(A.auf,J.brust))):A.schoss?add(q.becken,app(R.becken,sub(A.schoss,J.becken))):null,hz=[];
+ let last=A.auf&&A.auf!='hand'?add(q.brust,app(R.brust,sub(A.auf,J.brust))):A.schoss?add(q.becken,app(R.becken,sub(A.schoss,J.becken))):null,hz=[];
+ const GRIFF=P.offen?.085:.075,innen=(f,q,m)=>P.offen?[0,0,0]:mul(nrm(cross(f,q)),-m*HOHL);
  for(const s of'LR'){const m=s=='L'?1:-1,sp=v=>[v[0]*m,v[1],v[2]],sch='schulter'+s,oa='oa'+s,ua='ua'+s,ha='hand'+s;
   /* Gilt für diese Seite ein Ziel (g, gx) oder eine Richtung (oa, ua)? */
-  const X=A[s]||{},ziel=X.g?true:X.oa?false:!!(A.g||A.gx!=null),rel=v=>w(s,'rel')?app(R.brust,sp(v)):sp(v),hf=w(s,'hf'),pol=w(s,'e',[1,-1,-.3]),offen=hf&&ziel;
+  const X=A[s]||{},ziel=X.g?true:X.oa?false:!!(A.g||A.gx!=null),rel=v=>w(s,'rel')?app(R.brust,sp(v)):sp(v),hf=w(s,'hf'),pol=w(s,'e',[1,-1,-.3]),offen=hf&&ziel,hq=w(s,'hq'),quer=hq?rel(hq):{ob:[m,0,0],un:[-m,0,0],ne:[0,0,-1],st:[0,-1,0]}[w(s,'hand')||P.hand||'ob'];let weg=[0,0,0]; /* weg = vom Unterarm zum Hohlraum der Faust */
   q[sch]=add(q.brust,app(R.brust,add(sub(J[sch],J.brust),[0,A.hub||0,0])));R[sch]=R.brust;const d0=nrm(sub(J[ua],J[oa])),f0=nrm(sub(J[ha],J[ua])),ach0=nrm(cross(d0,f0));let E,H,d,f;
-  for(let i=0;i<3;i++){q[oa]=add(q[sch],app(R[sch],sub(J[oa],J[sch])));
+  for(let i=0;i<6;i++){q[oa]=add(q[sch],app(R[sch],sub(J[oa],J[sch])));
    if(!ziel){d=nrm(rel(w(s,'oa')));f=nrm(rel(w(s,'ua')));E=add(q[oa],d,L[oa]);H=add(E,f,L[ua])}
-   else{const G=last&&A.gx!=null?[A.gx*m,last[1],last[2]]:sp(w(s,'g')),t=zwei(q[oa],G,L[oa],L[ua]+(offen?0:GRIFF),sp(pol));E=t.m;d=nrm(sub(E,q[oa]));f=nrm(sub(t.e,E));H=add(E,f,L[ua])}
+   else{const G=sub(last&&A.gx!=null?[A.gx*m,last[1],last[2]]:sp(w(s,'g')),weg),t=zwei(q[oa],G,L[oa],L[ua]+(offen?0:GRIFF),sp(pol));E=t.m;d=nrm(sub(E,q[oa]));f=nrm(sub(t.e,E));H=add(E,f,L[ua]);if(!offen)weg=innen(f,quer,m)}
    R[sch]=mm(slerp(EINS,kurz(app(R.brust,d0),d),.24),R.brust)}
   let ach=cross(d,f);if(len(ach)<.12){const v=!ziel?cross(d,add(f,R.brust[2],.5)):cross(d,sub(d,nrm(sp(pol))));ach=add(ach,nrm(v),.12-len(ach))}
   q[ua]=E;q[ha]=H;const voll=von(d0,ach0,d,ach),mini=mm(kurz(app(R[sch],d0),d),R[sch]);R['oa1'+s]=slerp(mini,voll,.45);R['oa2'+s]=voll;
-  const F2=hf?nrm(rel(hf)):f,hq=w(s,'hq'),quer=hq?rel(hq):{ob:[m,0,0],un:[-m,0,0],ne:[0,0,-1],st:[0,-1,0]}[w(s,'hand')||P.hand||'ob'],hr=von(f0,J['quer'+s],f,quer);R['ua1'+s]=slerp(von(f0,ach0,f,ach),hr,.25);R['ua2'+s]=slerp(von(f0,ach0,f,ach),hr,.7);R[ha]=von(f0,J['quer'+s],F2,quer);
-  hz.push({p:add(H,F2,GRIFF),q:nrm(add(quer,F2,-dot(quer,F2))),f:F2});
+  const F2=hf?nrm(rel(hf)):f,hr=von(f0,J['quer'+s],f,quer);R['ua1'+s]=slerp(von(f0,ach0,f,ach),hr,.25);R['ua2'+s]=slerp(von(f0,ach0,f,ach),hr,.7);R[ha]=von(f0,J['quer'+s],F2,quer);
+  hz.push({p:add(add(H,F2,GRIFF),innen(F2,quer,m)),q:nrm(add(quer,F2,-dot(quer,F2))),f:F2});
   /* Bein */
   const os='os'+s,us='us'+s,fu='fuss'+s;q[os]=add(q.becken,app(R.becken,sub(J[os],J.becken)));
   const F=w(s,'frel')?add(q.becken,sp(w(s,'frel'))):sp(w(s,'f')),b=zwei(q[os],F,L[os],L[us],sp(w(s,'kn',[.1,0,1])));q[us]=b.m;q[fu]=b.e;
@@ -50,16 +52,24 @@ function stellung(P,u='a'){const A=P[u]||(u=='m'?misch(P.a,P.b,.5):P.a),w=(s,k,d
   /* Fuß: am = folgt dem Schienbein, fk = folgt dem Becken, sonst flach am Boden. fp = Spitze nach unten, zh = Zehen dagegen angehoben */
   const fp=w(s,'fp',0),aus=w(s,'aus',P.aus||0)*m,fuss=x=>w(s,'fk')?mm(R.becken,rx(x)):w(s,'am')||w(s,'frel')?mm(R['us2'+s],rx(x)):mm(ry(aus),rx(x));
   R[fu]=fuss(fp);R['zehen'+s]=fuss(fp-w(s,'zh',0));q['zehen'+s]=add(q[fu],app(R[fu],sub(J['zehen'+s],J[fu])))}
+ /* auf:'hand' = die Stange liegt in den nach oben gedrehten Handflächen, passt so zu jeder Figur */
+ if(A.auf=='hand'){last=mul(add(...hz.map(h=>{const n=nrm(cross(h.f,h.q));return add(add(h.p,n,n[1]<0?-.011:.011),h.f,.010)})),.5);last[0]=0}
  return{q,R,hz,last,A}}
 /* Knierichtung senkrecht zum Knochen */
 const x3=(k,d)=>nrm(add(k,d,-dot(k,d)));
 const ORT={becken:'becken',bauch:'bauch',brust:'brust',hals:'hals',kopf:'kopf'};for(const s of'LR')Object.assign(ORT,{['schulter'+s]:'schulter'+s,['oa1'+s]:'oa'+s,['oa2'+s]:'oa'+s,['ua1'+s]:'ua'+s,['ua2'+s]:'ua'+s,['hand'+s]:'hand'+s,['os1'+s]:'os'+s,['os2'+s]:'os'+s,['us1'+s]:'us'+s,['us2'+s]:'us'+s,['fuss'+s]:'fuss'+s,['zehen'+s]:'zehen'+s});
-function matrizen(st){const o=new Float32Array(K.knochen.length*12);K.knochen.forEach((k,i)=>{const R=st.R[k],p=J[ORT[k]],t=sub(st.q[ORT[k]],app(R,p));for(let r=0;r<3;r++)o.set([R[0][r],R[1][r],R[2][r],t[r]],i*12+r*4)});return o}
+function matrizen(st){const o=new Float32Array(KN.length*12);KN.forEach((n,i)=>{const h=HALB[n],k=h?h[1]:n,R=h?slerp(st.R[h[0]],st.R[k],.5):st.R[k],p=J[ORT[k]],t=sub(st.q[ORT[k]],app(R,p));for(let r=0;r<3;r++)o.set([R[0][r],R[1][r],R[2][r],t[r]],i*12+r*4)});return o}
 
 /* ---------- Netz und Bilder aus dem Modell ---------- */
 const roh=s=>Uint8Array.from(atob(s),c=>c.charCodeAt()).buffer;let NETZ;
+/* Hand- und Sprunggelenk knicken weit ab. Dazwischen liegt je ein halb gedrehter Knochen, sonst wird die Haut im Knick flach */
+const HALB={};for(const s of'LR'){HALB['handH'+s]=['ua2'+s,'hand'+s];HALB['fussH'+s]=['us2'+s,'fuss'+s]}
+const KN=[...K.knochen,...Object.keys(HALB)];
+function zwischen(BI,BW){for(const[m,[,ziel]]of Object.entries(HALB)){const z=KN.indexOf(ziel),mi=KN.indexOf(m);for(let i=0;i<BI.length;i+=4){let k=-1,S=0;for(let j=0;j<4;j++){S+=BW[i+j];if(BW[i+j]&&BI[i+j]==z)k=j}
+  if(k<0||BW[i+k]>=S||[0,1,2,3].some(j=>BW[i+j]&&K.knochen[BI[i+j]].startsWith('zehen')))continue;const h=BW[i+k]/S,o=[0,1,2,3].filter(j=>j!=k&&BW[i+j]);if(h<=.5){const f=(1-2*h)/(1-h);for(const j of o)BW[i+j]=Math.round(BW[i+j]*f);BI[i+k]=mi;BW[i+k]=Math.round(2*h*S)}else{for(const j of o)BW[i+j]=0;BI[i+o[0]]=mi;BW[i+o[0]]=Math.round(2*(1-h)*S);BW[i+k]=Math.round((2*h-1)*S)}}}
+ return{BI,BW}}
 function netz(){if(NETZ)return NETZ;const p=new Int16Array(roh(K.pos)),q=new Int8Array(roh(K.nor)),n=K.n,P=new Float32Array(n*3),NO=new Int8Array(n*4),uv=new Uint16Array(roh(K.uv));for(let i=0;i<n;i++)for(let d=0;d<3;d++){P[i*3+d]=p[i*3+d]/32767*K.skala;NO[i*4+d]=q[i*3+d]}
- return NETZ={P,NO,uv,BI:new Uint8Array(roh(K.bi)),BW:new Uint8Array(roh(K.bw)),I:new Uint16Array(roh(K.drei))}}
+ return NETZ={P,NO,uv,...zwischen(new Uint8Array(roh(K.bi)),new Uint8Array(roh(K.bw))),I:new Uint16Array(roh(K.drei))}}
 /* richtung: Oberfläche mit Fasern. flaeche: Furchen, Schatten, Ton von Haar und Augen. muskel: Nummer je Bildpunkt */
 let BILDER=null,NR;{const B={};let n=3;for(const[k,t]of[['richtung','jpeg'],['flaeche','jpeg'],['muskel','webp']]){const b=new Image;b.onload=()=>{B[k]=b;if(!--n){const c=document.createElement('canvas'),h=1024;c.width=c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingEnabled=false;x.drawImage(b,0,0,h,h);const d=x.getImageData(0,0,h,h).data;NR=new Uint8Array(h*h);for(let i=0;i<NR.length;i++)NR[i]=d[i*4];BILDER=B}};b.onerror=console.error;b.src=`data:image/${t};base64,`+K[k]}}
 function norm(P,I){const o=new Float32Array(P.length);for(let t=0;t<I.length;t+=3){const[a,b,c]=[I[t]*3,I[t+1]*3,I[t+2]*3],u=[0,1,2].map(d=>P[b+d]-P[a+d]),v=[0,1,2].map(d=>P[c+d]-P[a+d]),x=cross(u,v);for(const i of[a,b,c])for(let d=0;d<3;d++)o[i+d]+=x[d]}for(let i=0;i<o.length;i+=3){const l=Math.hypot(o[i],o[i+1],o[i+2])||1;o[i]/=l;o[i+1]/=l;o[i+2]/=l}return o}
@@ -84,7 +94,7 @@ function geraete(P,st){const g=koerper(),fl=(a,b)=>{const d=sub(b,a);return basi
 /* ---------- WebGL ---------- */
 const VS=`#version 300 es
 layout(location=0)in vec3 p;layout(location=1)in vec3 n;layout(location=2)in vec4 bi;layout(location=3)in vec4 bw;layout(location=4)in vec2 uv;layout(location=6)in vec4 far;
-uniform mat4 vp,lp;uniform vec4 B[${K.knochen.length*3}];uniform int art;uniform vec3 schatten;out vec3 N,W,L;out vec2 st;out vec4 fa;out mat3 D;
+uniform mat4 vp,lp;uniform vec4 B[${KN.length*3}];uniform int art;uniform vec3 schatten;out vec3 N,W,L;out vec2 st;out vec4 fa;out mat3 D;
 void main(){vec4 q=vec4(p,1.);vec3 w=p,m=n;D=mat3(1.);if(art>0){vec4 r0=vec4(0),r1=r0,r2=r0;float s=bw.x+bw.y+bw.z+bw.w;for(int i=0;i<4;i++){int b=int(bi[i]+.5)*3;float g=bw[i]/s;r0+=g*B[b];r1+=g*B[b+1];r2+=g*B[b+2];}w=vec3(dot(r0,q),dot(r1,q),dot(r2,q));D=transpose(mat3(r0.xyz,r1.xyz,r2.xyz));m=D*n;}
 if(schatten.y>0.)w=vec3(w.x-schatten.x*w.y,.001,w.z-schatten.z*w.y);N=m;W=w;st=uv;fa=far;L=(lp*vec4(w+normalize(m)*.004,1.)).xyz*.5+.5;gl_Position=vp*vec4(w,1.);}`;
 const FS=`#version 300 es
