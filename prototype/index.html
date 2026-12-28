@@ -12,7 +12,7 @@
  --bg:light-dark(#ffffff,#111415);--ink:light-dark(#14191a,#edf1f1);--mut:light-dark(#59646a,#9ba8ab);
  --line:light-dark(#dde2e3,#2b3234);--soft:light-dark(#f1f4f4,#1b2022);
  --ac:light-dark(#0b666d,#62c6cc);--onac:light-dark(#ffffff,#08191a);--tint:light-dark(#dceeef,#17363a);
- --m1:#a90f1c;--m2:#f0703a;--m3:#ffc588;--b1:light-dark(#d3d9db,#333c3f);--b2:light-dark(#aeb8bc,#566165);
+ --m1:#a90f1c;--m2:#f0703a;--m3:#ffc588;--m0:#f6e8de;--b1:light-dark(#d3d9db,#333c3f);--b2:light-dark(#aeb8bc,#566165);
  --page:light-dark(#eaeeef,#090b0c);--card:var(--bg);--gold:light-dark(#8a5a00,#f0c05a);--goldbg:light-dark(#fff1d2,#33270d);
  --del:light-dark(#c4302b,#d9504a);--sel:#0a98a3;
  --font:"Hanken Grotesk",system-ui,sans-serif;--rad:12px;
@@ -88,7 +88,7 @@ nav button{min-height:56px;color:var(--mut);font-weight:500}nav [aria-current]{c
 .pad .x{background:none;color:var(--ac)}.pad .go{background:var(--ac);color:var(--onac)}.pad .two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .pad button:active{filter:brightness(.9)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid [aria-pressed=true]{background:var(--ac);color:var(--onac)}
-.scale{height:10px;border-radius:5px;flex:1;background:linear-gradient(90deg,var(--m3),var(--m2),var(--m1))}.scale.null{flex:0 0 26px;background:#e4e4e4;border:1px solid var(--b2)}
+.scale{height:10px;border-radius:5px;flex:1;background:linear-gradient(90deg,var(--m0),var(--m3) 25%,var(--m2) 60%,var(--m1))}.scale.null{flex:0 0 26px;background:#e4e4e4;border:1px solid var(--b2)}
 .mz{display:block;width:100%;padding:8px 0;text-align:left}.mz .row{justify-content:space-between;align-items:baseline}.mz .bal{display:flex;height:8px;margin-top:5px;border-radius:4px;overflow:hidden;background:var(--line)}.mz .bal i{background:var(--m1)}.mz .bal i+i{background:var(--m2)}.mz .bal i+i+i{background:var(--m3)}
 button.m2{min-height:38px}
 @media(prefers-reduced-motion:reduce){*,::backdrop{transition:none!important}}
@@ -812,9 +812,10 @@ function muscles(e){const A=e.P||[],B=e.Q||[],C=e.T||[];
 const ANT={p:1,q:.5,t:.2};
 function effort(items=doneItems()){const o={};items.forEach(it=>{const e=ex(it.e),n=it.sets.filter(s=>s.k!='w').length;if(!n)return;
  for(const[l,f]of[[e.P,'p'],[e.Q,'q'],[e.T,'t']])(l||[]).forEach(m=>{const x=o[m]??={p:0,q:0,t:0,by:[]};x[f]+=n;x.by.push([e.n,n,f])})});return o}
-/* Farbe und Balken folgen den Sätzen: von hellem Orange über Orange bis Dunkelrot bei VOLL Sätzen. Schon wenig Arbeit beginnt bei --m3 und hebt sich so von der grauen Figur ab */
+/* Farbe und Balken folgen den Sätzen: von fast weiß über hellorange und orange bis dunkelrot bei VOLL Sätzen. Wenig Arbeit ist nur ein Hauch Farbe, damit viel Arbeit klar heraussticht */
 const VOLL=8,wm=x=>Math.round(10*(x.p*ANT.p+x.q*ANT.q+x.t*ANT.t))/10,
- heat=o=>m=>{if(!o[m])return'';const w=2*Math.min(1,wm(o[m])/VOLL);return`color-mix(in srgb,var(--m${w>1?1:2}) ${Math.round(100*(w>1?w-1:w))}%,var(--m${w>1?2:3}))`};
+ HEAT=[[0,'--m0'],[.25,'--m3'],[.6,'--m2'],[1,'--m1']],
+ heat=o=>m=>{if(!o[m])return'';const w=Math.min(1,wm(o[m])/VOLL),i=HEAT.findIndex(x=>w<=x[0])||1,[a,A]=HEAT[i-1],[b,B]=HEAT[i];return`color-mix(in srgb,var(${B}) ${Math.round(100*(w-a)/(b-a))}%,var(${A}))`};
 const nS=n=>n==1?'1 Satz':num(n)+' Sätze';
 /* Muskelkarte eines Workouts mit Liste: direkt trainierte als Balken, die anderen klein darunter. Zahlen sind umgerechnete Sätze */
 function mKarte(o){const L=Object.entries(o).sort((a,b)=>wm(b[1])-wm(a[1])),top=Math.max(VOLL,...L.map(x=>wm(x[1]))),A1=L.filter(x=>x[1].p),A2=L.filter(x=>!x[1].p),i=n=>`<i style="width:${100*n/top}%"></i>`;
