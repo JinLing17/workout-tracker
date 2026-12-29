@@ -98,3 +98,48 @@ jobs:
           name: apk
           path: ${{ runner.temp }}/workout-tracker-*.apk
           retention-days: 14
+
+  emulator:
+    name: Android test
+    needs: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      IMAGE: system-images;android-36;google_apis;x86_64
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v8
+        with:
+          name: apk
+          path: new
+      - run: |
+          mkdir -p app/android/app/build/outputs/apk/debug
+          mv new/*.apk app/android/app/build/outputs/apk/debug/app-debug.apk
+      # Only the APK for a release has the published key and can be installed over the last release
+      - name: Last release, for the update
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download --pattern '*.apk' --output old.apk
+      - name: Start the emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          tools="$ANDROID_HOME/cmdline-tools/latest/bin"
+          (yes || true) | "$tools/sdkmanager" --install emulator platform-tools "$IMAGE" > /dev/null
+          echo no | "$tools/avdmanager" create avd --name test --package "$IMAGE" --device pixel_6
+          nohup "$ANDROID_HOME/emulator/emulator" -avd test -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > emulator.log 2>&1 &
+          timeout 300 "$ANDROID_HOME/platform-tools/adb" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 1; done'
+      - run: node app/scripts/android-test.mjs ${{ github.event_name == 'push' && 'old.apk' || '' }}
+      - name: Screenshots and log
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: android-test
+          path: |
+            app/android-test/
+            emulator.log
+          retention-days: 14

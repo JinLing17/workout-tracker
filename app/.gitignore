@@ -1,5 +1,6 @@
 node_modules/
 www/
 web/
+android-test/
 *.apk
 .wrangler/
