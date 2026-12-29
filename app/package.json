@@ -1,14 +1,14 @@
 {
   "name": "workout-tracker",
-  "version": "0.1.0",
   "private": true,
   "scripts": {
     "sync": "node scripts/copy-web.mjs && cap sync android",
     "web": "node scripts/copy-web.mjs web && node scripts/web-app.mjs",
+    "check": "node scripts/version.mjs check",
     "web:test": "node scripts/web-test.mjs",
     "cloudflare:login": "wrangler login --use-keyring --scopes account:read user:read workers_scripts:write",
     "deploy": "node scripts/deploy.mjs",
-    "deploy:probe": "node scripts/deploy.mjs --probe"
+    "deploy:dry-run": "node scripts/deploy.mjs --dry-run"
   },
   "dependencies": {
     "@capacitor/android": "^9.2.1",

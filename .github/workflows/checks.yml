@@ -1,0 +1,93 @@
+# All tests. Runs on every pull request and before every release (release.yml)
+name: Checks
+on:
+  pull_request:
+  workflow_call:
+    secrets:
+      ANDROID_KEYSTORE:
+        required: false
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.event_name }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  version:
+    name: Version and notes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node app/scripts/version.mjs check
+      - name: Only the release branch of a new version may go to main
+        if: github.base_ref == 'main'
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          expected="release/$(node app/scripts/version.mjs number)"
+          [ "$BRANCH" = "$expected" ] || { echo "::error::Only $expected may be merged into main, this is $BRANCH"; exit 1; }
+          node app/scripts/version.mjs new
+
+  web:
+    name: Web app
+    runs-on: windows-latest # web-test.mjs needs Edge on Windows
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      - run: npm run web
+      - run: npm run web:test
+
+  android:
+    name: Android app
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - run: npm ci
+      - run: npm run sync
+      - name: Signing key of the published app
+        if: github.event_name == 'push'
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
+        run: |
+          mkdir -p ~/.android
+          echo "$KEYSTORE" | base64 -d > ~/.android/debug.keystore
+      - run: ./gradlew assembleDebug --console=plain
+        working-directory: app/android
+      # With a different key the new version could not be installed over the old one
+      - name: Compare the key of the APK
+        if: github.event_name == 'push'
+        run: |
+          "$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner" verify --print-certs android/app/build/outputs/apk/debug/app-debug.apk | tee /dev/stderr | grep -q 0446bc03e2b3bd07decba558c54a73e10a94677db9a906fed6d926fb080538d0
+      - run: cp android/app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/workout-tracker-$(node scripts/version.mjs number).apk"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: apk
+          path: ${{ runner.temp }}/workout-tracker-*.apk
+          retention-days: 14

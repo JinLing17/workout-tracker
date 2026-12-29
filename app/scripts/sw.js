@@ -1,10 +1,10 @@
-/* Offline-Betrieb der Web-App. web-app.mjs setzt STAND, KERN und BILDER ein.
-   Eine neue Fassung übernimmt erst, wenn die App ganz geschlossen war. So mischen sich nie zwei Fassungen, auch nicht mitten im Workout */
+/* Offline mode of the web app. web-app.mjs fills in STAND (build hash), KERN (core files) and BILDER (images).
+   A new version only takes over once the app was fully closed. That way two versions never mix, not even in the middle of a workout */
 const STAND = '__STAND__', KERN = __KERN__, BILDER = __BILDER__;
 const K = 'kern-' + STAND, B = 'bilder', schluessel = p => p + '?v=' + BILDER[p];
 const pfad = url => decodeURIComponent(url.slice(registration.scope.length).split(/[?#]/)[0]) || 'index.html';
 
-/* Manche Anbieter (Cloudflare) leiten index.html auf / um. Eine umgeleitete Antwort nimmt der Browser nicht als Startseite an, deshalb / holen und sonst neu verpacken */
+/* Some hosts (Cloudflare) redirect index.html to /. Browsers do not accept a redirected response as the start page, so fetch / and otherwise repackage it */
 async function kern(c, p) {
   const r = await fetch(p == 'index.html' ? './' : p, { cache: 'reload' });
   if (!r.ok) throw new Error(p + ' ' + r.status);
@@ -33,7 +33,7 @@ self.addEventListener('fetch', e => {
   else if (KERN.includes(p)) e.respondWith(caches.open(K).then(c => c.match(p)).then(r => r || fetch(e.request)));
 });
 
-/* Bilder nach und nach holen. Die Seite fragt nach, bis alle da sind. So geht es auch nach einem Abbruch weiter */
+/* Fetch the images bit by bit. The page keeps asking until all are there, so it also continues after an interruption */
 let laeuft = null;
 async function fuellen() {
   const c = await caches.open(B), da = new Set((await c.keys()).map(r => r.url));
