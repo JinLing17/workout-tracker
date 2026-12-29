@@ -1,4 +1,4 @@
-"""Menschlicher Körper (MakeHuman, CC0): liefert Kopf, geschlossene Fäuste, Knochengewichte und die Zuordnung jeder Hautstelle zum Anatomiemodell"""
+"""Human body (MakeHuman, CC0): provides head, closed fists, bone weights and the mapping of every place on the skin to the anatomy model"""
 import os
 import sys
 from pathlib import Path
@@ -11,7 +11,7 @@ from anatomie import AT, MUSKELN, einh, rauschen
 
 v, quads, kn, gew, vt, uvq, KOERPER = laden()
 n = len(v); quads = np.array(quads)
-HAAR = ([-.12, -.03, .02, .06, .11, .16], [.785, .797, .835, .848, .882, .890])  # Haaransatz: Höhe je Tiefe (hinten -> vorn)
+HAAR = ([-.12, -.03, .02, .06, .11, .16], [.785, .797, .835, .848, .882, .890])  # Hairline: height per depth (back -> front)
 BRAUE = (.030, .839)
 einh = lambda a: a / (np.linalg.norm(a, axis=-1, keepdims=True) + 1e-12)
 
@@ -26,11 +26,11 @@ for b, l in gew.items():
     for i, w in l:
         if i < n: W[i, KNOCHEN.index(ziel(b))] += w
 
-# ---------- Hand: Faust zum Greifen (faust.py), leicht gebeugte Finger mit HAND=offen für flache Hände (Liegestütz, Dehnen) ----------
+# ---------- Hand: fist for gripping (faust.py), slightly bent fingers with HAND=offen for flat hands (push-up, stretching) ----------
 OFFEN = os.environ.get('HAND') == 'offen'
 for s in 'LR':
     if not OFFEN:
-        v, stange = faust(v, kn, gew, s); print('Griff', s, stange.round(4)); continue  # diese Lage steht als GRIFF, HOHL und SEIT in figur.js
+        v, stange = faust(v, kn, gew, s); print('Griff', s, stange.round(4)); continue  # this position is stored as GRIFF, HOHL and SEIT in figur.js
     quer = kn[f'finger5-1.{s}'][0] - kn[f'finger2-1.{s}'][0]
     for f in range(1, 6):
         A, neu = [], np.zeros_like(v); summe = np.zeros(n); R, t = np.eye(3), np.zeros(3)
@@ -46,7 +46,7 @@ for s in 'LR':
                 if i < n: neu[i] += w * (v[i] @ R.T + t); summe[i] += w
         v += neu - summe[:, None] * v
 
-# ---------- Gewichte ----------
+# ---------- Weights ----------
 def vier(W):
     i = np.argsort(-W, axis=1, kind='stable')[:, :4]; w = np.take_along_axis(W, i, 1); return i, w / w.sum(1, keepdims=True)
 
@@ -54,7 +54,7 @@ def vier(W):
 bi, bw = vier(W)
 haupt = np.array([KNOCHEN[i] for i in bi[:, 0]])
 
-# ---------- Nachbarn, Normalen, Plastizität ----------
+# ---------- Neighbors, normals, plasticity ----------
 tri = np.concatenate([quads[:, [0, 1, 2]], quads[:, [0, 2, 3]]])
 E = np.concatenate([quads[:, [a, (a + 1) % 4]] for a in range(4)]); E = np.concatenate([E, E[:, ::-1]])
 grad = np.bincount(E[:, 0], minlength=n)
@@ -81,16 +81,16 @@ def spiegeln(v, N):
     s = np.where(v[:, :1] >= 0, 1, -1) * [1, 0, 0] + [0, 1, 1]; return v * s, N * s
 
 
-# Jeder Netzpunkt bekommt seine Stelle am Anatomiemodell. Relief = wie weit der Muskel dort über seine Umgebung ragt
+# Every mesh point gets its place on the anatomy model. Relief = how far the muscle stands out from its surroundings there
 arm_, uarm_, bein_ = (glatt(anteil(W, k)[:, None], q)[:, 0] for k, q in ((('oa', 'ua', 'hand'), 2), (('ua', 'hand'), 2), (('os', 'us', 'fuss', 'zehen'), 4)))
 anatomie.profil(v, arm_); ORT = np.concatenate([*anatomie.abbilden(*spiegeln(v, normalen(glatt(v, 3))), arm_, uarm_, bein_, G), arm_[:, None]], 1)
 glocke = lambda q: np.clip(q, 0, 1) ** 2 * (3 - 2 * np.clip(q, 0, 1))
 gilt = glocke((np.interp(v[:, 2], [-.02, .03, .10], [.765, .735, .675]) - v[:, 1]) / .04) * (1 - glocke(anteil(W, ('hand',)) * 1.6)) * glocke((v[:, 1] + .735) / .07); gilt[KOERPER:] = 0
-knie_ = (np.abs(v - np.sign(v[:, :1]) * [1, 0, 0] * G('lowerleg01')[0] * [1, 0, 0] - G('lowerleg01') * [0, 1, 0])[:, 1]); gilt *= 1 - .72 * np.exp(-(knie_ / .050) ** 2) * (bein_ > .5) * glocke((v[:, 2] - .0) / .04 + .5)  # Kniescheibe: glatte Haut
+knie_ = (np.abs(v - np.sign(v[:, :1]) * [1, 0, 0] * G('lowerleg01')[0] * [1, 0, 0] - G('lowerleg01') * [0, 1, 0])[:, 1]); gilt *= 1 - .72 * np.exp(-(knie_ / .050) ** 2) * (bein_ > .5) * glocke((v[:, 2] - .0) / .04 + .5)  # Kneecap: smooth skin
 
 
 ab = AT.schauen(ORT[:, :3], einh(ORT[:, 3:6]), ORT[:, 6] > .5)[1]; ab = np.clip(ab, np.median(ab) - .05, .035); tief = glatt(ab[:, None], 14)[:, 0]
-# ---------- Verfeinern (Catmull-Clark). figur.js rechnet genau dieselbe Reihenfolge nach ----------
+# ---------- Refining (Catmull-Clark). figur.js recalculates exactly the same order ----------
 quads0 = quads.copy(); n0 = n; kanten = {}
 for f, q in enumerate(quads.tolist()):
     for a in range(4):

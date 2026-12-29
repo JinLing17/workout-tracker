@@ -1,15 +1,15 @@
-"""Faust, die eine Stange wirklich umschließt: jedes Fingerglied liegt an, der Daumen schließt von der Gegenseite über den Zeigefinger"""
+"""Fist that really encloses a bar: every finger segment touches it, the thumb closes from the opposite side over the index finger"""
 import numpy as np
 from scipy.optimize import least_squares
 
-UEBER, WINKEL = .5, 68  # wie weit die Daumenkuppe vom Zeige- zum Mittelfinger reicht, und wo sie um die Stange herum liegt
-WEIT = .4  # wie ungern sich der Daumen im Grundgelenk dreht
-STANGE = .015  # Halbmesser der Stange in der Hand
-VOR = -.027  # Lage der Stange gegen das Grundgelenk des Mittelfingers, in Richtung der Finger
-SCHRAEG = .6  # 0 = Stange rechtwinklig zur Hand, 1 = genau entlang der Knöchel
-SCHMAL = .84  # beim Zugreifen rücken die Knöchel zusammen
-ENG = .0178  # Abstand der Finger voneinander: sie liegen an der Stange dicht aneinander
-DRUCK = 50  # die Stange drückt sich in die Ballen: so viel Prozent der Handfläche liegen frei
+UEBER, WINKEL = .5, 68  # how far the tip of the thumb reaches from the index to the middle finger, and where it lies around the bar
+WEIT = .4  # how reluctantly the thumb turns in its base joint
+STANGE = .015  # Radius of the bar in the hand
+VOR = -.027  # Position of the bar relative to the base joint of the middle finger, in the direction of the fingers
+SCHRAEG = .6  # 0 = bar at right angles to the hand, 1 = exactly along the knuckles
+SCHMAL = .84  # when gripping, the knuckles move together
+ENG = .0178  # Distance between the fingers: they lie close together on the bar
+DRUCK = 50  # the bar presses into the pads: this percentage of the palm is free
 einh = lambda a: a / (np.linalg.norm(a) + 1e-12)
 
 
@@ -19,17 +19,17 @@ def drehung(achse, w):
 
 
 def abstand(P, a, b):
-    """Abstand der Punkte P von der Strecke a-b"""
+    """Distance of the points P from the segment a-b"""
     t = np.clip((P - a) @ (b - a) / ((b - a) @ (b - a)), 0, 1); return np.linalg.norm(P - a - t[:, None] * (b - a), axis=1)
 
 
 def richtung(kn, s):
-    """Richtung der Hand vom Handgelenk aus. Die Stange liegt quer dazu und damit, wie in echt, leicht schräg auf dem Handteller entlang der Knöchel"""
+    """Direction of the hand from the wrist. The bar lies across it and so, as in reality, slightly at an angle on the palm along the knuckles"""
     g = lambda k, e=0: np.array(kn[f'{k}.{s}'][e], float); d = einh(g('finger3-1') - g('wrist')); q = einh(g('finger5-1') - g('finger2-1')); return einh(d - SCHRAEG * (d @ q) * q)
 
 
 def faust(v, kn, gew, s, melden=print):
-    """Beugt die Finger der Seite s. Gibt die neuen Punkte und die Lage der Stange zurück: Abstand vom Handgelenk in Richtung der Hand, zur Handfläche hin und entlang der Stange bis zur Mitte der Finger"""
+    """Bends the fingers of side s. Returns the new points and the position of the bar: distance from the wrist in the direction of the hand, towards the palm and along the bar to the middle of the fingers"""
     n = len(v); g = lambda k, e=0: np.array(kn[f'{k}.{s}'][e], float); h = g('wrist'); d = richtung(kn, s); q = g('finger5-1') - g('finger2-1'); q = einh(q - d * (q @ d)); achse = q if s == 'L' else -q; pal = np.cross(achse, d)
     eben = lambda p: np.array([(p - h) @ d, (p - h) @ pal, (p - h) @ q]); tief = lambda p: np.stack([(p - h) @ d, (p - h) @ pal, (p - h) @ q], 1)
     gelenk = {(f, i): (eben(g(f'finger{f}-{i}')), eben(g(f'finger{f}-{i}', 1))) for f in range(1, 6) for i in (1, 2, 3)}; punkte = {}
@@ -37,7 +37,7 @@ def faust(v, kn, gew, s, melden=print):
         for i in (1, 2, 3): l = [(j, w) for j, w in gew.get(f'finger{f}-{i}.{s}', []) if j < n]; punkte[f, i] = np.array([j for j, _ in l]), np.array([w for _, w in l])
     u = tief(v); finger = np.zeros(n)
     for j, w in punkte.values(): finger[j] += w
-    # Knöchelreihe zusammenrücken: die Finger wandern als Ganzes, der Handteller wird zu ihnen hin schmaler
+    # Move the row of knuckles together: the fingers move as a whole, the palm narrows towards them
     mq = np.mean([gelenk[f, 1][0][2] for f in range(2, 6)]); weg = {f: (SCHMAL - 1) * (gelenk[f, 1][0][2] - mq) for f in range(2, 6)}; daum = np.zeros(n); schub = np.zeros(n)
     for (f, i), (j, w) in punkte.items():
         if f == 1: daum[j] += w
@@ -48,19 +48,19 @@ def faust(v, kn, gew, s, melden=print):
     kette = lambda drs, f: _kette(gelenk, drs, f)
 
     def beugen(f, drs):
-        """Haut des Fingers f nach den drei Drehungen, in Koordinaten der Hand"""
+        """Skin of finger f after the three rotations, in hand coordinates"""
         neu = np.zeros_like(u); su = np.zeros(n)
         for i, (R, t) in zip((1, 2, 3), kette(drs, f)): j, w = punkte[f, i]; neu[j] += w[:, None] * (u[j] @ R.T + t); su[j] += w
         return neu + u * (1 - su)[:, None]
 
-    # Stange auf die Handfläche legen
+    # Put the bar on the palm
     x = gelenk[3, 1][0][0] + VOR; hand = (finger < .15) & (u[:, 0] > x - .035) & (u[:, 0] < x + .02) & (u[:, 1] > 0) & (u[:, 2] > gelenk[2, 1][0][2] - .005) & (u[:, 2] < gelenk[5, 1][0][2] + .005)
     y = np.percentile([p[1] + np.sqrt(STANGE ** 2 - (p[0] - x) ** 2) for p in u[hand] if abs(p[0] - x) < STANGE], DRUCK); c = np.array([x, y])
-    # Finger: jedes Glied berührt die Stange. Dicke der Glieder am Netz nachgemessen
+    # Fingers: every segment touches the bar. Thickness of the segments measured on the mesh
     aus = u.copy(); lage = {}; Z = np.array([0, 0, 1.]); mitte_q = np.mean([gelenk[f, 1][0][2] for f in range(2, 6)]); neigen = lambda a: drehung([0, 1, 0], -a)
     for f in range(2, 6):
         rho = np.full(3, STANGE + .009); ruhe = [np.arctan2(*(b - a)[[1, 0]]) for a, b in (gelenk[f, i] for i in (1, 2, 3))]; steil = [np.arctan2((b - a)[2], np.linalg.norm((b - a)[:2])) for a, b in (gelenk[f, i] for i in (1, 2, 3))]; a, b = gelenk[f, 1]
-        rein = [np.arcsin(np.clip((mitte_q + (f - 3.5) * ENG - a[2]) / np.linalg.norm(b - a), -.25, .25)), 0, 0]  # ab dem Knöchel zusammen, danach gleichlaufend
+        rein = [np.arcsin(np.clip((mitte_q + (f - 3.5) * ENG - a[2]) / np.linalg.norm(b - a), -.25, .25)), 0, 0]  # together from the knuckle on, then parallel
         for _ in range(12):
             p = gelenk[f, 1][0][:2]; w = []; vorher = 0
             for i in range(3):
@@ -70,7 +70,7 @@ def faust(v, kn, gew, s, melden=print):
         m = np.zeros(n)
         for i in (1, 2, 3): m[punkte[f, i][0]] = 1
         aus = np.where(m[:, None] > 0, b + (aus - u), aus); lage[f] = [(R @ gelenk[f, i][0] + t, R @ gelenk[f, i][1] + t) for i, (R, t) in zip((1, 2, 3), kette(drs, f))]; melden(s, 'Finger', f, 'Beugung', np.degrees([r[0], r[1] - r[0], r[2] - r[1]]).round())
-    # Daumen: um die andere Seite der Stange, dann quer über Zeige- und Mittelfinger. Die Kuppe drückt auf die Finger
+    # Thumb: around the other side of the bar, then across index and middle finger. The tip presses on the fingers
     a, b = gelenk[1, 1]; e = [einh(gelenk[1, i][1] - gelenk[1, i][0]) for i in (1, 2, 3)]; beug = einh(np.cross(e[0], e[1])); ziel_q = lage[2][2][0][2] * (1 - UEBER) + lage[3][2][0][2] * UEBER; t3 = np.linspace(0, 1, 5)[:, None]
     def daumen(z): return [drehung([1, 0, 0], z[0]) @ drehung([0, 1, 0], z[1]) @ drehung([0, 0, 1], z[2]), drehung(beug, z[3]), drehung(beug, z[4])]
 

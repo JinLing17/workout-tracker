@@ -1,4 +1,4 @@
-"""Liest eine binäre FBX-Datei: Netze mit Namen und Lage im Raum"""
+"""Reads a binary FBX file: meshes with name and position in space"""
 import struct, sys, zlib, numpy as np
 def lesen(pfad):
     d = open(pfad, 'rb').read(); ver = struct.unpack_from('<I', d, 23)[0]; g = ver >= 7500; kopf = ('<QQQB', 25) if g else ('<IIIB', 13)

@@ -7,10 +7,10 @@ import android.os.VibrationAttributes;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
 
-/** Vibration am Ende der Pause: zwei kurze Impulse zwei und eine Sekunde vorher, ein langer zusammen mit der Glocke. */
+/** Vibration at the end of the rest: two short pulses two and one second before, a long one together with the bell. */
 final class RestTicks {
 
-    /** Deutlich früher als zwei Sekunden, weil Android den Alarm verspätet zustellen kann. */
+    /** Clearly earlier than two seconds because Android can deliver the alarm late. */
     static final long LEAD = 3500;
     private static final int COUNT = 2;
     private static final int LENGTH = 45;
@@ -35,7 +35,7 @@ final class RestTicks {
         vibrate(vibrator, VibrationEffect.createWaveform(timings, strengths, -1));
     }
 
-    /** Der lange Impuls startet erst mit der Glocke selbst. So bleiben beide zusammen, auch wenn Android den Alarm verspätet. */
+    /** The long pulse only starts with the bell itself. That keeps both together, even if Android delays the alarm. */
     static void playEnd(Context context) {
         Vibrator vibrator = context.getSystemService(Vibrator.class);
         if (vibrator == null || !vibrator.hasVibrator()) return;
@@ -43,7 +43,7 @@ final class RestTicks {
     }
 
     private static void vibrate(Vibrator vibrator, VibrationEffect effect) {
-        // Als Alarm gekennzeichnet, sonst unterdrückt Android das Vibrieren bei gesperrtem Handy
+        // Marked as an alarm, otherwise Android suppresses the vibration on a locked phone
         if (Build.VERSION.SDK_INT >= 33) {
             vibrator.vibrate(effect, VibrationAttributes.createForUsage(VibrationAttributes.USAGE_ALARM));
         } else {

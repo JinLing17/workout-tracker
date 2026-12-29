@@ -13,11 +13,11 @@ import java.util.List;
 import org.json.JSONArray;
 import org.json.JSONException;
 
-/** Nimmt Stellen am rechten Rand von der Zurück-Geste aus. Android beachtet höchstens 200 dp pro Rand. */
+/** Excludes places at the right edge from the back gesture. Android respects at most 200 dp per edge. */
 @CapacitorPlugin(name = "EdgeSwipe")
 public class EdgeSwipePlugin extends Plugin {
 
-    /** rows: Liste von [oben, unten] in Pixeln der WebView, width: Breite des Streifens in Pixeln. */
+    /** rows: list of [top, bottom] in WebView pixels, width: width of the strip in pixels. */
     @PluginMethod
     public void set(PluginCall call) {
         JSArray rows = call.getArray("rows", new JSArray());

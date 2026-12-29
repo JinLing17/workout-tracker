@@ -13,11 +13,11 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 
-/** Speichert den Export als Datei. Den Ort wählt der Nutzer im Dialog von Android, daher braucht es keine Berechtigung. */
+/** Saves the export as a file. The user picks the place in the Android dialog, so no permission is needed. */
 @CapacitorPlugin(name = "Export")
 public class ExportPlugin extends Plugin {
 
-    /** name: vorgeschlagener Dateiname, data: Inhalt. Antwort: saved = false, wenn abgebrochen. */
+    /** name: suggested file name, data: content. Answer: saved = false if cancelled. */
     @PluginMethod
     public void save(PluginCall call) {
         Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT)
