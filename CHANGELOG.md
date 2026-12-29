@@ -4,6 +4,7 @@ The top section is the version of the current code. The number is written only h
 
 ## 0.2
 
+- Undoing a saved template closes its editor and exercise picker. Custom exercises you already created are kept.
 - Behind the scenes: the code is split into reusable parts, a base for new features
 
 ## 0.1.2

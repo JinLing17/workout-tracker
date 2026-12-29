@@ -4,6 +4,7 @@ Deutsche Fassung von [CHANGELOG.md](CHANGELOG.md) für die App: dieselben Versio
 
 ## 0.2
 
+- Wenn du das Speichern einer Vorlage rückgängig machst, schließen sich ihre Bearbeitung und die Übungsauswahl. Bereits angelegte eigene Übungen bleiben erhalten.
 - Unter der Haube: Der Code ist in wiederverwendbare Teile zerlegt, als Grundlage für neue Funktionen
 
 ## 0.1.2

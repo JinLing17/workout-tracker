@@ -67,6 +67,26 @@ try {
   await tippe('info:o1'); await warte(300);
   pruefe('Text from files stays text', await js(`document.querySelector('#dlg').innerText.includes('<img')&&!document.querySelector('img[src=x]')&&!window.__boese`));
   await cdp('Page.reload'); await warte(500); await bis(START, 8000);
+  for (const fromList of [false, true]) {
+    const returnedTo = fromList ? `!!dlg.querySelector('[data-a="fvorl:gk3_t0"]')` : '!dlg.open';
+    const restored = await js(`(() => {
+      const dlg = document.querySelector('#dlg');
+      const tap = (scope, action) => scope.querySelector('[data-a="' + action + '"]').click();
+      if (${fromList}) tap(document.querySelector('#main'), 'vorl');
+      tap(${fromList ? 'dlg' : "document.querySelector('#main')"}, 'fvorl:gk3_t0');
+      tap(dlg, 'vkop:fv:gk3_t0');
+      dlg.querySelector('[data-a^="padd:vl:"]').click();
+      tap(dlg, 'new');
+      const name = ${JSON.stringify(fromList ? 'List exercise' : 'Training exercise')};
+      dlg.querySelector('#nn').value = name;
+      tap(dlg, 'create');
+      tap(dlg, 'undo');
+      const state = JSON.parse(localStorage['wt-proto-1']);
+      return ${returnedTo} && !state.vl.length && state.own.some(exercise => exercise.n === name);
+    })()`);
+    pruefe(`Undo template copy returns to ${fromList ? 'the templates list' : 'training'} and keeps the custom exercise`, restored);
+    if (fromList) await tippe('back');
+  }
   await tippe('start'); await warte(300); await tippe('tog:bank'); await tippe('addpick'); await warte(300); await tippe('chk:0:0');
   pruefe('Workout: checking off a set starts the rest', await bis(`/\\d:\\d\\d/.test(document.querySelector('[data-rt]')?.textContent||'')`, 5000));
   pruefe('No errors in the page', !seite.length, seite[0]);

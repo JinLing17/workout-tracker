@@ -1493,6 +1493,11 @@ let tt,tu=0;function toast(t,u){const e=$('#toast'),n=Date.now(),dazu=!u&&undo&&
  tu=u?n+1e4:dazu?Math.max(tu,n+5e3):n+5e3;e.hidden=false;toastPl();clearTimeout(tt);tt=setTimeout(()=>{e.hidden=true;undo=null},tu-n)}
 /* Bring back the whole state, a workout started meanwhile stays */
 const zurueck=b=>()=>{S={...b,w:S.w||b.w}};
+function undoTemplate(template){
+ S.vl=S.vl.filter(v=>v!=template);
+ const index=stack.findIndex(s=>s.t=='ptag'&&s.p=='vl'&&s.g==template.id);
+ if(index>=0){stack.splice(index);pick.clear()}
+}
 const back=()=>{if(stack.pop()?.tag)pick.clear();sheet()};
 const shut=()=>{stack=[];sheet()};
 
@@ -1525,10 +1530,10 @@ pvor:(id,e)=>{const t=plan(id).t.reduce((a,b)=>b.items.reduce((n,i)=>n+i.n,0)<a.
 pstart:(p,t)=>mitUeb(tagV(p,t).items,[p,t]),
 nochmal:id=>{const h=S.hist.find(x=>x.id==id);mitUeb(zahlW(h),h.pl)},vsave:id=>open('vsave',{id}),
 vdo:(id,p)=>{const h=S.hist.find(x=>x.id==id),n=$('#vn').value.trim().slice(0,NMAX)||deutsch('Workout'),t={id:neuId('t'),n,items:zahlW(h)},P=p&&plan(p);
- if(!P){S.vl.push(t);stack.pop();render();sheet();toast('Vorlage gespeichert',()=>{S.vl=S.vl.filter(x=>x!=t)});return}
+ if(!P){S.vl.push(t);stack.pop();render();sheet();toast('Vorlage gespeichert',()=>undoTemplate(t));return}
  const w=P.w;if(P.w==P.t.length)P.w++;P.t.push(t);stack.pop();stack.push({t:'plan',id:P.id});render();sheet();toast(`Hinzugefügt zu: ${P.n}`,()=>{P.t=P.t.filter(x=>x!=t);P.w=w})},
 vorl:()=>open('vorl'),vneu:()=>{const t={id:neuId('t'),n:deutsch('Meine Vorlage'),items:[]};S.vl.push(t);stack.push({t:'ptag',p:'vl',g:t.id});planNeu()},
-vkop:(p,t)=>{const x=tagV(p,t),v={id:neuId('t'),n:x.n,items:clone(x.items)};S.vl.push(v);const f=p=='fv';if(f){stack.pop();stack.push({t:'ptag',p:'vl',g:v.id})}planNeu();if(f)D.querySelector('.db').scrollTop=0;toast('Vorlage gespeichert',()=>{S.vl=S.vl.filter(y=>y!=v);if(f)stack=stack.filter(s=>s.g!=v.id)})},
+vkop:(p,t)=>{const x=tagV(p,t),v={id:neuId('t'),n:x.n,items:clone(x.items)};S.vl.push(v);const f=p=='fv';if(f){stack.pop();stack.push({t:'ptag',p:'vl',g:v.id})}planNeu();if(f)D.querySelector('.db').scrollTop=0;toast('Vorlage gespeichert',()=>undoTemplate(v))},
 fvorl:g=>open('fvorl',{p:'fv',g}),
 vweg:t=>{const b=S.vl;S.vl=b.filter(x=>x.id!=t);stack.pop();planNeu();toast('Vorlage gelöscht',()=>{S.vl=b})},
 schn:v=>{const{i,j,f}=stack.at(-1),it=S.w.items[i],s=it.sets[j];s[f]=rein(+v);if(f=='kg'&&s.kgR!=null)s.kgR=s.kg;render();sheet()},
@@ -1590,7 +1595,7 @@ hu:(id,i)=>{const it=S.hist.find(x=>x.id==id).items[i],alt=clone(it.sets),u=!zwe
 mv:(i,d)=>{const bl=blocks(),b=bl.findIndex(x=>x.includes(+i)),it=S.w.items[i];bl.splice(b+ +d,0,...bl.splice(b,1));reorder(bl);i=stack.at(-1).i=S.w.items.indexOf(it);render({i,top:150});sheet();D.querySelector(`[data-a="mv:${i}:${d}"]:enabled`)?.focus({preventScroll:true})},
 del:i=>{stopSw();const w=S.w,c=w.items[w.act],x=w.items[i],G=w.items.map(y=>[y,y.g]);w.items.splice(i,1);tidy();w.act=w.items.indexOf(c);shut();render();toast('Übung entfernt',()=>{const c=w.items[w.act];w.items.splice(i,0,x);G.forEach(([y,g])=>g?y.g=g:delete y.g);w.act=w.items.indexOf(c)})},
 delset:(i,j)=>{const it=S.w.items[i];S.w.act=+i;shut();delSet(it,it.sets[j])},
-undo:()=>{undo?.();undo=null;$('#toast').hidden=true;render();if(stack.length){const y=D.querySelector('.db')?.scrollTop;sheet();const b=D.querySelector('.db');if(b&&y)b.scrollTop=y}},
+undo:()=>{const s=stack.at(-1),y=D.querySelector('.db')?.scrollTop;undo?.();undo=null;$('#toast').hidden=true;render();sheet();if(s&&s===stack.at(-1)&&y){const b=D.querySelector('.db');if(b)b.scrollTop=y}},
 odel:id=>{const e=S.own.find(o=>o.id==id),da=benutzt(id);pick.delete(id);if(da)e.weg=1;else S.own=S.own.filter(o=>o!=e);stack.splice(-2);sheet();render();toast(da?'Übung ausgeblendet':'Übung gelöscht',()=>{if(da)delete e.weg;else S.own.push(e)})},
 oshow:id=>{delete S.own.find(o=>o.id==id).weg;stack.at(-1).t=='new'?back():sheet();render();toast('Übung wieder in der Auswahl')},
 create:()=>{const n=$('#nn').value.trim().slice(0,NMAX);if(!n){$('#nn').focus();return}const t=$('#nt').value,uni=$('#nu').checked&&!['cardio','jump'].includes(t)?1:0,z0=t=='iso'?[30,60]:[8,12],e=S.own.find(o=>o.id==stack.at(-1).id);
