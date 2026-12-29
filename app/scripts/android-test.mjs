@@ -161,8 +161,11 @@ async function test() {
   check('Weight typed on the number pad', (await state()).w.items[0].sets[0].kg == 105);
   await back();
   await tap('[data-a="chk:0:0"]');
-  await wait(1000);
-  if (/permission/i.test(shell('dumpsys window | grep mCurrentFocus'))) await back(); // question about notifications
+  // Newly installed, so Android asks about notifications. On a slow computer that takes a while, and it covers the rest bar
+  const asks = () => /permission/i.test(shell('dumpsys window | grep mCurrentFocus'));
+  check('Android asks about notifications at the first rest', await until(asks, 20000));
+  await back();
+  await until(() => !asks());
   check('Set checked off', (await state()).w.items[0].sets[0].done == true);
 
   // Rest
