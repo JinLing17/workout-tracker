@@ -24,7 +24,7 @@ Stand: 27.12.2026, aus dem gemeinsamen Durchgang. Hintergrund: [recherche.md](re
 
 ## Ablauf
 
-- Workout startet leer, Übungen werden unterwegs ausgewählt. Keine Pläne, keine Rotation
+- Workout startet leer, Übungen werden unterwegs ausgewählt. "Keine Pläne, keine Rotation" ist am 29.12.2026 aufgehoben, siehe [Woche und Pläne](#woche-und-pläne). Ein leeres Workout bleibt immer möglich
 - Mobilität, Athletik und Cardio mal im selben Workout, mal als eigene Einheit
 - Übungsauswahl: häufig und zuletzt genutzte zuerst, Suche, Filter nach Muskelgruppe
 - Normalfall: letzte Werte. Steigerung nur, wenn die Daten sie klar hergeben, dann mit Begründung
@@ -40,7 +40,7 @@ Stand: 27.12.2026, aus dem gemeinsamen Durchgang. Hintergrund: [recherche.md](re
 ## Auswertung
 
 - Verlauf pro Übung mit Rekorden, Kalender, Körpergewicht
-- Nicht gewählt: Sätze pro Muskelgruppe
+- Sätze pro Muskel und Woche: zuerst nicht gewählt, seit 29.12.2026 dabei, siehe [Woche und Pläne](#woche-und-pläne)
 
 ## Aussehen
 
@@ -191,6 +191,19 @@ Beschlossen und **umgesetzt** am 28.12.2026 (Branch `ablaufbilder`), im Browser 
   - Bei Muskeln, die vor allem mit Gewichten trainiert werden, ist die nächste Stufe eine schwerere Art derselben Übung (langsam ablassen, Pause). Sie nutzt ein vorhandenes Bild
   - Wann es weitergeht, steht bei jeder der 225 Übungen, auch ohne eigene Stufen. Wiederholungen aus dem Zielbereich der Übung
 - Übungen filtern nach Gerät und ob schon trainiert, zusätzlich zu Suche und Gruppe. Sortieren: Meine zuerst (Standard), Zuletzt gemacht, Lange nicht gemacht, Am häufigsten, Name. Die Sortierung bleibt gespeichert, Filter gelten bis zur nächsten Auswahl. Eigene Übungen können ein Gerät bekommen
+
+## Woche und Pläne
+
+Beschlossen und **im Prototyp umgesetzt** am 29.12.2026 (Branch `wochenplan`).
+
+- Trainingsseite: "Letzte 7 Tage" mit Figur und den Muskeln, die zu kurz kommen. Gezählt wird wie im Workout (1, 0,5, 0,2). Dunkelrot ab 12 Sätzen (`VOLLW`), zu kurz unter 5 (`KURZW`). Beides sind Richtwerte von uns, keine Vorgaben. Bei Muskeln aus mehreren Teilen zählt der Durchschnitt der Teile. Kleine und meist nur haltende Muskeln (Schienbein, Sägemuskel, Brachialis, Rotatoren, Unterarme, Hüftbeuger) stehen nie als "zu kurz" da
+- Ein Plan hat einen Namen, 1 bis 14 Workouts und eine Zahl Workouts pro Woche. Ein Workout ist eine Liste von Übungen mit Zahl der Sätze, ohne Gewichte: die kommen beim Start vom letzten Mal. Eine Vorlage ist ein Plan mit einem Workout, es gibt nichts Eigenes dafür
+- Ein Plan steht auf der Trainingsseite und zeigt, was als Nächstes dran ist: der Reihe nach, unabhängig vom Wochentag. Ausgelassene Tage verschieben nur, nichts gilt als verpasst
+- Jeder Plan zeigt die Muskeln pro Woche, was zu kurz kommt und passende Übungen, die sich mit einem Tippen dem kürzesten Workout hinzufügen lassen
+- Vier fertige Pläne zum Übernehmen und Anpassen (`FERTIG`). So gewählt, dass kein großer Muskel unter 5 Sätze fällt. Zusammengestellt mit KI, nicht von Trainern geprüft
+- Gespeicherte Workouts: "Wiederholen" beginnt es neu mit den letzten Werten, "Als Vorlage" legt es als Plan an oder hängt es an einen
+- Vorschläge in der Übungsauswahl, solange nichts gesucht oder gefiltert ist: bis zu drei Übungen für das, was in den letzten 7 Tagen samt diesem Workout fehlt. Bekannte Übungen und Geräte zuerst, schwere Körpergewichtsübungen (`SCHWER`) nur, wenn man sie schon macht
+- Pläne sind im Export und beim Einlesen dabei. "Alles löschen" behält sie wie eigene Übungen
 
 ## Einstellungen und Sprache
 
