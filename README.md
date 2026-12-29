@@ -154,7 +154,9 @@ flowchart LR
 2. Create a branch for it and a pull request into the current release branch, for example `release/0.2`. Whatever users notice gets a line at the top of [CHANGELOG.md](CHANGELOG.md) and the German one in [CHANGELOG.de.md](CHANGELOG.de.md)
 3. When the version is done: a pull request from the release branch into `main`
 
-Every pull request runs all tests. A merge into `main` runs them again, publishes the web app and creates a release with APK, source code and update notes. The version number is the top heading in `CHANGELOG.md`; the app shows it with the notes in the settings under "About".
+Changes that only touch the README, `docs/` or the workflows skip the release branch: pull request straight into `main`, no new version.
+
+Every pull request runs all tests. A merge from a release branch into `main` runs them again, publishes the web app and creates a release with APK, source code and update notes. The version number is the top heading in `CHANGELOG.md`; the app shows it with the notes in the settings under "About".
 
 ## Credits and licenses
 
