@@ -4,7 +4,7 @@ name: Release
 on:
   push:
     branches: [main]
-    paths-ignore: [README.md, CLAUDE.md, 'docs/**', '.github/workflows/**'] # same list as in checks.yml
+    paths-ignore: [README.md, CLAUDE.md, LICENSE, 'docs/**', '.github/workflows/**'] # same list as in checks.yml
 permissions:
   contents: read
 concurrency:

@@ -162,10 +162,10 @@ Every pull request runs all tests. A merge from a release branch into `main` run
 
 ## Credits and licenses
 
+The code is under the [MIT license](LICENSE). These parts are not, they keep the licenses of their sources:
+
 - Muscles and bones of the figure: [Z-Anatomy](https://github.com/LluisV/Z-Anatomy), The open source atlas of anatomy (CC BY-SA 4.0), and BodyParts3D, The Database Center for Life Science (CC BY-SA 2.1 Japan), modified
 - Everything made from them is under the same terms: `model/z-anatomy/*.npz`, `model/figure-model*.js`, `prototype/body.js`, `prototype/images/` and the figures in `docs/images/`
 - Body of the figure: MakeHuman (CC0)
 - Font: Hanken Grotesk (SIL Open Font License 1.1)
 - All license texts of what the app contains: [prototype/licenses.txt](prototype/licenses.txt), also in the app under Settings > About
-
-No license has been chosen yet for the rest of the code.
