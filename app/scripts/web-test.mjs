@@ -80,6 +80,8 @@ try {
   const [[nummer, , neues]] = versions(); // the app starts in German
   const zeigt = await js(`document.querySelector('#dlg').innerText.includes('Version ${nummer}')`); await tippe('neu');
   pruefe(`Shows version ${nummer} and the update notes`, zeigt && await js(`document.querySelector('#dlg').innerText.includes(${JSON.stringify(neues.at(-1))})`));
+  await tippe('back'); await tippe('liz');
+  pruefe('Shows the license texts', await bis(`['SIL OPEN FONT LICENSE', 'Drifty Co.', 'END OF TERMS AND CONDITIONS'].every(x => document.querySelector('#dlg').textContent.includes(x))`, 5000));
   await tippe('back');
   const boese = JSON.stringify({ hist: [{ id: 'w1', d: '2026-01-05', dur: 60, items: [{ e: 'o1', sets: [{ k: 'a', kg: 50, r: 5 }] }] }], own: [{ id: 'o1', n: '<img src=x onerror=window.__boese=1>', t: 'wr', g: 'Brust' }] });
   await js(`(()=>{const d=new DataTransfer;d.items.add(new File([${JSON.stringify(boese)}],'x.json'));const i=document.querySelector('#impf');i.files=d.files;i.dispatchEvent(new Event('change',{bubbles:true}))})()`);

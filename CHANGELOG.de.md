@@ -2,11 +2,19 @@
 
 Deutsche Fassung von [CHANGELOG.md](CHANGELOG.md) für die App: dieselben Versionen, Zeile für Zeile.
 
+## 0.2
+
+- Die Lizenzen von Schrift, Figur und Bibliotheken stehen in den Einstellungen unter „Über die App“
+
 ## 0.1
 
-- Erste veröffentlichte Version, als APK für Android und als Web-App für das iPhone
-- Die Pause läuft in einer festen Leiste unten, mit −10, +10 und Überspringen
-- Die Glocke ist etwas lauter und macht Musik auf Android nur noch leiser statt stumm
-- Links und rechts getrennt oder zusammen: Gewichte werden umgerechnet, Einträge im Verlauf stellst du mit einem Tippen um
-- Das Menü einer Übung ist neu geordnet, beim Verschieben bleibt es offen
-- Version und Neuigkeiten stehen in den Einstellungen unter „Über die App“
+- Erste Version: ein Workout-Tracker für Kraft, Mobilität und Athletik, für Android und als Web-App fürs iPhone
+- Workouts loggen: letzte Werte und Steigerungsvorschläge in jedem Satz, Supersätze, Aufwärm- und Drop-Sätze, Halten mit Stoppuhr, links und rechts getrennt oder zusammen
+- Pausentimer in einer festen Leiste mit −10, +10 und Überspringen, mit Boxglocke und Vibration, auf Android auch bei gesperrtem Handy
+- 225 Übungen mit Bildern, Anleitung, Varianten und Steigerungen, dazu eigene Übungen
+- Muskelkarte: welche der 39 Muskeln und Muskelteile du trainiert hast, je Workout, Woche oder länger, und was zu kurz kommt
+- Fortschritt: Rekorde, Diagramme je Übung, Kalender und Körpergewicht
+- Vier fertige Pläne und 13 Vorlagen, oder eigene
+- Scheibenrechner, eigene Geräte, Notizen, kg oder lb, hell und dunkel, Deutsch und Englisch
+- Import aus Strong, Export und Einlesen als Datei
+- Läuft ohne Netz und ohne Konto, deine Daten bleiben auf deinem Gerät
