@@ -67,7 +67,7 @@ Different from the suggestion:
 
 ### 2. Summary: first the success
 
-![Summary before and now](design-review/zusammenfassung.jpg)
+![Summary before and now](design-review/summary.jpg)
 
 **Finding.** "Workout complete" is a small title line. Between numbers and record there are four administrative buttons, the record only starts at 467 px.
 
@@ -106,7 +106,7 @@ Different from the suggestion:
 
 ### 5. Dark design: separate the surfaces
 
-![Training page dark before and now](design-review/training-dunkel.jpg)
+![Training page dark before and now](design-review/training-dark.jpg)
 
 **Finding.** Card and background are at 1.07 : 1, in the light design at 1.17. Cards blur into the page. The selected tab is darker than its bar and looks pressed in instead of selected.
 
@@ -127,7 +127,7 @@ All texts still meet the minimum contrast (102 captures of the implemented app c
 
 ### 6. History: a more honest and calmer chart
 
-![History before and now](design-review/verlauf.jpg)
+![History before and now](design-review/history.jpg)
 
 **Finding.**
 - The filled area does not start at zero. 5,373 kg are about 7.7 times as high as 4,012 kg, in fact they are 1.3 times as much.
@@ -141,7 +141,7 @@ All texts still meet the minimum contrast (102 captures of the implemented app c
 
 ### 7. Running workout: rest time not seven times
 
-![Running workout before and now](design-review/live-dunkel.jpg)
+![Running workout before and now](design-review/live-dark.jpg)
 
 **Finding.** With a rest running, "3:00" is on the screen seven times: at the top, per exercise, between the sets and in the bar. Plus 46 controls and 52 texts. It is the fullest view, and people use it exhausted and on the side.
 
@@ -161,7 +161,7 @@ All texts still meet the minimum contrast (102 captures of the implemented app c
 
 ### 9. Exercise: records further up
 
-![Exercise before and now](design-review/uebung.jpg)
+![Exercise before and now](design-review/exercise.jpg)
 
 **Finding.** "Overview" and "How to" show the same four large images. Records start at 638 px.
 

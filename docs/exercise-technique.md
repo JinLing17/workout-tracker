@@ -55,7 +55,7 @@ Even level A mostly means small groups, muscle activity (EMG) or model calculati
 
 ## Images
 
-The images of all 225 exercises were compared with the cues, by eye and, where in doubt, with the numbers in `modell/posen.js`. Corrected:
+The images of all 225 exercises were compared with the cues, by eye and, where in doubt, with the numbers in `model/poses.js`. Corrected:
 
 - Upright row (bar and cable): wide grip, elbows lower
 - Bench dips: less deep

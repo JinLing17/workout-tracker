@@ -3,7 +3,7 @@ from pathlib import Path
 import numba as nb
 import numpy as np
 
-A = np.load(Path(__file__).parent / 'z-anatomy' / 'muskeln.npz'); KUERZEL = [str(k) for k in A['kuerzel']]; NAMEN = [str(k) for k in A['namen']]
+A = np.load(Path(__file__).parent / 'z-anatomy' / 'muscles.npz'); KUERZEL = [str(k) for k in A['kuerzel']]; NAMEN = [str(k) for k in A['namen']]
 einh = lambda a: a / (np.linalg.norm(a, axis=-1, keepdims=True) + 1e-12)
 # Joints on the anatomy model (left side, meters)
 M = dict(schulter=(.178, 1.378, -.030), ellbogen=(.217, 1.118, -.040), hand=(.268, .845, .035), huefte=(.092, .905, -.015), knie=(.084, .455, -.018), fuss=(.074, .075, -.052)); M = {k: np.array(v) for k, v in M.items()}

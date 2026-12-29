@@ -30,7 +30,7 @@ try {
 
   ordner = mkdtempSync(join(tmpdir(), 'workout-deploy-'));
   const wurzel = git('rev-parse', '--show-toplevel');
-  execFileSync('tar', ['-x', '-C', '.'], { cwd: ordner, input: execFileSync('git', ['archive', 'main', 'app/scripts', 'app/web-symbole', 'app/package.json', 'app/wrangler.jsonc', 'prototype', 'CHANGELOG.md', 'CHANGELOG.de.md'], { cwd: wurzel, maxBuffer: 1e9 }) });
+  execFileSync('tar', ['-x', '-C', '.'], { cwd: ordner, input: execFileSync('git', ['archive', 'main', 'app/scripts', 'app/web-icons', 'app/package.json', 'app/wrangler.jsonc', 'prototype', 'CHANGELOG.md', 'CHANGELOG.de.md'], { cwd: wurzel, maxBuffer: 1e9 }) });
   module = join(ordner, 'app/node_modules'); symlinkSync(join(app, 'node_modules'), module, 'junction');
 
   console.log('\n1. Build'); node('Build', ['scripts/copy-web.mjs', 'web']); node('Build', ['scripts/web-app.mjs']);

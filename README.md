@@ -86,7 +86,7 @@ Then open <http://127.0.0.1:8124>. The server fills an empty storage with invent
 
 ```mermaid
 flowchart LR
-  M["modell/<br>3D figure, poses"] -->|bilder.mjs| P["prototype/<br>user interface, images"]
+  M["model/<br>3D figure, poses"] -->|images.mjs| P["prototype/<br>user interface, images"]
   P -->|testserver.mjs| B["Browser<br>local preview"]
   P -->|npm run sync| W["app/www"] -->|gradlew| A["Android APK"]
   P -->|npm run web| I["app/web"] -->|npm run deploy| C["Web app<br>on Cloudflare"]
@@ -94,16 +94,16 @@ flowchart LR
 
 | Folder | Content |
 |---|---|
-| `prototype/` | User interface (`index.html`), English texts (`en.js`), muscle map (`koerper.js`), exercise images (`bilder/`) |
+| `prototype/` | User interface (`index.html`), English texts (`en.js`), muscle map (`body.js`), exercise images (`images/`) |
 | `app/` | Android app with [Capacitor](https://capacitorjs.com), web app, scripts for building, testing and publishing |
 | `app/android/` | Android project with our own Java code for rest timer, bell and export |
-| `modell/` | 3D figure from which exercise images and muscle map are drawn |
+| `model/` | 3D figure from which exercise images and muscle map are drawn |
 | `docs/` | [Decisions](docs/decisions.md), research and design reviews (partly still in German) |
 
 - `app/www/` and `app/web/` are generated, never edit them
 - The texts in `index.html` are German. Every new one needs a line in `prototype/en.js`, otherwise it stays German in the English app
 - Read [docs/decisions.md](docs/decisions.md) before changing the user interface or behavior, and add new decisions there
-- Redraw exercise images: `node modell/bilder.mjs <exercise>`, needs Edge or Chrome (path in the environment variable `BROWSER`)
+- Redraw exercise images: `node model/images.mjs <exercise>`, needs Edge or Chrome (path in the environment variable `BROWSER`)
 
 ## Build
 
@@ -163,7 +163,7 @@ Every pull request runs all tests. A merge from a release branch into `main` run
 ## Credits and licenses
 
 - Muscles and bones of the figure: [Z-Anatomy](https://github.com/LluisV/Z-Anatomy), The open source atlas of anatomy (CC BY-SA 4.0), and BodyParts3D, The Database Center for Life Science (CC BY-SA 2.1 Japan), modified
-- Everything made from them is under the same terms: `modell/z-anatomy/*.npz`, `modell/figur-modell*.js`, `prototype/koerper.js`, `prototype/bilder/` and the figures in `docs/images/`
+- Everything made from them is under the same terms: `model/z-anatomy/*.npz`, `model/figure-model*.js`, `prototype/body.js`, `prototype/images/` and the figures in `docs/images/`
 - Body of the figure: MakeHuman (CC0)
 - Font: Hanken Grotesk (SIL Open Font License 1.1)
 - All license texts of what the app contains: [prototype/licenses.txt](prototype/licenses.txt), also in the app under Settings > About

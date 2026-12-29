@@ -8,7 +8,7 @@ import { withVersion } from './version.mjs';
 
 const hier = dirname(fileURLToPath(import.meta.url)), wurzel = join(hier, '..', '..', 'prototype'), port = +process.argv[2] || 8124;
 const ART = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml' };
-const daten = await readFile(join(hier, 'beispieldaten.js'), 'utf8');
+const daten = await readFile(join(hier, 'sample-data.js'), 'utf8');
 createServer(async (q, a) => {
   try {
     const u = new URL(q.url, 'http://x'), datei = normalize(join(wurzel, u.pathname == '/' ? 'index.html' : decodeURIComponent(u.pathname)));
