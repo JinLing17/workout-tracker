@@ -205,6 +205,14 @@ Beschlossen und **im Prototyp umgesetzt** am 29.12.2026 (Branch `wochenplan`).
 - Vorschläge in der Übungsauswahl, solange nichts gesucht oder gefiltert ist: bis zu drei Übungen für das, was in den letzten 7 Tagen samt diesem Workout fehlt. Bekannte Übungen und Geräte zuerst, schwere Körpergewichtsübungen (`SCHWER`) nur, wenn man sie schon macht
 - Pläne sind im Export und beim Einlesen dabei. "Alles löschen" behält sie wie eigene Übungen
 
+## Scheiben, Notizen, Pfund
+
+Beschlossen und **im Prototyp umgesetzt** am 29.12.2026 (Branch `wochenplan`).
+
+- Scheibenrechner: Taste im Ziffernblock beim Gewicht von Langhantelübungen. Zeigt je Seite so wenige Scheiben wie möglich. Geht es nicht auf, stehen die nächsten Gewichte darunter und darüber zum Antippen. Stange je Übung (Vorgabe 20 kg, SZ-Stange 10 kg), "Meine Scheiben" für alle Übungen, wählbar im Rechner und in den Einstellungen, mit eigenen Größen (0,25 bis 100 in Viertelschritten). Die Anzahl je Größe wird nicht begrenzt. Nicht bei T-Bar und Landmine, die nur an einem Ende beladen werden
+- Notiz je Workout, bis 1000 Zeichen, während des Trainings und danach. Keine Notiz je Übung. Sie ist im Export und beim Einlesen dabei und wird nie übersetzt
+- Einheit kg oder lb in den Einstellungen und bei der Einrichtung. Gespeichert wird immer in kg, umgerechnet wird nur Anzeige und Eingabe, deshalb ist Umschalten jederzeit möglich. Schritte in Pfund sind doppelt so groß wie in kg (2,5 kg wird 5 lb). Größe bleibt in cm
+
 ## Einstellungen und Sprache
 
 Beschlossen und **umgesetzt** am 28.12.2026 (Branch `einstellungen`), im Browser und im Emulator geprüft, noch nicht auf einem echten Handy.
