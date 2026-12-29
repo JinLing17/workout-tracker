@@ -198,13 +198,14 @@ Beschlossen und **im Prototyp umgesetzt** am 29.12.2026 (Branch `wochenplan`).
 
 - Trainingsseite: "Letzte 7 Tage" mit Figur und den Muskeln, die zu kurz kommen. Gezählt wird wie im Workout (1, 0,5, 0,2). Dunkelrot ab 12 Sätzen (`VOLLW`), zu kurz unter 5 (`KURZW`). Beides sind Richtwerte von uns, keine Vorgaben. Bei Muskeln aus mehreren Teilen zählt der Durchschnitt der Teile. Kleine und meist nur haltende Muskeln (Schienbein, Sägemuskel, Brachialis, Rotatoren, Unterarme, Hüftbeuger) stehen nie als "zu kurz" da
 - Muskeln über die Zeit (umgesetzt am 29.12.2026, Branch `muskel-verlauf`): Antippen der Karte oder "Muskeln im Verlauf" unter Verlauf öffnet Woche, Monat, 3 Monate, Jahr oder Alles, mit Vor und Zurück. Zeiträume sind ganze Wochen von heute zurück (1, 4, 13, 52), keine Kalendermonate, damit Woche und Trainingskarte dasselbe zeigen. Gezählt wird immer der Durchschnitt je Woche, so gelten 12 und 5 überall. Trainingspausen zählen mit, die Zeit vor dem ersten Workout nicht. Die Tabelle "Im Verlauf" zeigt je Muskel eine Zeile und je Woche oder Block eine Spalte in den Farben der Figur, Antippen öffnet den Zeitraum. Vorschläge für Übungen gibt es nur beim aktuellen Zeitraum
-- Ein Plan hat einen Namen, 1 bis 14 Workouts und eine Zahl Workouts pro Woche. Ein Workout ist eine Liste von Übungen mit Zahl der Sätze, ohne Gewichte: die kommen beim Start vom letzten Mal. Eine Vorlage ist ein Plan mit einem Workout, es gibt nichts Eigenes dafür
+- Ein Plan hat einen Namen, 1 bis 14 Workouts und eine Zahl Workouts pro Woche. Ein Workout ist eine Liste von Übungen mit Zahl der Sätze, ohne Gewichte: die kommen beim Start vom letzten Mal.
+- Vorlagen sind von Plänen getrennt (umgesetzt am 29.12.2026, Branch `vorlagen`, vorher war eine Vorlage ein Plan mit einem Workout). Eine Vorlage ist ein einzelnes Workout und steht mit "Starten" direkt auf der Trainingsseite, zuletzt benutzte oben, höchstens vier, der Rest hinter "Alle". Sie zählt nicht zum Plan und rückt ihn nicht weiter. Workouts aus einem Plan lassen sich als Vorlage kopieren. Alte Vorlagen (Plan mit einem gleichnamigen Workout) werden beim Start und beim Einlesen umgewandelt, ihre gemachten Workouts behalten den Namen
 - Ein Plan steht auf der Trainingsseite und zeigt, was als Nächstes dran ist: der Reihe nach, unabhängig vom Wochentag. Ausgelassene Tage verschieben nur, nichts gilt als verpasst
 - Jeder Plan zeigt die Muskeln pro Woche, was zu kurz kommt und passende Übungen, die sich mit einem Tippen dem kürzesten Workout hinzufügen lassen
 - Vier fertige Pläne zum Übernehmen und Anpassen (`FERTIG`). So gewählt, dass kein großer Muskel unter 5 Sätze fällt. Zusammengestellt mit KI, nicht von Trainern geprüft
-- Gespeicherte Workouts: "Wiederholen" beginnt es neu mit den letzten Werten, "Als Vorlage" legt es als Plan an oder hängt es an einen
+- Gespeicherte Workouts: "Wiederholen" beginnt es neu mit den letzten Werten, "Als Vorlage" speichert es als Vorlage oder nimmt es in einen Plan auf
 - Vorschläge in der Übungsauswahl, solange nichts gesucht oder gefiltert ist: bis zu drei Übungen für das, was in den letzten 7 Tagen samt diesem Workout fehlt. Bekannte Übungen und Geräte zuerst, schwere Körpergewichtsübungen (`SCHWER`) nur, wenn man sie schon macht
-- Pläne sind im Export und beim Einlesen dabei. "Alles löschen" behält sie wie eigene Übungen
+- Pläne und Vorlagen sind im Export und beim Einlesen dabei. "Alles löschen" behält sie wie eigene Übungen
 
 ## Scheiben, Notizen, Pfund
 
