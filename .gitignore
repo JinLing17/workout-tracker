@@ -27,7 +27,7 @@ key.properties
 .claude/settings.local.json
 .claude/worktrees/
 
-# Python (modell/, app/scripts/)
+# Python (model/, app/scripts/)
 __pycache__/
 *.py[cod]
 .venv/

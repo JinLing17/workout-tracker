@@ -2,7 +2,7 @@
 import heapq
 import numba as nb
 import numpy as np
-from anatomie import _baum, _strahl, einh
+from anatomy import _baum, _strahl, einh
 
 
 def sichtbar(P, F, sperre, n=90, weite=.6, tief=.05):

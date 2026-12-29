@@ -9,13 +9,13 @@ const hier = dirname(fileURLToPath(import.meta.url)), app = join(hier, '..'), we
 const hash = (...d) => { const h = createHash('sha256'); d.forEach(x => h.update(x)); return h.digest('hex').slice(0, 12); };
 const lies = p => readFileSync(join(web, p));
 
-const symbole = ['symbol-180.png', 'symbol-192.png', 'symbol-512.png'];
-symbole.forEach(s => copyFileSync(join(app, 'web-symbole', s), join(web, s)));
+const symbole = ['icon-180.png', 'icon-192.png', 'icon-512.png'];
+symbole.forEach(s => copyFileSync(join(app, 'web-icons', s), join(web, s)));
 
 writeFileSync(join(web, 'manifest.webmanifest'), JSON.stringify({
   id: './', name: 'Workout-Tracker', short_name: 'Workout', lang: 'de', start_url: './', scope: './', display: 'standalone',
   background_color: '#ffffff', theme_color: '#ffffff',
-  icons: [192, 512].flatMap(n => ['any', 'maskable'].map(purpose => ({ src: `symbol-${n}.png`, sizes: `${n}x${n}`, type: 'image/png', purpose })))
+  icons: [192, 512].flatMap(n => ['any', 'maskable'].map(purpose => ({ src: `icon-${n}.png`, sizes: `${n}x${n}`, type: 'image/png', purpose })))
 }, null, 1));
 
 const kopf = `<title>Workout-Tracker</title>
@@ -24,8 +24,8 @@ const kopf = `<title>Workout-Tracker</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Workout">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="symbol-180.png">
-<link rel="icon" href="symbol-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
 <script>
 /* light-dark() carries all colors. Without it the app would be unreadable */
 if(!window.CSS||!CSS.supports('color','light-dark(red,red)'))addEventListener('load',function(){document.body.innerHTML='<p style="padding:24px;font:18px sans-serif">Dieser Browser ist zu alt. Auf dem iPhone braucht die App iOS 17.5 oder neuer.<br><br>This browser is too old. On iPhone the app needs iOS 17.5 or later.</p>'});
@@ -51,8 +51,8 @@ const regel = `default-src 'none'; script-src 'self' ${hashes.join(' ')}; style-
 if (!seite.includes('<meta charset="utf-8">')) throw new Error('Page head not found');
 writeFileSync(join(web, 'index.html'), seite.replace('<meta charset="utf-8">', m => `${m}\n<meta http-equiv="Content-Security-Policy" content="${regel}">`));
 
-const kern = ['index.html', 'en.js', 'koerper.js', 'licenses.txt', 'hanken.woff2', 'manifest.webmanifest', ...symbole];
-const bilder = Object.fromEntries(readdirSync(join(web, 'bilder'), { recursive: true, withFileTypes: true }).filter(d => d.isFile())
+const kern = ['index.html', 'en.js', 'body.js', 'licenses.txt', 'hanken.woff2', 'manifest.webmanifest', ...symbole];
+const bilder = Object.fromEntries(readdirSync(join(web, 'images'), { recursive: true, withFileTypes: true }).filter(d => d.isFile())
   .map(d => join(d.parentPath, d.name).slice(web.length + 1).replaceAll('\\', '/')).sort().map(p => [p, hash(lies(p))]));
 const sw = readFileSync(join(hier, 'sw.js'), 'utf8');
 writeFileSync(join(web, 'sw.js'), sw.replace('__STAND__', hash(sw, ...kern.map(lies))).replace('__KERN__', () => JSON.stringify(kern)).replace('__BILDER__', () => JSON.stringify(bilder)));

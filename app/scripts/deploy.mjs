@@ -30,7 +30,7 @@ try {
 
   ordner = mkdtempSync(join(tmpdir(), 'workout-deploy-'));
   const wurzel = git('rev-parse', '--show-toplevel');
-  execFileSync('tar', ['-x', '-C', '.'], { cwd: ordner, input: execFileSync('git', ['archive', 'main', 'app/scripts', 'app/web-symbole', 'app/package.json', 'app/wrangler.jsonc', 'prototype', 'CHANGELOG.md', 'CHANGELOG.de.md'], { cwd: wurzel, maxBuffer: 1e9 }) });
+  execFileSync('tar', ['-x', '-C', '.'], { cwd: ordner, input: execFileSync('git', ['archive', 'main', 'app/scripts', 'app/web-icons', 'app/package.json', 'app/wrangler.jsonc', 'prototype', 'CHANGELOG.md', 'CHANGELOG.de.md'], { cwd: wurzel, maxBuffer: 1e9 }) });
   module = join(ordner, 'app/node_modules'); symlinkSync(join(app, 'node_modules'), module, 'junction');
 
   console.log('\n1. Build'); node('Build', ['scripts/copy-web.mjs', 'web']); node('Build', ['scripts/web-app.mjs']);
@@ -39,7 +39,8 @@ try {
   if (probe) console.log('\nDry run finished. Nothing was uploaded.');
   else {
     console.log('\n4. Compare the published files'); let v;
-    for (let i = 0; i < 6; i++) { v = await vergleiche(join(ordner, 'app/web')); if (!v.falsch.length) break; await new Promise(r => setTimeout(r, 5000)); }
+    // Cloudflare can take longer than half a minute until every new file is there
+    for (let i = 0; i < 36; i++) { v = await vergleiche(join(ordner, 'app/web')); if (!v.falsch.length) break; await new Promise(r => setTimeout(r, 5000)); }
     if (v.falsch.length) abbruch(`Uploaded, but ${v.falsch.length} of ${v.alle} files differ at ${ZIEL}, e.g. ${v.falsch.slice(0, 3).join(', ')}`);
     console.log(`Done: all ${v.alle} files match. ${ZIEL}`);
   }
