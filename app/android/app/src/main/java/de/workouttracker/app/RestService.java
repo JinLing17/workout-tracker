@@ -10,12 +10,12 @@ import android.util.Log;
 import androidx.core.app.ServiceCompat;
 
 /**
- * Läuft nur während der Pause und zeigt den Countdown. Ab Android 17 bleibt Ton aus dem Hintergrund ohne einen
- * solchen Dienst stumm, die Glocke käme bei gesperrtem Handy also nicht.
+ * Runs only during the rest and shows the countdown. From Android 17 on, sound from the background stays silent
+ * without such a service, so the bell would not ring on a locked phone.
  */
 public class RestService extends Service {
 
-    /** Zählt die Pausen, damit eine ausklingende Glocke nicht den Dienst der nächsten Pause beendet. */
+    /** Counts the rests so that a bell fading out does not end the service of the next rest. */
     private static int run;
 
     static void start(Context context, long endAt) {

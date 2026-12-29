@@ -1,4 +1,4 @@
-"""Haut: Kopf, Hände und Füße aus dem Hautmodell von Z-Anatomy, dazwischen eine geschlossene Füllung knapp unter den Muskeln, die Fugen schließt und Knochen abdeckt"""
+"""Skin: head, hands and feet from the skin model of Z-Anatomy, in between a closed filling just below the muscles that closes gaps and covers bones"""
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 from scipy import ndimage
@@ -19,43 +19,43 @@ def normalen(P, F):
 
 
 def geschlossen(P):
-    """1 = Haut wie im Modell (Kopf, Hände, Füße), 0 = Muskeln liegen frei"""
+    """1 = skin as in the model (head, hands, feet), 0 = muscles are exposed"""
     x, y, z = np.abs(P[:, 0]), P[:, 1], P[:, 2]; hals = np.interp(z, [-.06, .0, .06], [1.500, 1.468, 1.455])
     return np.maximum.reduce([glocke((y - hals + .035) / .070) * np.maximum(glocke((.092 - x) / .02), y > 1.53), glocke((.885 - y) / .045) * (x > .195), glocke((.135 - y) / .05)])
 
 
 def ruhe(P):
-    """Hals: Sehnen nur andeuten"""
+    """Neck: only hint at tendons"""
     return glocke((P[:, 1] - 1.39) / .04) * glocke((.125 - np.abs(P[:, 0])) / .03)
 
 
 def hals(P):
-    """Der Hals des Muskelmodells ist schmaler als der des Kopfs: auf dessen Breite bringen, sonst steht der Kopf wie auf einem Kragen"""
+    """The neck of the muscle model is narrower than that of the head: bring it to that width, otherwise the head sits as if on a collar"""
     x, y = np.abs(P[:, 0]), P[:, 1]; Q = P.copy(); w = glocke((y - 1.385) / .085) * glocke((.115 - x) / .055); Q[:, 0] *= 1 + .30 * w; Q[:, 2] = -.022 + (P[:, 2] + .022) * (1 + .10 * w); return Q
 
 
 def handgelenk(P, mehr=.20):
-    """Das Handgelenk der Vorlagen ist mit 14 cm Umfang zu dünn für die kräftigen Unterarme"""
+    """The wrist of the sources is too thin for the strong forearms with a circumference of 14 cm"""
     s = np.where(P[:, :1] < 0, -1, 1) * [1, 0, 0] + [0, 1, 1]; Q = P * s; a, h = np.array([.217, 1.118, -.040]), np.array([.268, .845, .035]); u = einh(h - a)
     w = Q - h; t = w @ u; q = w - np.outer(t, u); g = mehr * glocke((t + .135) / .10) * glocke((.055 - t) / .06) * (np.linalg.norm(q, axis=1) < .07) * (Q[:, 0] > .195); return (Q + q * g[:, None]) * s
 
 
 def unterarm(P, grad=95):
-    """Das Muskelmodell steht mit den Handflächen nach vorn, die Hände der Figur mit dem Daumen nach vorn. Der Unterarm dreht sich dafür vom Ellbogen bis zum Handgelenk mit, sonst trifft seine breite auf ihre schmale Seite"""
+    """The muscle model stands with the palms forward, the hands of the figure with the thumb forward. For that the forearm rotates along from elbow to wrist, otherwise its wide side meets their narrow side"""
     a, h = np.array([.217, 1.118, -.040]), np.array([.268, .845, .035]); l = np.linalg.norm(h - a); u = (h - a) / l; s = np.where(P[:, :1] < 0, -1, 1) * [1, 0, 0] + [0, 1, 1]
     Q = P * s; w = Q - a; t = w @ u / l; laengs = np.outer(w @ u, u); q = w - laengs; am = (t > 0) & (np.linalg.norm(q, axis=1) < .085) & (Q[:, 0] > np.interp(Q[:, 1], [.70, 1.06, 1.25], [.198, .168, .158]))
     g = np.radians(grad) * np.clip((t - .06) / .88, 0, 1); g = g * am; d = q * np.cos(g)[:, None] + np.cross(u, q) * np.sin(g)[:, None]
-    quer = einh(np.array([1., 0, 0]) - u[0] * u); d -= .0085 * glocke((t - .40) / .52)[:, None] * quer  # zur Mitte der Hand
+    quer = einh(np.array([1., 0, 0]) - u[0] * u); d -= .0085 * glocke((t - .40) / .52)[:, None] * quer  # towards the middle of the hand
     return handgelenk(np.where(am[:, None], a + laengs + d, Q) * s)
 
 
 def schritt(P):
-    """Schritt: bleibt glatt wie bei einer Puppe"""
-    x, y = np.abs(P[:, 0]), P[:, 1]; return np.maximum(glocke((.075 - x) / .03) * glocke((.895 - y) / .03) * glocke((y - .755) / .03), glocke((.045 - x) / .03) * glocke((.975 - y) / .04) * glocke((y - .84) / .03) * (P[:, 2] < -.03))  # vorn, dahinter das Steißbein
+    """Crotch: stays smooth as on a doll"""
+    x, y = np.abs(P[:, 0]), P[:, 1]; return np.maximum(glocke((.075 - x) / .03) * glocke((.895 - y) / .03) * glocke((y - .755) / .03), glocke((.045 - x) / .03) * glocke((.975 - y) / .04) * glocke((y - .84) / .03) * (P[:, 2] < -.03))  # front, behind it the tailbone
 
 
 def raster(P, F):
-    """Dreiecke dicht abtasten und in ein Würfelgitter eintragen"""
+    """Sample triangles densely and enter them into a voxel grid"""
     V = np.zeros(FORM, bool); T = P[F]; n = np.ceil(np.maximum(np.linalg.norm(T[:, 1] - T[:, 0], axis=1), np.linalg.norm(T[:, 2] - T[:, 0], axis=1)) / (SCHRITT * .8)).astype(int).clip(1, 40)
     for k in np.unique(n):
         t = T[n == k]; a, b = np.meshgrid(np.arange(k + 1) / k, np.arange(k + 1) / k); w = a + b <= 1.0001
@@ -64,12 +64,12 @@ def raster(P, F):
 
 
 def teil(P):
-    """0 Rumpf, 1 Arm, 2 Bein, mit Überlappung an Schulter und Hüfte: gibt je Teil an, ob der Punkt dazugehört"""
+    """0 torso, 1 arm, 2 leg, with overlap at shoulder and hip: says for each part whether the point belongs to it"""
     x, y = np.abs(P[:, 0]), P[:, 1]; innen = np.interp(y, [.70, 1.06, 1.25, 1.33], [.198, .168, .150, .120]); arm = (x > innen) & (y < 1.46) & (y > .70); return [(~arm | (x < innen + .012)) & (y > .84), arm, ~arm & (y < .95)]
 
 
 def abstand(V):
-    """Abstand zur Oberfläche eines Körpers im Gitter: innen positiv, in Metern"""
+    """Distance to the surface of a body in the grid: positive inside, in meters"""
     return (ndimage.distance_transform_edt(V) - ndimage.distance_transform_edt(~V)).astype('f4') * SCHRITT
 
 
@@ -79,10 +79,10 @@ def ausfuellen(V):
 
 
 def ziehhaut(muskeln, knochen, koerper, dicke=.0012, furche=.0035):
-    """Eine durchgehende Haut, über Muskeln und Knochen gezogen und mit Kopf, Händen und Füßen (koerper: Liste von Netzen) verschmolzen.
-    furche: wie tief sie höchstens zwischen zwei Muskeln einsinkt. Rechnet auf dem unveränderten Modell, kräftig gemacht wird danach"""
+    """One continuous skin, pulled over muscles and bones and merged with head, hands and feet (koerper: list of meshes).
+    furche: how deep it sinks between two muscles at most. Works on the unchanged model, it is made stronger afterwards"""
     tm, tk = teil(muskeln[0][muskeln[1]].mean(1)), teil(knochen[0][knochen[1]].mean(1)); D = np.full(FORM, -.05, 'f4'); X = ECKE[0] + SCHRITT * np.arange(FORM[0])[:, None]; Y = ECKE[1] + SCHRITT * np.arange(FORM[1])[None]
-    # Arm und Rumpf, Bein und Bein bleiben unterhalb von Achsel und Schritt getrennt
+    # Arm and torso, leg and leg stay separate below armpit and crotch
     innen = np.interp(Y, [.70, 1.06, 1.25, 1.33], [.198, .168, .158, .150]); frei = np.minimum(np.where(Y < 1.27, np.abs(np.abs(X) - innen) - .002, 1), np.where(Y < .81, np.abs(X) - .002, 1))[:, :, None].astype('f4')
 
     def eins(a):
@@ -98,7 +98,7 @@ def ziehhaut(muskeln, knochen, koerper, dicke=.0012, furche=.0035):
     v, f, _, _ = measure.marching_cubes(ndimage.gaussian_filter(D, .8), 0); v = v * SCHRITT + ECKE; f = f[:, ::-1]
     n = connected_components(coo_matrix((np.ones(len(f) * 2), (np.r_[f[:, 0], f[:, 1]], np.r_[f[:, 1], f[:, 2]])), (len(v),) * 2))[1]; g = np.bincount(n[f[:, 0]]); f = f[g[n[f[:, 0]]] == g.max()]; print('Stücke', np.sort(g)[::-1][:6])
     u, k = np.unique(f, return_inverse=True); v, f = v[u], k.reshape(-1, 3)
-    for _ in range(25): v = glaetten(v, f)  # die Stufen des Gitters verschwinden, die Form kommt danach genau aus den Muskeln
+    for _ in range(25): v = glaetten(v, f)  # the steps of the grid disappear, after that the shape comes exactly from the muscles
     return v, f
 
 
@@ -107,19 +107,19 @@ def verfeinern(P, F):
 
 
 def mitteln(F, n):
-    """Nachbarmittel als Matrix"""
+    """Neighbor average as a matrix"""
     e = np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]); M = coo_matrix((np.ones(2 * len(e)), (np.r_[e[:, 0], e[:, 1]], np.r_[e[:, 1], e[:, 0]])), (n, n)).tocsr(); return diags(1 / np.maximum(np.asarray(M.sum(1)).ravel(), 1)) @ M
 
 
 def durchschauen(P, N, muskeln, VN, vor=.012, weite=.035):
-    """Welcher Muskel liegt unter jedem Hautpunkt: Höhe über der Haut, Dreieck (-1 = keiner), Normale des Muskels"""
+    """Which muscle lies under each skin point: height above the skin, triangle (-1 = none), normal of the muscle"""
     Q, F = muskeln; T = Q[F]; i = np.arange(len(F)); t, w = _strahl(P + N * vor, -N, Q, F, np.ones(len(F), bool), *_baum(T.min(1), T.max(1), T.mean(1), i), i, weite); ok = w >= 0; H = P + N * (vor - np.where(ok, t, vor))[:, None]; f = F[np.maximum(w, 0)]
     a, b, c = Q[f[:, 0]], Q[f[:, 1]], Q[f[:, 2]]; k = np.cross(b - a, c - a); d = (k * k).sum(1) + 1e-20; g1 = np.einsum('ij,ij->i', np.cross(H - a, c - a), k) / d; g2 = np.einsum('ij,ij->i', np.cross(b - a, H - a), k) / d
     n = einh(VN[f[:, 0]] * (1 - g1 - g2)[:, None] + VN[f[:, 1]] * g1[:, None] + VN[f[:, 2]] * g2[:, None]); n *= np.where(np.einsum('ij,ij->i', n, N) < 0, -1, 1)[:, None]; return np.where(ok, vor - t, np.nan), w, np.where(ok[:, None], n, N)
 
 
 def anschmiegen(P, F, zu, Q, QN):
-    """Im Übergang die gezogene Haut genau auf das feine Netz von Kopf, Hand und Fuß legen (Q, QN), dann dort abschneiden: keine sichtbare Naht. Sie reicht ein gutes Stück unter die Hand, sonst klafft beim Vereinfachen ein Loch"""
+    """In the transition put the pulled skin exactly onto the fine mesh of head, hand and foot (Q, QN), then cut it off there: no visible seam. It reaches a good way under the hand, otherwise simplifying opens a hole"""
     w = zu > .02; d, k = cKDTree(Q).query(P[w], 5, workers=-1); g = 1 / (d + .001); g /= g.sum(1, keepdims=True); n = einh((QN[k] * g[..., None]).sum(1)); q = (Q[k] * g[..., None]).sum(1); z = np.einsum('ij,ij->i', q - P[w], n).clip(-.025, .025)
     P = P.copy(); P[w] += n * (z * glocke(zu[w] * 2))[:, None]; return P, F[zu[F].min(1) < .9995]
 
@@ -131,7 +131,7 @@ def glaetten(P, F):
 
 
 def raender(P, zu, tief=.17):
-    """Den Rand der Haut an Hals, Hand- und Fußgelenk zur Achse hin einziehen, damit er unter den Muskeln verschwindet statt wie eine Manschette abzustehen"""
+    """Pull the edge of the skin at neck, wrist and ankle in towards the axis so that it disappears under the muscles instead of sticking out like a cuff"""
     Q = P.copy(); y = P[:, 1]
     for w in (y > 1.3, *(((np.abs(P[:, 0]) > .195) & (y > .5) & (y < 1.) & (P[:, 0] * s > 0)) for s in (1, -1)), *(((y < .3) & (P[:, 0] * s > 0)) for s in (1, -1))):
         q = np.flatnonzero(w & (zu < 1))

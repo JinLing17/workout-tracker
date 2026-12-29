@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Android 12 und neuer. In app_webview liegt der gesamte Zustand der App. Alles andere bleibt weg, damit Android nach
-     einer Wiederherstellung wieder nach der Erlaubnis für Benachrichtigungen fragt. Unverschlüsselt wird nichts hochgeladen. -->
+<!-- Android 12 and newer. app_webview holds the entire state of the app. Everything else is left out so that Android asks
+     for the notification permission again after a restore. Nothing is uploaded unencrypted. -->
 <data-extraction-rules>
     <cloud-backup disableIfNoEncryptionCapabilities="true">
         <include domain="root" path="app_webview" />

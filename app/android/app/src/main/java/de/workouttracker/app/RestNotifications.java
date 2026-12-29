@@ -10,12 +10,12 @@ import android.content.SharedPreferences;
 import android.util.Log;
 import androidx.core.app.NotificationCompat;
 
-/** Benachrichtigungen des Pausen-Timers: stiller Countdown und Hinweis am Ende. Den Ton spielt RestBell. */
+/** Notifications of the rest timer: silent countdown and a notice at the end. RestBell plays the sound. */
 final class RestNotifications {
 
     private static final String COUNTDOWN = "rest_countdown";
     private static final String ALARM = "rest_done";
-    /** Kanäle lassen sich nach dem Anlegen nicht mehr ändern, deshalb eine neue Kennung für den Kanal ohne eigenen Ton. */
+    /** Channels cannot be changed once created, hence a new ID for the channel without a sound of its own. */
     private static final String[] OLD_ALARMS = { "rest_alarm", "rest_bell" };
     static final String TICK = "de.workouttracker.app.TICK";
     static final int COUNTDOWN_ID = 1;
@@ -23,7 +23,7 @@ final class RestNotifications {
 
     private RestNotifications() {}
 
-    /** Merkt sich Sprache, Glocke und Vibration aus den Einstellungen der App, der Alarm kommt auch ohne laufende App. */
+    /** Remembers language, bell and vibration from the settings of the app, the alarm also comes without the app running. */
     static void remember(Context context, boolean english, boolean bell, boolean pulses) {
         settings(context).edit().putBoolean("english", english).putBoolean("bell", bell).putBoolean("pulses", pulses).apply();
     }
@@ -62,7 +62,7 @@ final class RestNotifications {
         if (settings(context).getBoolean("bell", true)) RestBell.prepare(context);
     }
 
-    /** Ende der Pause: Glocke und langer Impuls im selben Moment, dazu der Hinweis. Nach dem Ton läuft done. */
+    /** End of the rest: bell and long vibration at the same moment, plus the notice. After the sound done runs. */
     static void showAlarm(Context context, Runnable done) {
         int run = RestService.current();
         Runnable end = () -> {
@@ -74,7 +74,7 @@ final class RestNotifications {
         if (settings(context).getBoolean("pulses", true)) RestTicks.playEnd(context);
         Log.i("RestTimer", "Glocke um " + System.currentTimeMillis());
         NotificationManager manager = manager(context);
-        // Solange die Glocke klingt, muss der Dienst weiterlaufen. Sein Countdown soll dabei nicht ins Minus zählen
+        // The service has to keep running while the bell is ringing. Its countdown should not go below zero meanwhile
         manager.notify(COUNTDOWN_ID, new NotificationCompat.Builder(context, COUNTDOWN).setSmallIcon(R.drawable.ic_rest_timer)
             .setContentTitle(text(context, "Pause vorbei", "Rest is over")).setSilent(true).setTimeoutAfter(3000).build());
         manager.notify(ALARM_ID, new NotificationCompat.Builder(context, ALARM)

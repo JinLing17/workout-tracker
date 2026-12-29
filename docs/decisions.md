@@ -1,6 +1,6 @@
 # Decisions
 
-Started on 2026-12-27 from a joint walkthrough. Background: [recherche.md](recherche.md) (German). Labels in quotes are the ones the app shows in English.
+Started on 2026-12-27 from a joint walkthrough. Background: [market-research.md](market-research.md). Labels in quotes are the ones the app shows in English.
 
 ## Foundation
 
@@ -135,7 +135,7 @@ Decided and **implemented** on 2026-12-27 (branch `uebungsdetails`), part of the
 
 ## Design
 
-Decided and **implemented** on 2026-12-29 (branch `gestaltung`), checked in the browser and in the emulator (Android 16), not yet on a real phone. The basis with studies, role models and before/after images: [design-review.md](design-review.md) (German).
+Decided and **implemented** on 2026-12-29 (branch `gestaltung`), checked in the browser and in the emulator (Android 16), not yet on a real phone. The basis with studies, role models and before/after images: [design-review.md](design-review.md).
 
 - Font sizes only from the variables `--f1` to `--f8`: 13, 14, 16, 18, 22, 28, 60 (timer) and 40 (only the record after a workout). Section headings (22, bold) are larger than card titles (18)
 - Radii 8, 12, 16 (`--r1` to `--r3`), plus round. Spacing on the page and in cards 8, 16, 24, inside small components also less or 12
@@ -206,7 +206,7 @@ Decided and **implemented** on 2026-12-28 (branch `ablaufbilder`), checked in th
 - "Show more" loads the cards in the background, the app stays usable meanwhile. Switching tabs starts the list at ten again
 - Each of the 39 muscles (every part included) has at least three exercises with it as primary muscle (2026-12-28). 101 exercises were added for this
 - Variants with a different movement, position or equipment are exercises of their own with their own history. They are listed in the how-to under "Variants" with an image and can be tapped. `FAM` in `index.html` defines which exercises refer to each other
-- Every exercise has three to four cues under "How to do it": set up, move, most common mistake. Sources and how well each exercise is documented are in [ausfuehrung.md](ausfuehrung.md) (German). Add new or changed cues there
+- Every exercise has three to four cues under "How to do it": set up, move, most common mistake. Sources and how well each exercise is documented are in [exercise-technique.md](exercise-technique.md). Add new or changed cues there
 - Whatever only changes a detail (hold, grip width) stays text under "Small adjustments"
 - Each of the 39 muscles has at least two progressions with it as primary muscle (2026-12-28). They are in the how-to under "Progression", from easy to hard, the current exercise is marked. `STEIG` and `STUFE` in `index.html`
   - The same movement with load, assistance or a different lever (weighted cossack squat) is a step of the same exercise: its own image (`exercise_step` in `posen.js`) and an explanation of where the weight goes. It is logged with the exercise so that the history stays together
@@ -267,7 +267,7 @@ Decided and **implemented** on 2026-12-28 (branch `figur-und-einrichtung`), chec
 
 ## From the UX review
 
-Decided and **implemented** on 2026-12-28 (branch `ux-top-fuenf`), checked in the browser and in the emulator, not yet on a real phone. The basis with all 17 findings: [ux-review.md](ux-review.md) (German).
+Decided and **implemented** on 2026-12-28 (branch `ux-top-fuenf`), checked in the browser and in the emulator, not yet on a real phone. The basis with all 17 findings: [ux-review.md](ux-review.md).
 
 - Short dialogs (menu, set type, timer, finish) are only as high as their content and sit at the bottom near the thumb
 - The app starts empty and no longer contains sample data, not even on request (2026-12-28). It removes leftovers from earlier versions at start, your own data stays. For local tests `node app/scripts/testserver.mjs` serves the prototype with invented data. "Delete everything" asks first and names the count

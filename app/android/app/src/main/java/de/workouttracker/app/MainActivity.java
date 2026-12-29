@@ -16,7 +16,7 @@ public class MainActivity extends BridgeActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
 
-        // Zurück schließt zuerst Dialoge in der App; sonst wandert die App in den Hintergrund.
+        // Back first closes dialogs in the app; otherwise the app goes to the background.
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {

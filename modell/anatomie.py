@@ -1,13 +1,13 @@
-"""Überträgt die echten Muskeln (Z-Anatomy) auf unseren Körper: zu jedem Hautpunkt die passende Stelle am Anatomiemodell suchen und dort von außen nach innen schauen"""
+"""Transfers the real muscles (Z-Anatomy) to our body: for every skin point find the matching place on the anatomy model and look from outside to inside there"""
 from pathlib import Path
 import numba as nb
 import numpy as np
 
 A = np.load(Path(__file__).parent / 'z-anatomy' / 'muskeln.npz'); KUERZEL = [str(k) for k in A['kuerzel']]; NAMEN = [str(k) for k in A['namen']]
 einh = lambda a: a / (np.linalg.norm(a, axis=-1, keepdims=True) + 1e-12)
-# Gelenke am Anatomiemodell (linke Seite, Meter)
+# Joints on the anatomy model (left side, meters)
 M = dict(schulter=(.178, 1.378, -.030), ellbogen=(.217, 1.118, -.040), hand=(.268, .845, .035), huefte=(.092, .905, -.015), knie=(.084, .455, -.018), fuss=(.074, .075, -.052)); M = {k: np.array(v) for k, v in M.items()}
-# Rumpf: Höhe bei uns -> Höhe am Anatomiemodell
+# Torso: our height -> height on the anatomy model
 HOEHE = np.array([(-.10, .66), (.04, .785), (.08, .845), (.129, .905), (.24, 1.03), (.32, 1.10), (.435, 1.205), (.583, 1.365), (.625, 1.42), (.70, 1.475), (.78, 1.545)]).T
 MUSKELN = 'bo bm bu dv ds dh rota to tm tu lat uruecken bl bk bra tl ts td brr fb fs ao au obl hueftb rf vl vm adduktoren gm gd bf se ga so ti sa tmj sar'.split()
 ARM = {'bl', 'bk', 'bra', 'tl', 'ts', 'td', 'brr', 'fb', 'fs'}
@@ -17,7 +17,7 @@ _Z = np.random.default_rng(7).random((256, 256))
 
 
 def rauschen(u, v):
-    """Weiches Zufallsmuster, 0 bis 1"""
+    """Smooth random pattern, 0 to 1"""
     a, b = np.floor(u).astype(int), np.floor(v).astype(int); f, g = u - a, v - b; f, g = f * f * (3 - 2 * f), g * g * (3 - 2 * g); z = lambda i, j: _Z[(a + i) & 255, (b + j) & 255]
     return (z(0, 0) * (1 - f) + z(1, 0) * f) * (1 - g) + (z(0, 1) * (1 - f) + z(1, 1) * f) * g
 
@@ -69,7 +69,7 @@ def _strahl(O, D, P, F, erlaubt, KL, KH, K, idx, weite):
 class Atlas:
     def __init__(s):
         s.P = A['P'].astype(float); F = A['F'].astype(np.int64); I = A['I'].astype(int); mi = s.P[F].mean(1)
-        # Die Sehnenplatte des schrägen Bauchmuskels verdeckt die geraden: über ihnen weglassen. Ebenso die des Latissimus über den Rückenstreckern
+        # The tendon sheet of the oblique abdominal muscle covers the straight one: leave it out above it. The same for that of the latissimus above the back extensors
         ist = lambda k: np.isin(I, [i for i, n in enumerate(KUERZEL) if n == k]); g = mi[ist('ao')]; y = np.linspace(.86, 1.25, 27)
         rand = np.array([np.percentile(g[np.abs(g[:, 1] - h) < .012, 0], 97) for h in y]); s.rand = (y, np.convolve(np.pad(rand, 2, 'edge'), np.ones(5) / 5, 'valid'))
         s.F, s.I = F, I; T = s.P[s.F]; lo, hi = T.min(1), T.max(1); s.idx = np.arange(len(s.F)); s.baum = _baum(lo, hi, T.mean(1), s.idx)
@@ -77,7 +77,7 @@ class Atlas:
         for a in range(3): np.add.at(vn, s.F[:, a], n)
         s.VN = einh(vn); arm = np.array([k in ARM or NAMEN[i].startswith('Coraco') for i, k in enumerate(KUERZEL)]); rumpf = np.array([k in ('ao', 'obl', 'sa', 'uruecken', 'gm', 'gd', 'to', 'tm', 'tu', 'hueftb') for k in KUERZEL])
         s.fuer_rumpf, s.fuer_arm = ~arm[s.I], ~rumpf[s.I]; s.ohne_schraeg = s.fuer_rumpf & np.array([k != 'obl' for k in KUERZEL])[s.I]
-        # Sehnen: wo ein Muskel im Querschnitt viel dünner ist als am Bauch
+        # Tendons: where a muscle is much thinner in cross section than at its belly
         s.sehne = np.zeros(len(s.P)); s.achse = np.zeros((len(KUERZEL), 3)); s.quer = np.zeros((len(KUERZEL), 2, 3))
         for i, k in enumerate(KUERZEL):
             p = np.unique(s.F[s.I == i])
@@ -88,7 +88,7 @@ class Atlas:
             r = np.convolve(np.pad(r, 2, 'edge'), np.ones(5) / 5, 'valid'); s.sehne[p] = np.clip(1.35 - np.interp(t, (b[1:] + b[:-1]) / 2, r) / r.max() / .42, 0, 1)
 
     def schauen(s, Q, D, arm, weite=.16, vor=.07):
-        """Q: Punkte am Anatomiemodell, D: Richtung nach außen. Ergibt Muskel (-1 = keiner), Abstand der Haut zum Muskel, Normale, Trefferpunkt, Sehne"""
+        """Q: points on the anatomy model, D: direction outward. Returns muscle (-1 = none), distance from skin to muscle, normal, hit point, tendon"""
         n = len(Q); t = np.full(n, np.inf); w = np.full(n, -1, np.int64)
         for wo, erl in ((arm, s.fuer_arm), (~arm, s.fuer_rumpf)): t[wo], w[wo] = _strahl(Q[wo] + D[wo] * vor, -D[wo], s.P, s.F, erl, *s.baum, s.idx, weite)
         r = ~arm; t2, w2 = _strahl(Q[r] + D[r] * vor, -D[r], s.P, s.F, s.ohne_schraeg, *s.baum, s.idx, weite); H = Q[r] + D[r] * (vor - np.where(np.isfinite(t2), t2, vor))[:, None]
@@ -100,14 +100,14 @@ class Atlas:
 
 
 def abbilden(P, N, arm, unterarm, bein, G):
-    """Hautpunkte (rechte Seite gespiegelt) mit Normalen ans Anatomiemodell verlegen, Glied für Glied, dazwischen nach Knochengewicht gemischt"""
+    """Moves skin points (right side mirrored) with normals to the anatomy model, limb by limb, blended by bone weight in between"""
     def rahmen(a, b, vorn): d = einh(b - a); f = einh(vorn - d * (vorn @ d)); return d, f, np.cross(f, d)
     def glied(a, b, vorn, a2, b2, vorn2, breit, dreh=None):
         d, f, q = rahmen(a, b, vorn); d2, f2, q2 = rahmen(a2, b2, vorn2); L, L2 = np.linalg.norm(b - a), np.linalg.norm(b2 - a2); r = P - a; t = r @ d / L; x, y = r @ f * breit, r @ q * breit; nx, ny, nt = N @ f, N @ q, N @ d
         if dreh is not None: w = np.radians(dreh(t)); c, s = np.cos(w), np.sin(w); x, y, nx, ny = c * x - s * y, s * x + c * y, c * nx - s * ny, s * nx + c * ny
         return a2 + np.outer(t * L2, d2) + np.outer(x, f2) + np.outer(y, q2), np.outer(nx, f2) + np.outer(ny, q2) + np.outer(nt, d2)
     s, e, h = G('upperarm01'), G('lowerarm01'), G('wrist'); hu, kn, fu = G('upperleg01'), G('lowerleg01'), G('foot'); z = np.array([0, 0, 1.])
-    # Unterarm: am Ellbogen wie der Oberarm, zur Hand hin mitgedreht. Am Anatomiemodell zeigt die Handfläche nach vorn, der Daumen nach außen
+    # Forearm: like the upper arm at the elbow, rotated along towards the hand. On the anatomy model the palm faces forward, the thumb outward
     d, f, q = rahmen(e, h, s - e); hand = G('finger3-1') - h; innen = np.cross(G('finger5-1') - G('finger2-1'), hand); innen = innen if innen[1] < 0 else -innen; wK = np.degrees(np.arctan2(innen @ q, innen @ f))
     d2, f2, q2 = rahmen(M['ellbogen'], M['hand'], M['schulter'] - M['ellbogen']); wM = np.degrees(np.arctan2(z @ q2, z @ f2)); dw = (wM - wK + 180) % 360 - 180
     O = glied(s, e, h - e, M['schulter'], M['ellbogen'], M['hand'] - M['ellbogen'], .72); U = glied(e, h, s - e, M['ellbogen'], M['hand'], M['schulter'] - M['ellbogen'], .72, lambda t: dw * np.clip(t, 0, 1))
@@ -124,7 +124,7 @@ PROFIL = None
 
 
 def profil(v, arm):
-    """Breite und Tiefe beider Rümpfe je Höhe"""
+    """Width and depth of both torsos per height"""
     global PROFIL
     P = A['P']; I = A['I']; w = np.isin(np.arange(len(P)), np.unique(A['F'][np.isin(I, [i for i, k in enumerate(KUERZEL) if k in ('ao', 'obl', 'lat', 'gm', 'gd', 'bm', 'bo', 'bu', 'to', 'tm', 'tu', 'sa', 'uruecken')])])); Q = P[w]; yk = np.linspace(-.02, .72, 20); o = []
     for h in yk:
@@ -133,14 +133,14 @@ def profil(v, arm):
 
 
 def farbe(m, H):
-    """Muskelnummer für die Einfärbung und Zuschlag an Sehne. Der untere Rücken liegt unter der Sehnenplatte des Latissimus"""
+    """Muscle number for the coloring and extra tendon. The lower back lies under the tendon sheet of the latissimus"""
     nr = np.array([MUSKELN.index(k) if k in MUSKELN else 63 for k in KUERZEL] + [63])[m]; x, y = H[:, 0], H[:, 1]; ist = lambda k: nr == MUSKELN.index(k)
     platte = np.clip((np.interp(y, [.93, 1.03, 1.20], [.125, .100, .0]) - x) / .012, 0, 1) * (ist('lat') | ist('uruecken'))
     nr = np.where(ist('ao') & (y < 1.0), MUSKELN.index('au'), nr); return np.where((platte > .5) & (x < .062), MUSKELN.index('uruecken'), np.where((platte > .5) & ist('lat'), 63, nr)), platte
 
 
 def faser(m, H):
-    """Feine Streifen längs der Hauptrichtung jedes Muskels, 0 bis 1"""
+    """Fine stripes along the main direction of every muscle, 0 to 1"""
     a = np.einsum('ij,ij->i', H, AT.achse[m]); b, c = (np.einsum('ij,ij->i', H, AT.quer[m][:, k]) for k in (0, 1)); return .6 * rauschen(b * 420 + c * 260 + m * 17, a * 22) + .4 * rauschen(b * 900 + c * 500 + m * 5, a * 40)
 
 

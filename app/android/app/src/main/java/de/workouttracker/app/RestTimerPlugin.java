@@ -21,18 +21,18 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 import com.getcapacitor.annotation.Permission;
 import com.getcapacitor.annotation.PermissionCallback;
 
-/** Pausen-Timer: setAlarmClock wird vom System nie verschoben und weckt auch aus dem Ruhezustand. */
+/** Rest timer: the system never postpones setAlarmClock, and it also wakes the phone from idle. */
 @CapacitorPlugin(
     name = "RestTimer",
     permissions = @Permission(alias = "notifications", strings = { Manifest.permission.POST_NOTIFICATIONS })
 )
 public class RestTimerPlugin extends Plugin {
 
-    /** Android verschiebt Alarme, die weniger als 5 s in der Zukunft liegen, auf 5 s. */
+    /** Android moves alarms less than 5 s in the future to 5 s. */
     private static final long MIN_ALARM = 5500;
     private final Handler handler = new Handler(Looper.getMainLooper());
 
-    /** Fragt bei Bedarf die Erlaubnis für Benachrichtigungen ab. */
+    /** Asks for the notification permission if needed. */
     @PluginMethod
     public void prepare(PluginCall call) {
         if (Build.VERSION.SDK_INT < 33 || getPermissionState("notifications") == PermissionState.GRANTED) {
@@ -42,13 +42,13 @@ public class RestTimerPlugin extends Plugin {
         }
     }
 
-    /** Sagt ohne Rückfrage, ob Android Benachrichtigungen der App zeigt. */
+    /** Says without asking whether Android shows notifications of the app. */
     @PluginMethod
     public void check(PluginCall call) {
         resolvePermission(call, NotificationManagerCompat.from(getContext()).areNotificationsEnabled());
     }
 
-    /** Öffnet die Benachrichtigungen der App in den Android-Einstellungen. */
+    /** Opens the notifications of the app in the Android settings. */
     @PluginMethod
     public void openSettings(PluginCall call) {
         getActivity().startActivity(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
@@ -64,7 +64,7 @@ public class RestTimerPlugin extends Plugin {
     private void resolvePermission(PluginCall call, boolean granted) {
         JSObject result = new JSObject();
         result.put("notifications", granted);
-        // Noch nie gefragt. Steht nur auf diesem Gerät, nach einer Wiederherstellung wird also neu gefragt
+        // Never asked yet. Stored only on this device, so after a restore the question comes again
         result.put("neu", Build.VERSION.SDK_INT >= 33 && getPermissionState("notifications") == PermissionState.PROMPT);
         call.resolve(result);
     }
@@ -92,7 +92,7 @@ public class RestTimerPlugin extends Plugin {
         } else if (tickAt - now > MIN_ALARM) {
             setAlarm(tickAt, RestNotifications.tickIntent(context, endAt));
         } else {
-            // Erst kurz vorher starten: Bildschirm aus bricht eine laufende Vibration ab
+            // Start only shortly before: turning the screen off cancels a running vibration
             handler.postDelayed(() -> {
                 RestNotifications.prepareAlarm(context);
                 RestTicks.play(context, endAt);
