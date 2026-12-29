@@ -8,7 +8,7 @@ An app for strength training, mobility and athletics: log sets, time your rests,
 
 ## Features
 
-| | |
+| Area | What it does |
 |---|---|
 | **Logging** | Last values and suggested progressions right in the set, own number pad, plate calculator, effort as RIR, supersets, warm-up and drop sets, holds with a stopwatch, left and right separately or together |
 | **Rests** | Timer in a fixed bar with −10, +10 and Skip, a boxing bell and vibration at the end, on Android also while the phone is locked. Music only gets quieter |
