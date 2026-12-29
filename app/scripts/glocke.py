@@ -4,7 +4,7 @@ import wave
 from pathlib import Path
 import numpy as np
 
-RATE, GRUND, ABSTAND, DAUER, SPITZE = 44100, 940, .24, 1.7, .50
+RATE, GRUND, ABSTAND, DAUER, SPITZE = 44100, 940, .24, 1.7, .75
 # Vielfaches des Grundtons, Stärke, Abklingen je Sekunde. Ungerade Verhältnisse klingen nach Metall, das Paar um 1 schwebt leicht
 TEILE = [(1, 1, 4.2), (1.006, .5, 4.2), (2.03, .55, 5.5), (2.74, .45, 7), (4.12, .25, 10), (5.43, .14, 15)]
 

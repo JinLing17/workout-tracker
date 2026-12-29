@@ -46,6 +46,7 @@ Anders als vorgeschlagen:
 
 - **3:** Eine achte Größe (40 px), nur für den Rekord nach dem Workout.
 - **6:** Die grauen Balken sind dunkler als im Entwurf, der hatte auf Weiß nur 2,0 : 1. Jetzt 3,46 hell und 4,06 dunkel. Es bleiben drei Umschalter, der Zeitraum steht aber unter dem Diagramm und sieht anders aus als der Bereich.
+- **7:** Kurz darauf ersetzt: Die Restzeit steht jetzt in einer festen Leiste unten statt zwischen den Sätzen und neben der Uhr. Das Bild zeigt noch den Stand davor.
 - **9:** Im Streifen saß das vierte Bild höher, wenn seine Beschriftung zwei Zeilen brauchte. Jetzt stehen alle auf einer Höhe, gemessen bei allen Übungen mit Ablaufbildern, als Streifen und groß.
 - **10:** Getrennte Felder für links und rechts sind 44 × 48, mehr Breite hat die Tabelle nicht. Bei 320 px Breite sind sie 37 px breit.
 - **14:** Innerhalb kleiner Bauteile gibt es weiter Abstände wie 4, 6 und 12 px. Wie viele linke Kanten es im Verlauf jetzt sind, wurde nicht neu gezählt.

@@ -66,6 +66,9 @@ Beschlossen am 27.12.2026, **im Prototyp umgesetzt** am 27.12.2026. In der Test-
 - Standardpause 3 Minuten (bisher 2). Ausnahmen wie bisher: Halten und Mobilität 1 Minute, Cardio ohne Pause
 - Links/rechts getrennt: Gewicht **und** Wdh. (bzw. Haltezeit) pro Seite, als zwei eng verbundene Felder unter einer gemeinsamen Überschrift. Zu Beginn sind beide Seiten gleich
 - Standardmäßig getrennt: alle Bizepsübungen außer mit Lang- oder SZ-Stange, dazu weitere Übungen (siehe Annahmen). Pro Übung im Menü umschaltbar, die Wahl wird gespeichert
+- Getrennt oder zusammen gilt je Eintrag (29.12.2026, Branch `pause-unten`, vorher für die Übung insgesamt): Maschinen wie der Beinbeuger gehen beides. Die Wahl im laufenden Workout ist zugleich die Vorgabe für das nächste. Beim Bearbeiten steht ein Eintrag so da, wie er gespeichert ist, und nur er wird umgestellt
+- Umrechnung: 15 kg je Seite sind 30 kg zusammen. Beim Umstellen im laufenden Workout ändern sich vorgeschlagene Gewichte mit, eingetippte und erledigte bleiben. "Zuletzt", Steigerung, Rekorde, Kurve und die Rückfrage bei hohem Gewicht rechnen genauso um. Rekorde und Kurve stehen so da, wie die Übung zuletzt geloggt wurde, mit einem Satz dazu, wenn umgerechnet wurde. Gilt für Maschine, Kabel und Langhantel. Nicht für Kurzhanteln und Kettlebells, dort zählt immer das Gewicht einer Hantel, und nicht für Übungen, die von sich aus einseitig sind (`mal` in `index.html`)
+- Im Verlauf einer Übung lassen sich Einträge mit einem Tippen umstellen ("Links/rechts trennen", "Zusammenlegen"), sobald nicht alle der Vorgabe entsprechen. Dort bleiben die Zahlen, wie sie sind: Der Export aus Strong kennt "je Seite" nicht, "15 kg" am Beinbeuger war je Bein gemeint
 - Kurze Animationen im Live-Workout (rund 0,2 s), die nie das nächste Tippen aufhalten. "Bewegung reduzieren" im System schaltet sie ab
 - Löschen per Wischen geht auch direkt vom rechten Rand: die App nimmt Satzzeilen dort von der Zurück-Geste aus (`EdgeSwipePlugin`). Android erlaubt höchstens 200 dp pro Rand, also rund 4 Zeilen: zuerst die der aktuellen Übung, dann weitere sichtbare. Links und neben allem anderen geht Zurück wie gewohnt
 - Startgewicht für noch nie gemachte Übungen: 8 kg pro Seite bei getrennten Übungen (auf die Schrittweite gerundet), sonst 20 kg
@@ -101,8 +104,9 @@ Beschlossen am 27.12.2026, **im Prototyp umgesetzt** am 27.12.2026 (Branch `uebu
 
 Beschlossen am 27.12.2026, **umgesetzt** am 27.12.2026 (Branch `uebungsdetails`), in der Test-APK enthalten, im Browser und im Emulator geprüft, noch nicht auf einem echten Handy.
 
-- Pausen-Timer wie in Strong: Linie zwischen den Sätzen, nach dem Abhaken läuft dort ein Balken ab. Die Linie trägt nur dann eine Zeit, wenn sie von der Pause am Übungsnamen abweicht, z. B. nach Aufwärmsätzen. Die Restzeit oben neben der Uhr erscheint nur, solange der Balken nicht zu sehen ist (beides seit 29.12.2026). Antippen öffnet den großen Timer mit −10 s, +10 s und Überspringen
-- Ende der Pause (geändert am 28.12.2026, vorher drei gleiche Impulse und eine einzelne lange Glocke): zwei und eine Sekunde vorher je ein kurzer Impuls, am Ende ein längerer zusammen mit der Glocke. Die Glocke sind zwei kurze Schläge direkt hintereinander wie im Boxring, eher leise (`app/scripts/glocke.py`). Die App spielt sie selbst (`RestBell`): Als Ton der Benachrichtigung kam sie im Emulator rund eine Sekunde nach der Vibration. Während der Pause läuft dafür ein kleiner Dienst (`RestService`), weil Android 17 Ton aus dem Hintergrund sonst stumm schaltet. Auch bei gesperrtem Handy. Lautstärke folgt dem Wecker des Handys
+- Pausen-Timer (geändert am 29.12.2026, Branch `pause-unten`, vorher ein Balken zwischen den Sätzen wie in Strong und eine Restzeit neben der Uhr): Solange eine Pause läuft, steht unten eine feste Leiste mit Restzeit, −10, +10 und Überspringen. Sie sitzt auf allen drei Seiten direkt über der Navigation, beim Eintippen über dem Ziffernblock, und ist die einzige Stelle mit der Restzeit. Ein offener Dialog, z. B. die Übungsauswahl, verdeckt sie. Antippen der Zeit öffnet weiter den großen Timer. Zwischen den Sätzen bleibt nur eine Linie, mit einer Zeit nur dann, wenn sie von der Pause am Übungsnamen abweicht, z. B. nach Aufwärmsätzen
+- Ende der Pause (geändert am 28.12.2026, vorher drei gleiche Impulse und eine einzelne lange Glocke): zwei und eine Sekunde vorher je ein kurzer Impuls, am Ende ein längerer zusammen mit der Glocke. Die Glocke sind zwei kurze Schläge direkt hintereinander wie im Boxring (`app/scripts/glocke.py`), seit 29.12.2026 um 3,5 dB lauter. Die App spielt sie selbst (`RestBell`): Als Ton der Benachrichtigung kam sie im Emulator rund eine Sekunde nach der Vibration. Während der Pause läuft dafür ein kleiner Dienst (`RestService`), weil Android 17 Ton aus dem Hintergrund sonst stumm schaltet. Auch bei gesperrtem Handy
+- Glocke und Musik (29.12.2026): Läuft Musik, wird sie während der Glocke nur leiser und kommt danach zurück. Die Glocke läuft dann wie eine Navi-Ansage auf demselben Weg wie die Musik, also auch nur im Kopfhörer, und folgt der Medienlautstärke. Als Weckerton, wie vorher immer, gibt Android sie zusätzlich über den Lautsprecher aus und schaltet die Musik auf dem Kopfhörer dafür ganz stumm. Ohne Musik bleibt sie ein Weckerton: Sie kommt auch bei stummem Handy, die Lautstärke folgt dem Wecker. Gemessen im Emulator (Android 16) mit nachgebildetem Kabel-Kopfhörer: Musik 14 dB leiser, rund 2 s lang. Nicht geprüft: Bluetooth, echte Musik-Apps, Android 17. Hörbücher und Podcasts dürfen laut Android stattdessen kurz anhalten
 - Jede Einheit und jede Übung ist eine eigene Karte auf abgesetztem Hintergrund. Feste Rollen: große fette Zahl = Wert, kleine graue Zeile = Bezeichnung, Gold = Rekord
 - Workouts heißen nach den beiden Gruppen mit den meisten Sätzen (z. B. "Rücken & Brust")
 - Drei Stufen je Übung (28.12.2026): Hauptmuskeln, unterstützende (bewegen mit) und stabilisierende (halten nur, z. B. Griff, Rumpf, Schulterblatt). In getrennten Blöcken: Hauptmuskeln groß und gefüllt, die anderen kleiner mit Farbpunkt. Die Zuordnung steht in `STR` in `index.html` und beruht auf Trainingswissen, nicht auf Messwerten je Übung
@@ -159,7 +163,7 @@ Beschlossen und **umgesetzt** am 29.12.2026 (Branch `gestaltung`), im Browser un
 
 ## Halten (Iso) und Liegestütz auf Griffen
 
-- Jede Übung mit Wiederholungen gibt es auch mit Halten: Menü ⋮, "Mit Halten (Iso)", dann 1 bis 10 Sekunden oder mehr. Gemeint ist Halten bei jeder Wiederholung an der schwersten Stelle
+- Jede Übung mit Wiederholungen gibt es auch mit Halten: Menü ⋮, "Halten (Iso)", dann 1 bis 10 Sekunden oder mehr. Gemeint ist Halten bei jeder Wiederholung an der schwersten Stelle
 - Mit Halten hat eigene letzte Werte, eigenen Verlauf und eigene Rekorde (dazu "Haltezeit je Satz" = Wdh. × Sekunden), weil weniger Wiederholungen sonst wie ein Rückschritt aussehen. Einmal genutzt, steht es als eigener Eintrag in der Übungsliste. Technisch: id mit Endung `~h`, Sekunden als `h` am Satz
 - Nicht bei Y-T-W, reinen Halteübungen, Sprüngen und Cardio
 - "Liegestütz" ist auf dem Boden, "Liegestütz auf Griffen" ist eine eigene Übung, weil man tiefer kommt
@@ -172,6 +176,7 @@ Beschlossen und **umgesetzt** am 29.12.2026 (Branch `gestaltung`), im Browser un
 - Gilt erst nach "Speichern", danach rückgängig machbar. "Abbrechen" lässt alles, wie es war. Ein laufendes Workout läuft im Hintergrund weiter
 - "Zuletzt" zeigt nur Werte von vor diesem Workout. Rekorde rechnen sich neu
 - "Übung ersetzen" im Menü ⋮, auch im laufenden Training. Gleiche Art von Übung behält alle Werte, bei anderer Art bleiben nur die Wiederholungen, dann bitte prüfen
+- Menü ⋮ einer Übung in zwei Gruppen (29.12.2026, Branch `pause-unten`): oben "So wird geloggt" mit Zusammen oder Je Seite getrennt und Halten, jeweils mit dem Stand von jetzt. Darunter, was nur dieses Workout betrifft: Platz, nach oben, nach unten, ersetzen, entfernen. Symbole vor den Zeilen, Entfernen rot und zuletzt. Beim Verschieben bleibt das Menü offen, damit es über mehrere Plätze geht. Ein Supersatz zählt als ein Platz
 
 ## Import aus anderen Apps
 
@@ -181,7 +186,7 @@ Beschlossen und **umgesetzt** am 29.12.2026 (Branch `gestaltung`), im Browser un
 - Für jede Übung aus dem Export gibt es eine Übung mit Bildern, dafür kamen 20 dazu. Kabel, Maschine und einarmig bleiben getrennt, weil die Gewichte nicht vergleichbar sind
 - Workouts mit mehr als der doppelten üblichen Dauer (Median) wurden vermutlich nicht beendet. Vor dem Speichern wählen: Durchschnitt der anderen, so lassen oder einzeln eintragen
 - Y-T-W-Heben: ein Satz hat drei Wiederholungszahlen (Y, T, W hintereinander), Rekord ist die Summe. Beim Import wird gefragt, ob drei Zeilen aus Strong ein Satz sind
-- "hip flexor" ist der Sit-up auf der Schrägbank mit geradem Rücken
+- "hip flexor" ist "Hüftbeuger auf der Schrägbank" (bis 29.12.2026 "Sit-up auf der Schrägbank"): Füße eingehakt, der Oberkörper hebt sich mit geradem Rücken. "Sit-up" und "Hüftbeuger liegend" finden die Übung in der Suche. "Beinbeuger liegend" ist etwas anderes, die Maschine für die Oberschenkelrückseite
 - Schon übernommene Workouts werden beim nächsten Mal übersprungen, die Zuordnung wird gemerkt. Erfundene Beispieldaten aus alten Ständen fallen weg
 - Übungen je Seite: Strong kennt nur einen Wert, er gilt für beide Seiten. Pausenzeiten kommen mit, wenn hier noch keine eingestellt ist. Notizen werden nicht übernommen
 - Exportdateien enthalten persönliche Daten und gehören nicht ins Git (`.gitignore`)
@@ -241,8 +246,8 @@ Beschlossen und **im Prototyp umgesetzt** am 29.12.2026 (Branch `wochenplan`).
 
 Beschlossen und **umgesetzt** am 28.12.2026 (Branch `einstellungen`), im Browser und im Emulator geprüft, noch nicht auf einem echten Handy.
 
-- Reglersymbol oben rechts auf allen drei Hauptseiten öffnet die Einstellungen: Sprache, Aussehen (wie das Handy, hell, dunkel), Standardpause, Glocke, Vibration, Bildschirm anlassen, Daten (Export speichern und einlesen, alles löschen), Import aus Strong, Quellen der Figur. Der Reiter "Körper & Daten" im Verlauf heißt dafür nur noch "Körper"
-- Sprachen: Deutsch (Standard, damit sich für niemanden ungefragt etwas ändert), Englisch oder wie das Handy. Andere Handysprachen als Deutsch ergeben dann Englisch
+- Reglersymbol oben rechts auf allen drei Hauptseiten öffnet die Einstellungen: Sprache, Aussehen (System, hell, dunkel), Standardpause, Glocke, Vibration, Bildschirm anlassen, Daten (Export speichern und einlesen, alles löschen), Import aus Strong, Quellen der Figur. Der Reiter "Körper & Daten" im Verlauf heißt dafür nur noch "Körper"
+- Sprachen: Deutsch (Standard, damit sich für niemanden ungefragt etwas ändert), Englisch oder "System", also wie das Handy. Andere Handysprachen als Deutsch ergeben dann Englisch
 - Alle Texte bleiben in `index.html` auf Deutsch. `prototype/en.js` enthält die Übersetzung: Übungen mit Tipps und Variationen je Zeile, sonstige Texte als "Deutsch = English" mit {} für wechselnde Teile. Ein Beobachter übersetzt alles, was auf die Seite kommt. Neuer Text braucht dort eine Zeile, sonst erscheint er auf Englisch weiter deutsch
 - Gespeichert wird immer dasselbe, unabhängig von der Sprache (Kennungen, deutsche Gruppennamen). Die Suche findet auf Englisch auch die deutschen Übungsnamen. Zahlen auf Englisch mit Punkt, Gewichte bleiben in kg
 - Die Benachrichtigungen der Pause folgen der Sprache der App. Ohne Glocke kommt die Benachrichtigung am Ende lautlos
