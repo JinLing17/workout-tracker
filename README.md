@@ -147,13 +147,13 @@ For your own version on Cloudflare, change the name in `app/wrangler.jsonc` and 
 
 ```mermaid
 flowchart LR
-  I[Issue] --> B[Branch] -->|pull request<br>all tests| R["release/0.2"]
+  I[Issue] --> B[Branch] -->|pull request<br>all tests| R["release/0.1.1"]
   R -->|pull request<br>all tests| M[main]
-  M --> T["All tests"] --> W["Web app online"] --> G["Release 0.2<br>APK, source, notes"]
+  M --> T["All tests"] --> W["Web app online"] --> G["Release 0.1.1<br>APK, source, notes"]
 ```
 
 1. Open an issue
-2. Create a branch for it and a pull request into the current release branch, for example `release/0.2`. Whatever users notice gets a line at the top of [CHANGELOG.md](CHANGELOG.md) and the German one in [CHANGELOG.de.md](CHANGELOG.de.md)
+2. Create a branch for it and a pull request into the current release branch, for example `release/0.1.1`. Whatever users notice gets a line at the top of [CHANGELOG.md](CHANGELOG.md) and the German one in [CHANGELOG.de.md](CHANGELOG.de.md)
 3. When the version is done: a pull request from the release branch into `main`
 
 Changes that only touch the README, `docs/` or the workflows skip the release branch: pull request straight into `main`, no new version.
