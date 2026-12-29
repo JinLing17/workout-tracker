@@ -51,7 +51,7 @@ const regel = `default-src 'none'; script-src 'self' ${hashes.join(' ')}; style-
 if (!seite.includes('<meta charset="utf-8">')) throw new Error('Page head not found');
 writeFileSync(join(web, 'index.html'), seite.replace('<meta charset="utf-8">', m => `${m}\n<meta http-equiv="Content-Security-Policy" content="${regel}">`));
 
-const kern = ['index.html', 'en.js', 'koerper.js', 'hanken.woff2', 'manifest.webmanifest', ...symbole];
+const kern = ['index.html', 'en.js', 'koerper.js', 'licenses.txt', 'hanken.woff2', 'manifest.webmanifest', ...symbole];
 const bilder = Object.fromEntries(readdirSync(join(web, 'bilder'), { recursive: true, withFileTypes: true }).filter(d => d.isFile())
   .map(d => join(d.parentPath, d.name).slice(web.length + 1).replaceAll('\\', '/')).sort().map(p => [p, hash(lies(p))]));
 const sw = readFileSync(join(hier, 'sw.js'), 'utf8');

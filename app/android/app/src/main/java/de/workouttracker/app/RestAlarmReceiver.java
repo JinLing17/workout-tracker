@@ -16,7 +16,7 @@ public class RestAlarmReceiver extends BroadcastReceiver {
             return;
         }
         Log.i("RestTimer", "Alarm ausgelöst um " + System.currentTimeMillis());
-        // Hält die App wach, bis die Glocke verklungen ist
+        // Keeps the app awake until the bell has faded out
         RestNotifications.showAlarm(context, goAsync()::finish);
     }
 }

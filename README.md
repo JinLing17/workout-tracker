@@ -126,6 +126,8 @@ cd android
 
 This is for PowerShell, on macOS and Linux the last line is `./gradlew assembleDebug`. The APK is then at `app/android/app/build/outputs/apk/debug/app-debug.apk`. `adb install -r <file>` puts it on a connected phone.
 
+With an emulator running, `npm run android:test` in `app/` uses the APK like a person would: update, workout, rest timer, restart, large type. It uninstalls the app in the emulator first and never touches a connected phone.
+
 An APK you built yourself carries the key of your computer, so Android does not install it over the version from the release page: save an export, uninstall the old app, then restore the export.
 
 ### Web app
@@ -145,13 +147,13 @@ For your own version on Cloudflare, change the name in `app/wrangler.jsonc` and 
 
 ```mermaid
 flowchart LR
-  I[Issue] --> B[Branch] -->|pull request<br>all tests| R["release/0.2"]
+  I[Issue] --> B[Branch] -->|pull request<br>all tests| R["release/0.1.1"]
   R -->|pull request<br>all tests| M[main]
-  M --> T["All tests"] --> W["Web app online"] --> G["Release 0.2<br>APK, source, notes"]
+  M --> T["All tests"] --> W["Web app online"] --> G["Release 0.1.1<br>APK, source, notes"]
 ```
 
 1. Open an issue
-2. Create a branch for it and a pull request into the current release branch, for example `release/0.2`. Whatever users notice gets a line at the top of [CHANGELOG.md](CHANGELOG.md) and the German one in [CHANGELOG.de.md](CHANGELOG.de.md)
+2. Create a branch for it and a pull request into the current release branch, for example `release/0.1.1`. Whatever users notice gets a line at the top of [CHANGELOG.md](CHANGELOG.md) and the German one in [CHANGELOG.de.md](CHANGELOG.de.md)
 3. When the version is done: a pull request from the release branch into `main`
 
 Changes that only touch the README, `docs/` or the workflows skip the release branch: pull request straight into `main`, no new version.
@@ -164,5 +166,6 @@ Every pull request runs all tests. A merge from a release branch into `main` run
 - Everything made from them is under the same terms: `modell/z-anatomy/*.npz`, `modell/figur-modell*.js`, `prototype/koerper.js`, `prototype/bilder/` and the figures in `docs/images/`
 - Body of the figure: MakeHuman (CC0)
 - Font: Hanken Grotesk (SIL Open Font License 1.1)
+- All license texts of what the app contains: [prototype/licenses.txt](prototype/licenses.txt), also in the app under Settings > About
 
 No license has been chosen yet for the rest of the code.

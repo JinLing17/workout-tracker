@@ -7,7 +7,7 @@ import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 
-/** Färbt die Streifen hinter Status- und Navigationsleiste wie die Seite, auch wenn die App anders als das Handy hell oder dunkel ist. */
+/** Colors the strips behind the status and navigation bar like the page, even if the app is light or dark in a different way than the phone. */
 @CapacitorPlugin(name = "Appearance")
 public class AppearancePlugin extends Plugin {
 

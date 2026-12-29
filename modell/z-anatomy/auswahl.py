@@ -1,6 +1,6 @@
-"""Wählt aus MuscularSystem100.fbx (Z-Anatomy, CC BY-SA 4.0) die sichtbaren Muskeln der linken Seite: python auswahl.py <fbx> -> muskeln.npz
-Kürzel wie in anatomie.py, '-' = ohne eigene Farbe, '=' = Sehne.
-Beim Trapez sind in der Vorlage auf- und absteigender Teil vertauscht (der "aufsteigende" liegt am Nacken), daher hier nach Lage zugeordnet"""
+"""Selects the visible muscles of the left side from MuscularSystem100.fbx (Z-Anatomy, CC BY-SA 4.0): python auswahl.py <fbx> -> muskeln.npz
+Abbreviations as in anatomie.py, '-' = without a color of its own, '=' = tendon.
+In the source the ascending and descending part of the trapezius are swapped (the "ascending" one is at the neck), so they are assigned by position here"""
 import sys
 from pathlib import Path
 import numpy as np
@@ -29,7 +29,7 @@ def dreiecke(F):
 if __name__ == '__main__':
     P, F, I, K, namen, o = [], [], [], [], [], 0
     for name, _, V, f in netze(sys.argv[1])[1]:
-        k = next((WAHL[a] for a in sorted(WAHL, key=len, reverse=True) if name.startswith(a)), None)  # der längste passende Name gilt
+        k = next((WAHL[a] for a in sorted(WAHL, key=len, reverse=True) if name.startswith(a)), None)  # the longest matching name applies
         if k is None or not name.endswith('.l') or 'bursa' in name.lower() or 'sheath' in name.lower() or 'brevis of foot' in name.lower() or name.startswith('Extensor digitorum brevis'): continue
         t = dreiecke(f); P.append(V / 100); F.append(t + o); I.append(np.full(len(t), len(K))); K.append(k); namen.append(name[:-2]); o += len(V)
     fehlt = [a for a in WAHL if not any(n.startswith(a) for n in namen)]; print(len(K), 'Muskeln', o, 'Punkte, nicht gefunden:', fehlt)

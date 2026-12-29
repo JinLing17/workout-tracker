@@ -1,4 +1,4 @@
-"""Liest das MakeHuman-Modell (CC0) und fasst das Skelett auf die Knochen zusammen, die die App bewegt."""
+"""Reads the MakeHuman model (CC0) and reduces the skeleton to the bones the app moves."""
 import json, re
 import numpy as np
 from pathlib import Path
@@ -8,7 +8,7 @@ MITTE = ['becken', 'bauch', 'brust', 'hals', 'kopf']
 SEITE = ['schulter', 'oa1', 'oa2', 'ua1', 'ua2', 'hand', 'os1', 'os2', 'us1', 'us2', 'fuss', 'zehen']
 KNOCHEN = MITTE + [k + s for s in 'LR' for k in SEITE]
 
-# Statur aus den Formen von MakeHuman: Datei -> Anteil (x- = links und rechts)
+# Build from the shapes of MakeHuman: file -> share (x- = left and right)
 FORM = {
     'caucasian-male-young': 1, 'universal-male-young-maxmuscle-minweight': .45, 'universal-male-young-maxmuscle-averageweight': .55,
     'male-young-maxmuscle-minweight-idealproportions': 1,
@@ -48,12 +48,12 @@ def laden():
             for l in open(Q / f'{datei}.target', encoding='utf-8'):
                 if l.strip() and l[0] != '#':
                     i, *d = l.split(); v[int(i)] += [anteil * float(x) for x in d]
-    v *= .1  # Meter
+    v *= .1  # Meters
     skel = json.load(open(Q / 'default.mhskel', encoding='utf-8'))
     gel = {k: v[idx].mean(0) for k, idx in skel['joints'].items()}
     kn = {n: (gel[b['head']], gel[b['tail']], b['parent']) for n, b in skel['bones'].items()}
     gew = json.load(open(Q / 'default_weights.mhw', encoding='utf-8'))['weights']
-    # Augäpfel gehören bei MakeHuman nicht zum Körper: hinten anhängen
+    # In MakeHuman the eyeballs do not belong to the body: append them at the end
     n = max(max(f) for f in quads) + 1; alt = sorted({i for f in auge for i in f}); neu = {a: n + k for k, a in enumerate(alt)}
     v = np.concatenate([v[:n], v[alt]]); quads += [[neu[i] for i in f] for f in auge]; gew = {k: [(i, w) for i, w in l if i < n] for k, l in gew.items()}; gew['head'] += [(i, 1.) for i in neu.values()]
     return v, quads, kn, gew, np.array(vt), np.array(uvq + augeuv), n

@@ -1,4 +1,4 @@
-"""Werkzeuge für Netze: Verdeckung und Schatten berechnen, Dreiecke verringern"""
+"""Tools for meshes: calculate occlusion and shadows, reduce triangles"""
 import heapq
 import numba as nb
 import numpy as np
@@ -6,7 +6,7 @@ from anatomie import _baum, _strahl, einh
 
 
 def sichtbar(P, F, sperre, n=90, weite=.6, tief=.05):
-    """Dreiecke, die man von außen sehen kann: von jedem aus in viele Richtungen schauen. sperre: Netz, das zusätzlich verdeckt. Dazu, wie frei jeder Punkt liegt (0 bis 1)"""
+    """Triangles that can be seen from outside: look in many directions from each one. sperre: mesh that additionally hides things. Plus how exposed every point is (0 to 1)"""
     V = np.concatenate([P, sperre[0]]); T = np.concatenate([F, sperre[1] + len(P)]); X = V[T]; idx = np.arange(len(T)); baum = _baum(X.min(1), X.max(1), X.mean(1), idx); ja = np.ones(len(T), bool)
     nn = np.cross(P[F[:, 1]] - P[F[:, 0]], P[F[:, 2]] - P[F[:, 0]]); vn = np.zeros_like(P)
     for a in range(3): np.add.at(vn, F[:, a], nn)
@@ -18,7 +18,7 @@ def sichtbar(P, F, sperre, n=90, weite=.6, tief=.05):
 
 @nb.njit(cache=True)
 def verringern(P, N, F, ziel, streng=4e-6):
-    """Weniger Dreiecke: billigste Kanten nacheinander zusammenziehen (Quadrikmaß). Punkte bleiben an ihrer Stelle, damit Normale und Gewichte gültig bleiben"""
+    """Fewer triangles: collapse the cheapest edges one after another (quadric error). Points stay in place so that normals and weights remain valid"""
     n, m = len(P), len(F); F = F.copy(); Q = np.zeros((n, 10)); lebt = np.ones(m, np.bool_); da = np.ones(n, np.bool_); ver = np.zeros(n, np.int64); kopf = np.full(n, -1, np.int64); ende = np.full(n, -1, np.int64); nx = np.full(3 * m, -1, np.int64)
     for f in range(m):
         a, b, c = P[F[f, 0]], P[F[f, 1]], P[F[f, 2]]; k = np.cross(b - a, c - a); l = np.sqrt((k * k).sum()) + 1e-18; k = k / l; d = -(k * a).sum(); q = np.array([k[0] * k[0], k[0] * k[1], k[0] * k[2], k[0] * d, k[1] * k[1], k[1] * k[2], k[1] * d, k[2] * k[2], k[2] * d, d * d])
@@ -69,7 +69,7 @@ def verringern(P, N, F, ziel, streng=4e-6):
                 else:
                     k0 = np.cross(P[b] - P[a], P[c_] - P[a]); a, b, c_ = (u if a == v else a), (u if b == v else b), (u if c_ == v else c_); k1 = np.cross(P[b] - P[a], P[c_] - P[a])
                     if (k0 * k1).sum() < .25 * np.sqrt((k0 * k0).sum() * (k1 * k1).sum()) or (k1 * k1).sum() < 1e-20: gut = False; break
-                    nn = N[a] + N[b] + N[c_]  # nicht Schritt für Schritt umklappen: auch gegen die echte Haut prüfen
+                    nn = N[a] + N[b] + N[c_]  # do not flip step by step: also check against the real skin
                     if (k1 * nn).sum() < .25 * np.sqrt((k1 * k1).sum() * (nn * nn).sum()): gut = False; break
             i = nx[i]
         if not gut: continue

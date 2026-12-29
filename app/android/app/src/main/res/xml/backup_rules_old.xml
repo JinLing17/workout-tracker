@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Android 8 verschlüsselt Sicherungen nicht, deshalb bleibt dort alles auf dem Handy. Ab Android 9 gilt xml-v28. -->
+<!-- Android 8 does not encrypt backups, so everything stays on the phone there. From Android 9 on xml-v28 applies. -->
 <full-backup-content>
     <exclude domain="root" path="." />
     <exclude domain="file" path="." />
