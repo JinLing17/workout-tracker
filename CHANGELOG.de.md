@@ -2,6 +2,10 @@
 
 Deutsche Fassung von [CHANGELOG.md](CHANGELOG.md) für die App: dieselben Versionen, Zeile für Zeile.
 
+## 0.2
+
+- Unter der Haube: Der Code ist in wiederverwendbare Teile zerlegt, als Grundlage für neue Funktionen
+
 ## 0.1.2
 
 - Keine sichtbaren Änderungen: Dateien und Ordner im Quellcode haben jetzt englische Namen
