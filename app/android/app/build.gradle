@@ -7,14 +7,17 @@ def junitVersion = rootProject.ext.junitVersion
 def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
+// The version is the top heading in CHANGELOG.md. versionCode follows: 0.1 is 100, 0.1.1 is 101, 1.0 is 10000
+def number = (file('../../../CHANGELOG.md').getText('UTF-8') =~ /(?m)^## ((\d+)\.(\d+)(?:\.(\d+))?)\s*$/)[0]
+
 android {
     namespace = "de.workouttracker.app"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
         applicationId "de.workouttracker.app"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode 1
-        versionName "1.0"
+        versionCode number[2].toInteger() * 10000 + number[3].toInteger() * 100 + (number[4] ?: '0').toInteger()
+        versionName number[1]
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

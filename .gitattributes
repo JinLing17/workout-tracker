@@ -1,0 +1,5 @@
+# Shell script: does not run with Windows line endings
+app/android/gradlew text eol=lf
+# Rewritten by Capacitor on every "npm run sync", always with LF
+app/android/app/capacitor.build.gradle text eol=lf
+app/android/capacitor.settings.gradle text eol=lf

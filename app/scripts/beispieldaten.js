@@ -1,9 +1,9 @@
-// Erfundene Workouts und Körpergewichte, nur für lokale Tests. Gehört nicht in die App.
-// testserver.mjs hängt die Datei vor die Seite, sie füllt nur einen leeren Speicher.
+// Invented workouts and body weights, for local tests only. Not part of the app.
+// testserver.mjs puts this file in front of the page, it only fills an empty storage.
 (() => {
   const KEY = 'wt-proto-1';
   if (localStorage.getItem(KEY)) return;
-  // Art, Wdh. oder Sekunden von/bis, Steigerung, einseitig, Startgewicht, Startpunkt im Zyklus
+  // Type, reps or seconds from/to, increment, one-sided, starting weight, starting point in the cycle
   const UE = {
     bank: ['wr', 6, 8, 2.5, 0, 75, 0], knie: ['wr', 5, 8, 2.5, 0, 95, 2], kreuz: ['wr', 3, 5, 5, 0, 120, 0], rdl: ['wr', 8, 10, 2.5, 0, 70, 0],
     press: ['wr', 6, 10, 2.5, 0, 42.5, 1], seit: ['wr', 10, 15, 1, 1, 9, 0], rudern: ['wr', 8, 10, 2.5, 0, 60, 2], khr: ['wr', 8, 12, 2, 1, 26, 1],
