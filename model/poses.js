@@ -1,26 +1,26 @@
-/* Stellungen und Geräte aller Übungen für die Bilder (bilder.mjs). a = Start, b = Ende, ohne b gibt es nur ein Bild, c = drittes Bild bei Übungen aus drei Teilen.
-   Längen in Metern: x = seitlich (links +), y = oben, z = vorn, Boden bei y = 0. Alle Angaben gelten für die linke Seite und gespiegelt für rechts,
-   L:{…} und R:{…} überschreiben sie für eine Seite (auch rechts gilt: x nach außen +).
-   h: Hüfte [y,z], n: Neigung des Rumpfs in Grad (− = auf dem Rücken, 90 = auf dem Bauch), r: Rundung, k: Kopf gegen den Rumpf, ro: Rolle um die Wirbelsäule, hub: Schultern hoch
-   Arme: g = Griff [x,y,z] mit e: Richtung, in die der Ellbogen zeigt. Oder oa/ua = Richtung von Ober- und Unterarm (rel: gegen den Brustkorb)
-   auf: Stange liegt an dieser Stelle am Brustkorb, schoss: am Becken, gx = Griffweite daran
-   hand: ob = Obergriff, un = Untergriff, ne = neutral, st = senkrechter Griff nach vorn. hf = Richtung der Finger (g ist dann das Handgelenk), hq = Richtung zum kleinen Finger
-   Beine: f = Knöchel [x,y,z] (frel: ab der Hüfte), kn: Richtung der Knie, aus: Füße nach außen, fp: Fußspitze nach unten, zh: Zehen angehoben, am: Fuß folgt dem Schienbein, fk: dem Becken
-   offen: flache Hände (figur-modell-offen.js), frei: kein Schatten am Boden, cam: Blickwinkel [von vorn nach links gedreht, von oben] */
+/* Poses and equipment of all exercises for the images (images.mjs). a = start, b = end, without b there is only one image, c = third image for exercises with three parts.
+   Lengths in meters: x = sideways (left +), y = up, z = forward, floor at y = 0. All values apply to the left side and mirrored to the right,
+   L:{…} and R:{…} override them for one side (on the right, too: x outward +).
+   h: hip [y,z], n: tilt of the torso in degrees (− = on the back, 90 = on the belly), r: rounding, k: head against the torso, ro: roll around the spine, hub: shoulders raised
+   Arms: g = grip [x,y,z] with e: direction in which the elbow points. Or oa/ua = direction of upper arm and forearm (rel: against the rib cage)
+   auf: the bar lies at this place on the rib cage, schoss: on the pelvis, gx = grip width on it
+   hand: ob = overhand grip, un = underhand grip, ne = neutral, st = vertical grip forward. hf = direction of the fingers (g is the wrist then), hq = direction to the little finger
+   Legs: f = ankle [x,y,z] (frel: from the hip), kn: direction of the knees, aus: feet turned out, fp: toes pointing down, zh: toes raised, am: foot follows the shin, fk: the pelvis
+   offen: flat hands (figure-model-open.js), frei: no shadow on the floor, cam: viewing angle [turned left from the front, from above] */
 (()=>{
-/* ---------- Geräte ---------- */
+/* ---------- Equipment ---------- */
 const lang=(T,c,r=.225)=>{T.profil([c[0]-.92,c[1],c[2]],[1,0,0],[[0,0],[0,.025],[.36,.025],[.36,.032],[.39,.032],[.39,.014],[1.45,.014],[1.45,.032],[1.48,.032],[1.48,.025],[1.84,.025],[1.84,0]],T.STAHL,20);T.beide(s=>T.scheibe([c[0]+.6*s,c[1],c[2]],[1,0,0],r))};
-const lh=T=>lang(T,T.last||T.mitte),sz=T=>{const c=T.mitte,h=Math.abs(T.hz[0].p[0]-c[0]),w=T.nrm([0,T.hz[0].f[2],-T.hz[0].f[1]]),k=T.un?1:-1,p=([x,y])=>T.add(T.add(c,[x,0,0]),w,y*k),z=[[h+.33,.02],[h+.045,.02],[h-.045,-.02],[h-.12,.02],[0,-.02]];/* schräges Stück genau in der Hand, quer zum Unterarm */T.beide(s=>{for(let i=0;i<4;i++)T.stab(p([s*z[i][0],z[i][1]]),p([s*z[i+1][0],z[i+1][1]]),i?.013:.022,T.STAHL);T.scheibe(p([(h+.15)*s,.02]),[1,0,0],.13,.022)})};
+const lh=T=>lang(T,T.last||T.mitte),sz=T=>{const c=T.mitte,h=Math.abs(T.hz[0].p[0]-c[0]),w=T.nrm([0,T.hz[0].f[2],-T.hz[0].f[1]]),k=T.un?1:-1,p=([x,y])=>T.add(T.add(c,[x,0,0]),w,y*k),z=[[h+.33,.02],[h+.045,.02],[h-.045,-.02],[h-.12,.02],[0,-.02]];/* slanted piece exactly in the hand, across the forearm */T.beide(s=>{for(let i=0;i<4;i++)T.stab(p([s*z[i][0],z[i][1]]),p([s*z[i+1][0],z[i+1][1]]),i?.013:.022,T.STAHL);T.scheibe(p([(h+.15)*s,.02]),[1,0,0],.13,.022)})};
 const hantel=(T,p,q,x=0)=>{T.profil(p,q,[[-.07-x,.015],[.07+x,.015]],T.STAHL,16);T.beide(s=>T.profil(T.add(p,q,s*x),T.mul(q,s),[[.066,0],[.066,.044],[.074,.052],[.128,.052],[.136,.044],[.136,0]],T.GUMMI,28))};
-const kh=T=>T.hz.forEach(h=>hantel(T,h.p,h.q)),khSenk=T=>hantel(T,T.add(T.mitte,[0,-.066,-.02]),[0,1,0],.022) /* hängt mit dem oberen Ende auf beiden Handflächen */;
+const kh=T=>T.hz.forEach(h=>hantel(T,h.p,h.q)),khSenk=T=>hantel(T,T.add(T.mitte,[0,-.066,-.02]),[0,1,0],.022) /* hangs with its upper end on both palms */;
 const griffe=(T,l=.06)=>T.hz.forEach(h=>T.stab(T.add(h.p,h.q,-l),T.add(h.p,h.q,l),.016,T.STAHL));
 const stange=(z=.62,b=.62)=>T=>{const y=T.hz[0].p[1],hz=T.hz[0].p[2];T.stab([-b,y,hz],[b,y,hz],.017,T.STAHL);T.beide(s=>{const x=(b-.1)*s;T.quader([x,(y+.06)/2,z],[.035,(y+.06)/2,.035],T.HELL);T.quader([x,y+.01,(z+hz)/2],[.018,.022,Math.abs(z-hz)/2],T.HELL)})};
 const flach=(y,z0,z1,b=.15)=>T=>{T.quader([0,y-.04,(z0+z1)/2],[b,.04,(z1-z0)/2],T.POLSTER,0,.03);for(const z of[z0+.14,z1-.14]){T.quader([0,(y-.08)/2,z],[.03,(y-.08)/2,.03]);T.quader([0,.025,z],[.24,.025,.03])}};
-/* Sitz mit Lehne, passend zur Hüfte h und Neigung n (Lehne len Meter lang, 0 = keine) */
+/* Seat with backrest, matching hip h and tilt n (backrest len meters long, 0 = none) */
 const sitz=(h,n,len=.78,t=.2)=>T=>{const[y,z]=h,s=y-.105;T.quader([0,s-.035,z+.06],[.17,.035,t],T.POLSTER,0,.025);T.quader([0,(s-.07)/2,z+.04],[.03,(s-.07)/2,.03]);T.quader([0,.025,z-.05],[.03,.025,.42]);T.beide(v=>T.quader([0,.025,z-.05+.42*v],[.24,.025,.03]));
  if(len){const c=T.add([0,y,z],T.app(T.rx(n),[0,len/2-.04,-K_RUECKEN-.03]));T.quader(c,[.15,len/2,.035],T.POLSTER,n,.03);const u=T.add([0,y,z],T.app(T.rx(n),[0,len*.55,-K_RUECKEN-.07]));T.stab(u,[0,.05,Math.min(u[2],z-.12)-.02],.022)}};
 const K_RUECKEN=window.KOERPER.ruecken-.012;
-/* Kabelturm bei z mit Rolle auf Höhe y */
+/* Cable tower at z with the pulley at height y */
 const turm=(z,y,x=0)=>T=>{const q=Math.abs(x)>.5,o_=y<1.3?.68:1.04;T.beide(s=>{const o=q?[x,0,z+.16*s]:[x+.16*s,0,z];T.quader(T.add(o,[0,o_,0]),[.022,o_,.022])});T.quader([x,o_*2,z],q?[.03,.03,.19]:[.19,.03,.03]);T.quader([x,.025,z],q?[.12,.025,.24]:[.24,.025,.12]);T.quader([x,.42,z],q?[.05,.30,.12]:[.12,.30,.05],T.GUMMI);
  const r=q?[x-.05*Math.sign(x),y,z]:[x,y,z-.05];T.profil(T.add(r,q?[0,0,-.015]:[-.015,0,0]),q?[0,0,1]:[1,0,0],[[0,0],[0,.045],[.03,.045],[.03,0]],T.STAHL)};
 const rolleAn=(z,y,x=0)=>Math.abs(x)>.5?[x-.05*Math.sign(x),y,z]:[x,y,z-.05];
@@ -28,24 +28,24 @@ const kabel=(z,y,x=0,art='stange',b=.25)=>T=>{turm(z,y,x)(T);const r=rolleAn(z,y
  if(art=='stange'){const m=T.mitte;T.stab(T.add(m,[-b,0,0]),T.add(m,[b,0,0]),.015,T.STAHL);T.seil(m,r)}
  else if(art=='griffe'){griffe(T);const m=T.add(T.mitte,T.nrm(T.sub(r,T.mitte)),.14);T.hz.forEach(h=>T.stab(h.p,m,.008,T.STAHL));T.seil(m,r)}};
 const platte=(c,h,far)=>T=>T.quader(c,h,far||T.POLSTER,0,.02);
-/* Polsterrolle am Knöchel, vorn (1) oder hinten (−1), mit Hebel zum Knie auf der linken (x = 1) oder rechten Seite (−1) */
+/* Padded roller at the ankle, in front (1) or behind (−1), with a lever to the knee on the left (x = 1) or right side (−1) */
 const rolle=(seite,hebel=1,x=1)=>T=>{const q=T.q,k=T.lerp(q.usL,q.usR,.5),a=T.lerp(q.fussL,q.fussR,.5),d=T.nrm(T.sub(a,k)),v=T.nrm(T.cross([1,0,0],d)),p=T.add(T.add(a,d,-.05),v,(v[2]>.3||v[1]>.3?1:-1)*seite*.10);T.stab([-.2,p[1],p[2]],[.2,p[1],p[2]],.05,T.POLSTER);if(hebel){T.stab([.2*x,p[1],p[2]],[.25*x,p[1],p[2]],.018);T.stab([.25*x,p[1],p[2]],[.25*x,k[1],k[2]],.02);T.stab([.25*x,k[1],k[2]],[.25*x,k[1]-.12,k[2]-.22],.02)}};
 const wand=(z,h=1.0,b=.6)=>T=>T.quader([0,h,z],[b,h,.02],T.HELL);
 const matte=(z0,z1)=>T=>T.quader([0,.006,(z0+z1)/2],[.36,.006,(z1-z0)/2],[.62,.68,.70,.05],0,.004);
 const kiste=(z,y,t=.25,b=.3)=>T=>T.quader([0,y/2,z],[b,y/2,t],[.80,.70,.55,.05],0,.01);
-/* Hebel einer Maschine: von den Griffen nach außen und hoch zum Drehpunkt */
+/* Lever of a machine: from the grips outward and up to the pivot */
 const hebel=(y,z,x=.46)=>T=>{T.hz.forEach((h,i)=>{const s=i?-1:1,o=[x*s,h.p[1],h.p[2]];T.stab(h.p,o,.016,T.STAHL);T.stab(T.add(h.p,h.q,-.05),T.add(h.p,h.q,.05),.02,T.GUMMI);T.stab(o,[x*s,y,z],.022)});T.stab([-x,y,z],[x,y,z],.022);T.beide(s=>T.quader([.2*s,y/2,z-.03],[.025,y/2,.025]));T.quader([0,.42,z-.05],[.14,.32,.06],T.GUMMI)};
-/* Latzugturm mit Oberschenkelpolster, Kettlebell (ri = Richtung der Kugel, sonst wie die Hände), Widerstandsband */
+/* Lat tower with thigh pad, kettlebell (ri = direction of the ball, otherwise like the hands), resistance band */
 const latturm=T=>{T.quader([0,2.08,.42],[.035,.03,.36]);T.quader([0,1.04,.78],[.04,1.04,.04]);T.quader([0,.5,.80],[.14,.36,.06],T.GUMMI);T.quader([0,.025,.55],[.2,.025,.3]);T.stab([-.24,.68,.26],[.24,.68,.26],.055,T.POLSTER);T.stab([0,.68,.26],[0,.68,.78],.02)};
-/* Kettlebell an den Seiten des Griffs, jede Hand umfasst eine. u: Kugel unten (-1) oder oben (1) */
+/* Kettlebell by the sides of the handle, each hand holds one. u: ball at the bottom (-1) or top (1) */
 const hoerner=(u=-1)=>T=>{const[l,r]=T.hz.map(h=>h.p),o=[0,-.062*u,0],w=[0,.045*u,0],m=T.mitte,c=T.add(m,[0,.148*u,0]);T.kugel(c,.10);for(const p of[l,r]){T.stab(T.add(p,o),T.add(p,w),.015,T.GUMMI);T.stab(T.add(p,w),T.lerp(p,c,.7),.015,T.GUMMI);T.kugel(T.add(p,o),.015)}T.stab(T.add(l,o),T.add(r,o),.015,T.GUMMI)};
 const kettle=ri=>T=>{const m=T.mitte,d=ri||T.nrm(T.add(T.hz[0].f,T.hz[1].f)),c=T.add(m,d,.17);T.kugel(c,.105);T.stab([-.075,m[1],m[2]],[.075,m[1],m[2]],.017,T.GUMMI);T.beide(s=>T.stab(T.add(m,[.075*s,0,0]),T.add(c,[.05*s,0,0],1),.016,T.GUMMI))};
 const BAND=[.10,.52,.44,.05],band=(T,p,q)=>T.stab(p,q,.013,BAND);
 
-/* Schrägbank, Kopf nach unten, Füße unter der Rolle */
+/* Decline bench, head down, feet under the roller */
 const schraegab=T=>{const c=T.add([0,.60,0],T.app(T.rx(-112),[0,.33,-K_RUECKEN-.03]));T.quader(c,[.15,.50,.035],T.POLSTER,-112,.03);T.quader([0,.22,-.52],[.03,.12,.03]);T.quader([0,.025,-.52],[.24,.025,.03]);T.quader([0,.26,.20],[.03,.26,.03]);T.quader([0,.025,.20],[.24,.025,.03]);T.quader([0,.025,-.16],[.03,.025,.36]);const f=T.lerp(T.q.fussL,T.q.fussR,.5);T.stab([-.22,f[1]+.03,f[2]+.10],[.22,f[1]+.03,f[2]+.10],.045,T.POLSTER);T.stab([0,f[1]+.03,f[2]+.10],[0,.30,.20],.02)};
 
-/* ---------- Grundstellungen ---------- */
+/* ---------- Basic poses ---------- */
 const hoch=[0,1,0],FEST={h:[.9,0],n:0,f:[.13,.075,0],kn:[.12,0,1]},HAENGT={oa:[.24,-1,-.02],ua:[.22,-1,.16]},RUECKEN={n:-90,h:[.565,0],f:[.21,.075,.44],kn:[.25,1,.3],k:8};
 const SITZ={h:[.56,0],n:-6,f:[.17,.075,.42],kn:[.12,.4,1]},SCHRAEG={h:[.54,0],n:-60,k:14,f:[.24,.075,.46],kn:[.25,1,.3]},VORGEBEUGT={h:[.83,-.21],n:62,k:-26,f:[.15,.075,0],kn:[.15,0,1]};
 const HOCKE={h:[.44,-.25],n:36,k:-22,f:[.2,.075,0],kn:[.5,0,1]},HANG={h:[1.10,-.02],n:2,k:-6,g:[.42,2.2,0],e:[1,-.4,.35],frel:[.11,-.79,-.24],fp:35},OBEN={h:[1.55,-.22],n:-12,k:-4,g:[.42,2.2,0],e:[.75,-1,.05],frel:[.11,-.76,-.28],fp:35};
@@ -56,7 +56,7 @@ const HEBEN={h:[.585,-.30],n:52,k:-26,f:[.13,.075,0],kn:[.25,0,1],g:[.27,.24,.05
 const KNIEHAND={L:{g:[.13,.60,.27],hf:[-.2,-.22,1]},R:{g:[-.03,.625,.25],hf:[.3,-.22,1]},e:[1,.1,-.7]};
 
 window.POSEN={
-/* Brust */
+/* Chest */
 bank:{ger:[lh,BANK],cam:[32,24],aus:12,a:{...RUECKEN,g:[.42,1.165,-.48],e:[1,-.5,.6]},b:{...RUECKEN,g:[.42,.785,-.37],e:[1,-.8,.75]}},
 schraeg:{ger:[lh,sitz([.54,0],-60,.86)],cam:[38,14],aus:12,a:{...SCHRAEG,g:[.40,1.35,-.36],e:[1,-1,.2]},b:{...SCHRAEG,g:[.42,.91,-.25],e:[1,-1,.1]}},
 khbank:{ger:[kh,BANK],cam:[32,24],aus:12,a:{...RUECKEN,g:[.27,1.17,-.47],e:[1,-.5,.6]},b:{...RUECKEN,g:[.45,.77,-.38],e:[1,-.9,.6]}},
@@ -68,7 +68,7 @@ liegegr:{hand:'ne',cam:[62,12],ger:[T=>T.hz.forEach(({p,q})=>{const a=T.add(p,q,
 liege:{offen:1,cam:[62,12],a:{...STUETZE,h:[.434,0],n:71,k:-12,f:[.08,.165,-.785],g:[.25,.060,.44],hf:[.05,0,1],e:[.6,.2,-1]},b:{...STUETZE,h:[.25,.03],n:84,k:-12,f:[.08,.165,-.785],g:[.25,.060,.44],hf:[.05,0,1],e:[.75,.4,-1]}},
 engbank:{ger:[lh,BANK],cam:[32,24],aus:12,a:{...RUECKEN,g:[.20,1.19,-.48],e:[.5,-.5,1]},b:{...RUECKEN,g:[.20,.765,-.30],e:[.35,-.8,1]}},
 dip:{cam:[52,8],hand:'ne',ger:[T=>T.beide(s=>{T.stab([.28*s,1.12,-.45],[.28*s,1.12,.38],.02,T.STAHL);for(const z of[-.42,.35]){T.quader([.28*s,.55,z],[.025,.55,.025]);}T.quader([.28*s,.025,-.03],[.03,.025,.52])}),T=>T.quader([0,.06,-.5],[.3,.025,.025])],a:{h:[1.27,-.10],n:10,k:-6,g:[.28,1.12,.02],e:[.3,.1,-1],frel:[.09,-.66,-.40],fp:35},b:{h:[.98,-.17],n:28,k:-16,g:[.28,1.12,.02],e:[.35,.35,-1],frel:[.09,-.62,-.46],fp:35}},
-/* Rücken */
+/* Back */
 klimm:{ger:[stange()],frei:1,cam:[158,2],a:{...HANG},b:{...OBEN}},
 chin:{ger:[stange()],frei:1,hand:'un',cam:[150,2],a:{...HANG,g:[.20,2.2,0],e:[.4,-.3,1]},b:{...OBEN,h:[1.56,-.20],g:[.20,2.2,0],e:[.25,-1,.5]}},
 latzug:{hand:'ob',cam:[148,8],ger:[sitz([.52,0],0,0),T=>{const m=T.mitte;T.stab([-.5,m[1],m[2]],[.5,m[1],m[2]],.015,T.STAHL);T.seil(m,[0,2.05,.12]);latturm(T)}],a:{h:[.52,0],n:-4,f:[.17,.075,.36],kn:[.12,.4,1],g:[.40,1.58,.07],e:[1,-.6,.1]},b:{h:[.52,0],n:-16,k:6,f:[.17,.075,.36],kn:[.12,.4,1],g:[.40,1.07,.08],e:[.7,-1,-.25]}},
@@ -81,7 +81,7 @@ brustrud:{hand:'ne',cam:[132,14],ger:[kh,T=>{const c=T.add([0,.66,-.20],T.app(T.
 latdr:{cam:[122,8],ger:[kabel(1.12,1.98)],a:{...FEST,h:[.88,-.05],n:22,k:-14,oa:[.02,.10,1],ua:[-.02,.28,1]},b:{...FEST,h:[.88,-.05],n:16,k:-10,oa:[.10,-1,.12],ua:[-.02,-1,.38]}},
 shrug:{ger:[lh],cam:[150,6],a:{...FEST,...STEHSTANGE,g:[.36,.76,.08]},b:{...FEST,g:[.36,.825,.08],e:[1,0,-1],hub:.062}},
 hyper:{offen:1,cam:[118,8],ger:[T=>{const q=T.lerp(T.q.osL,T.q.osR,.5),a=T.lerp(T.q.fussL,T.q.fussR,.5),d=T.nrm(T.sub(q,a)),v=T.nrm(T.cross([1,0,0],d)),w=v[2]>0?v:T.mul(v,-1),p=T.add(T.add(q,d,-.12),w,.15);T.beide(s=>T.quader(T.add(p,[.09*s,0,0]),[.075,.13,.035],T.POLSTER,45,.03));const r=T.add(T.add(a,d,.06),w,-.10);T.stab([-.2,r[1],r[2]],[.2,r[1],r[2]],.045,T.POLSTER);const u=T.add(p,w,.05);T.stab(u,[0,.05,u[2]+.02],.025);T.stab(u,[0,.10,r[2]+.02],.022);T.quader([0,.03,-.12],[.03,.03,.62]);T.beide(s=>T.quader([0,.025,-.12+.6*s],[.26,.025,.03]));T.quader(T.add(a,d,-.10),[.18,.012,.10],T.RAHMEN,45)}],a:{h:[.86,0],n:128,k:-10,f:[.09,.27,-.58],kn:[0,-1,1],fp:45,...GEKREUZT},b:{h:[.86,0],n:46,k:-6,f:[.09,.27,-.58],kn:[0,-1,1],fp:45,...GEKREUZT}},
-/* Schultern */
+/* Shoulders */
 press:{ger:[lh],cam:[30,4],aus:8,a:{...FEST,g:[.30,1.40,.15],e:[.45,-1,.35],k:-6},b:{...FEST,g:[.30,1.98,-.02],e:[1,-.2,.3]}},
 khpress:{ger:[kh,sitz([.56,0],-6)],cam:[30,6],a:{...SITZ,g:[.38,1.16,.02],e:[1,-1,.1]},b:{...SITZ,g:[.22,1.65,-.03],e:[1,-.2,.1]}},
 seit:{ger:[kh],hand:'ne',cam:[20,8],aus:8,a:{...FEST,n:3,oa:[.30,-1,.02],ua:[.28,-1,.22]},b:{...FEST,n:3,oa:[1,.02,.10],ua:[1,0,.30]}},
@@ -92,7 +92,7 @@ facepull:{cam:[142,8],ger:[kabel(1.25,1.62,0,'griffe')],a:{...FEST,L:{f:[.1,.075
 aussen:{hand:'st',cam:[148,10],aus:8,ger:[kabel(.22,1.08,-1.0,'links')],a:{...FEST,L:{oa:[.10,-1,.02],ua:[-.72,0,.72]},R:HAENGT},b:{...FEST,L:{oa:[.10,-1,.02],ua:[.90,0,.42]},R:HAENGT}},
 aufrud:{ger:[lh],cam:[28,6],aus:8,a:{...FEST,g:[.33,.80,.11],e:[1,0,-.6]},b:{...FEST,g:[.33,1.09,.17],e:[1,.3,.05]}},
 pike:{offen:1,cam:[72,8],a:{...STUETZE,h:[.80,0],n:142,k:-6,f:[.09,.165,-.53],g:[.24,.060,.58],hf:[.05,0,1],e:[1,.3,-.4]},b:{...STUETZE,h:[.65,.14],n:140,k:-14,f:[.09,.165,-.53],g:[.24,.060,.58],hf:[.05,0,1],e:[1,.5,-.6]}},
-/* Arme */
+/* Arms */
 curl:{ger:[kh],hand:'un',cam:[28,6],aus:8,a:{...FEST,oa:[.22,-1,-.02],ua:[.24,-1,.14]},b:{...FEST,oa:[.20,-1,.12],ua:[.08,1,.60]}},
 hammer:{ger:[kh],hand:'ne',cam:[38,6],aus:8,a:{...FEST,...HAENGT},b:{...FEST,oa:[.18,-1,.10],ua:[.06,1,.75]}},
 lhcurl:{ger:[lh],hand:'un',cam:[34,6],aus:8,a:{...FEST,oa:[.12,-1,.0],ua:[.10,-1,.22]},b:{...FEST,oa:[.12,-1,.14],ua:[.10,1,.62]}},
@@ -103,7 +103,7 @@ unterarm:{ger:[kh,flach(.44,-.45,.2)],hand:'un',cam:[42,14],a:{h:[.55,-.08],n:34
 triz:{cam:[118,8],ger:[kabel(.80,1.98,0,'stange',.2)],a:{...FEST,n:10,oa:[.10,-1,.06],ua:[-.05,.30,1]},b:{...FEST,n:10,oa:[.10,-1,.06],ua:[.02,-1,.26]}},
 skull:{sz:1,ger:[sz,BANK],cam:[52,16],aus:12,a:{...RUECKEN,oa:[.05,1,-.12],ua:[-.02,1,-.14]},b:{...RUECKEN,oa:[.05,1,-.22],ua:[-.02,-.10,-1]}},
 ueberkopf:{cam:[126,6],offen:1,ger:[khSenk],aus:8,a:{...FEST,k:8,g:[.093,1.60,-.13],e:[.35,1,.35],hq:[1,0,0],hf:[-.5,0,-1]},b:{...FEST,k:4,g:[.093,2.02,.05],e:[1,0,.8],hq:[1,0,0],hf:[-.5,0,-1]}},
-/* Beine */
+/* Legs */
 knie:{ger:[lh],cam:[42,8],aus:20,a:{h:[.9,0],n:4,f:[.2,.075,0],kn:[.35,0,1],auf:[0,1.435,-.155],gx:.40,e:[.25,-1,-.55]},b:{...HOCKE,n:38,k:-24,auf:[0,1.435,-.155],gx:.40,e:[.25,-1,-.35]}},
 front:{ger:[lh],cam:[34,8],aus:20,a:{...FEST,f:[.2,.075,0],...VORNHOCH},b:{...HOCKE,h:[.42,-.20],n:20,k:-12,...VORNHOCH}},
 goblet:{ger:[hoerner()],cam:[34,8],aus:22,hand:'st',a:{...FEST,f:[.2,.075,0],g:[.055,1.20,.24],e:[.25,-1,-.1]},b:{...HOCKE,h:[.40,-.20],n:22,k:-12,g:[.055,.70,.27],e:[.15,-1,-.05]}},
@@ -130,7 +130,7 @@ trapbar:{hand:'ne',cam:[40,12],aus:8,ger:[T=>{const m=T.mitte,p=(x,z)=>T.add(m,[
 thrust:{cam:[68,2],ger:[T=>lang(T,T.last,.16),platte([0,.20,-.62],[.42,.20,.17])],a:{h:[.29,.02],n:-62,k:20,f:[.17,.075,.42],kn:[.25,1,.2],schoss:[0,1.0,.155],gx:.36,e:[1,-.2,-.5]},b:{h:[.50,.02],n:-90,k:34,f:[.17,.075,.42],kn:[.25,1,.2],schoss:[0,1.0,.155],gx:.36,e:[1,-.2,-.5]}},
 bridge:{offen:1,cam:[64,10],ger:[matte(-.95,.6)],a:{h:[.15,0],n:-90,k:4,f:[.13,.08,.42],kn:[.1,1,0],g:[.30,.073,.0],hf:[.1,0,1],e:[1,0,-.2]},b:{h:[.37,-.02],n:-116,k:30,f:[.13,.08,.42],kn:[.1,1,0],g:[.30,.073,.0],hf:[.1,0,1],e:[1,0,-.2]}},
 swing:{cam:[52,8],aus:18,ger:[kettle()],a:{h:[.74,-.28],n:62,k:-24,f:[.22,.075,0],kn:[.35,0,1],g:[.045,.58,-.14],e:[1,0,-.4]},b:{...FEST,f:[.22,.075,0],n:-3,g:[.045,1.30,.60],e:[1,-.4,0]}},
-/* Rumpf */
+/* Core */
 plank:{offen:1,cam:[60,3],hand:'st',ger:[matte(-1.05,.95)],a:{...STUETZE,h:[.285,0],n:83,k:-10,f:[.08,.175,-.82],oa:[.02,-1,.02],ua:[-.12,0,1]}},
 seitst:{offen:1,cam:[-68,12],hand:'st',ger:[matte(-1.05,.75)],a:{h:[.36,0],n:73,ro:-90,k:0,L:{f:[0,.09,-.79],kn:[-1,0,0],fk:1,oa:[0,-1,.02],ua:[-1,0,.12],hq:[0,-1,0]},R:{f:[0,.19,-.79],kn:[1,0,0],fk:1,rel:1,oa:[.22,-1,-.05],ua:[-.12,-1,.10]}}},
 hollow:{offen:1,cam:[64,12],ger:[matte(-1.0,.95)],a:{h:[.145,0],n:-91,r:17,k:14,f:[.06,.28,.82],kn:[0,1,0],am:1,fp:40,oa:[.02,.30,-1],ua:[-.06,.24,-1]}},
@@ -140,18 +140,18 @@ lsit:{hand:'ne',cam:[54,8],ger:[T=>T.hz.forEach(h=>{T.stab([h.p[0],h.p[1],h.p[2]
 beinheb:{ger:[stange(-.62)],frei:1,cam:[58,4],a:{...HANG,frel:[.09,-.82,.04],h:[1.10,0],n:0},b:{...HANG,h:[1.13,.04],n:-26,r:34,frel:[.07,.20,.80],kn:[0,1,0]}},
 crunch:{offen:1,cam:[62,12],ger:[matte(-1.0,.65)],a:{h:[.15,0],n:-90,k:6,f:[.13,.08,.42],kn:[.1,1,0],rel:1,oa:[1,.42,.12],ua:[-.92,.50,.02]},b:{h:[.15,0],n:-99,r:38,k:16,f:[.13,.08,.42],kn:[.1,1,0],rel:1,oa:[1,.42,.12],ua:[-.92,.50,.02]}},
 kabelcr:{hand:'st',cam:[60,8],ger:[kabel(.85,1.95,0,'griffe'),matte(-.75,.30)],a:{...KNIEND,h:[.49,-.10],n:14,f:[.12,.07,-.50],g:[.10,1.36,.27],e:[.5,-1,.3]},b:{...KNIEND,h:[.485,-.17],n:38,r:46,k:8,f:[.12,.07,-.50],g:[.10,.80,.40],e:[.6,-1,.1]}},
-/* Kraft und Sprung */
+/* Power and jumping */
 clean:{ger:[lh],cam:[34,8],aus:12,a:HEBEN,b:{...FEST,h:[.84,-.05],n:6,f:[.18,.075,0],kn:[.3,0,1],...VORNHOCH}},
 pushp:{ger:[lh],cam:[36,6],aus:14,a:{h:[.78,-.06],n:4,f:[.16,.075,0],kn:[.35,0,1],...VORNSTANGE},b:{...FEST,f:[.16,.075,0],g:[.30,1.98,-.02],e:[1,-.2,.3]}},
 slam:{offen:1,cam:[42,8],aus:16,ger:[T=>T.kugel(T.mitte,.125)],a:{...FEST,h:[.89,0],f:[.18,.075,0],n:-6,oa:[.10,1,.10],ua:[-.12,1,-.12],hq:[0,0,1]},b:{h:[.56,-.30],n:58,k:-14,f:[.20,.075,0],kn:[.35,0,1],oa:[.06,-1,.32],ua:[-.10,-1,.30],hq:[0,.3,-1]}},
 box:{ger:[kiste(.80,.50)],offen:1,cam:[58,8],a:{h:[.60,-.24],n:46,k:-26,f:[.14,.075,-.02],kn:[.25,0,1],oa:[.20,-.35,-1],ua:[.12,-.45,-1]},b:{h:[1.12,.62],n:42,k:-22,f:[.14,.575,.80],kn:[.25,0,1],oa:[.12,-.40,1],ua:[-.05,.35,1]}},
 weit:{offen:1,cam:[62,8],a:{h:[.60,-.24],n:46,k:-26,f:[.14,.075,-.02],kn:[.25,0,1],oa:[.20,-.35,-1],ua:[.12,-.45,-1]},b:{h:[.86,.55],n:34,k:-12,f:[.12,.42,1.15],kn:[.1,1,.3],fp:-18,oa:[.12,.12,1],ua:[0,.12,1]}},
 vert:{offen:1,cam:[36,6],a:{h:[.60,-.24],n:46,k:-26,f:[.14,.075,-.02],kn:[.25,0,1],oa:[.20,-.35,-1],ua:[.12,-.45,-1]},b:{h:[1.24,0],n:-2,f:[.11,.42,-.04],fp:42,oa:[.14,1,.10],ua:[.04,1,.04]}},
-/* Halten */
+/* Holds */
 hang:{ger:[stange()],frei:1,cam:[158,2],a:{...HANG,g:[.30,2.2,0],frel:[.08,-.83,-.02]}},
 hang1:{ger:[stange()],frei:1,cam:[158,2],a:{...HANG,frel:[.08,-.83,-.02],h:[1.10,0],hx:-.08,L:{g:[.10,2.2,0]},R:{oa:[.25,-1,0],ua:[.12,-1,.15]}}},
 farmer:{ger:[kh],hand:'ne',cam:[40,6],a:{h:[.875,0],n:3,...HAENGT,L:{f:[.09,.09,.30],fp:-14},R:{f:[.09,.19,-.33],fp:48,zh:44}}},
-/* Dehnen */
+/* Stretching */
 hueft:{offen:1,cam:[62,8],ger:[matte(-.80,.62)],a:{h:[.52,.02],n:-2,e:KNIEHAND.e,L:{...KNIEHAND.L,f:[.1,.085,.44]},R:{...KNIEHAND.R,f:[.1,.07,-.52],kn:[0,-1,.5],fp:166}}},
 couch:{offen:1,cam:[62,8],ger:[wand(-.50,.70,.5),matte(-.46,.66)],a:{h:[.53,.02],n:0,e:KNIEHAND.e,L:{...KNIEHAND.L,f:[.1,.085,.46]},R:{...KNIEHAND.R,f:[.1,.45,-.37],kn:[0,-1,-.1],am:1,fp:45}}},
 taube:{offen:1,cam:[42,14],ger:[matte(-.95,.70)],a:{h:[.17,0],n:26,k:-14,g:[.22,.05,.42],hf:[.1,0,1],e:[1,.2,-.4],L:{f:[-.14,.115,.30],kn:[1,0,.75],am:1,fp:30},R:{f:[.09,.06,-.82],kn:[0,-1,0],fp:166}}},
@@ -163,21 +163,21 @@ jeff:{ger:[T=>lang(T,T.mitte,.16),kiste(.03,.16,.20,.26)],cam:[116,8],a:{h:[1.05
 brustd:{offen:1,cam:[24,6],ger:[T=>{T.quader([.55,1.05,-.17],[.05,1.05,.03],T.HELL);T.quader([-.55,1.05,-.17],[.05,1.05,.03],T.HELL);T.quader([0,2.12,-.17],[.60,.05,.03],T.HELL)}],a:{h:[.88,.02],n:2,L:{f:[.1,.075,.24],oa:[1,.02,-.28],ua:[.12,1,-.08],hq:[1,0,0]},R:{f:[.1,.075,-.20],...HAENGT}}},
 bruecke:{offen:1,cam:[66,8],a:{h:[.70,0],n:-80,r:-52,k:-26,f:[.15,.075,.42],kn:[.1,1,.3],g:[.20,.062,-.70],hf:[.05,0,1],e:[.4,1,-.2]}},
 waded:{offen:1,cam:[116,6],ger:[wand(.70,.95,.5)],a:{h:[.81,0],n:16,k:-10,g:[.18,1.30,.64],hf:[0,1,.0],e:[.7,-1,0],L:{f:[.1,.075,.28]},R:{f:[.1,.075,-.38]}}},
-/* Ausdauer */
+/* Endurance */
 lauf:{offen:1,cam:[62,4],hand:'ne',a:{h:[.90,0],n:10,k:-6,L:{f:[.06,.40,.12],kn:[0,.4,1],am:1,oa:[.18,-.75,-.70],ua:[-.05,-.35,1]},R:{f:[.05,.21,-.36],fp:52,zh:48,oa:[.10,-1,.42],ua:[-.30,.75,.85]}}},
 gehen:{offen:1,cam:[58,6],hand:'ne',a:{h:[.875,0],n:2,L:{f:[.08,.09,.30],fp:-14,oa:[.16,-1,-.32],ua:[.10,-1,.05]},R:{f:[.08,.19,-.33],fp:48,zh:44,oa:[.14,-1,.22],ua:[.02,-1,.55]}}},
 rad:{cam:[60,8],aus:4,ger:[T=>{const w=[0,.38,.24];T.quader([0,.90,-.03],[.075,.03,.13],T.POLSTER,0,.028);T.stab([0,.88,-.04],[0,.34,.10],.026);T.stab([0,.34,.10],[0,.34,.66],.03);T.stab([0,.34,.66],[0,1.06,.52],.026);T.profil([-.02,.34,.70],[1,0,0],[[0,0],[0,.24],[.04,.24],[.04,0]],T.GUMMI,56);T.stab([0,.34,.12],[0,.04,-.10],.024);T.stab([0,.34,.66],[0,.04,.86],.024);T.quader([0,.02,-.10],[.24,.02,.03]);T.quader([0,.02,.86],[.24,.02,.03]);T.stab([-.25,1.06,.56],[.25,1.06,.56],.016,T.STAHL);T.stab([-.08,...w.slice(1)],[.08,...w.slice(1)],.02,T.STAHL);T.beide(s=>{const y=s>0?.21:.55;T.stab([.08*s,.38,.24],[.08*s,y,.24],.014,T.STAHL);T.quader([.13*s,y-.012,.24],[.05,.012,.05],T.GUMMI)})}],a:{h:[1.02,-.04],n:36,k:-22,g:[.18,1.06,.56],e:[.6,-1,-.2],L:{f:[.12,.30,.17]},R:{f:[.12,.64,.17],kn:[.1,.3,1]}}},
 ruderg:{cam:[62,10],ger:[T=>{T.quader([0,.26,.10],[.035,.025,.80],T.STAHL);T.quader([0,.13,-.66],[.03,.13,.03]);T.quader([0,.02,-.66],[.2,.02,.03]);T.quader([0,.31,T.A.h[1]],[.13,.025,.12],T.POLSTER,0,.02);T.profil([-.05,.42,1.02],[1,0,0],[[0,0],[0,.26],[.10,.26],[.10,0]],T.GUMMI,56);T.quader([0,.10,1.02],[.03,.10,.03]);T.quader([0,.02,1.02],[.24,.02,.03]);T.beide(s=>T.quader([.12*s,.25,.52],[.055,.16,.012],T.STAHL,-42));const m=T.mitte;T.stab([-.24,m[1],m[2]],[.24,m[1],m[2]],.015,T.STAHL);T.seil(m,[0,.56,.92])}],a:{h:[.42,-.10],n:26,k:-12,f:[.12,.30,.40],kn:[.1,1,0],fp:-40,g:[.17,.70,.66],e:[1,-.4,0]},b:{h:[.42,-.40],n:-18,k:6,f:[.12,.30,.40],kn:[.1,1,0],fp:-40,g:[.17,.74,-.24],e:[.6,-.5,-1]}},
 cross:{cam:[56,8],hand:'st',ger:[T=>{T.profil([-.06,.42,.78],[1,0,0],[[0,0],[0,.30],[.12,.30],[.12,0]],T.GUMMI,56);T.quader([0,.03,.15],[.05,.03,.80]);T.beide(s=>T.quader([0,.03,.15+.78*s],[.28,.03,.035]));T.stab([0,.06,.62],[0,1.45,.52],.03);T.quader([0,1.45,.50],[.13,.09,.015],T.GUMMI,-25);T.hz.forEach((h,i)=>{const s=i?-1:1,o='LR'[i],f=T.q['fuss'+o],z=.56;T.stab(T.add(h.p,[0,.10,0]),T.add(h.p,[0,-.12,0]),.019,T.GUMMI);T.stab(T.add(h.p,[0,-.12,0]),[.25*s,.80,z],.019);T.stab([.25*s,.80,z],[.20*s,.34,z+.10],.019);T.stab([.20*s,.34,z+.10],[f[0],f[1]-.10,f[2]-.12],.022);T.quader([f[0],f[1]-.09,f[2]+.05],[.07,.015,.17],T.GUMMI);T.stab([-.25,.80,z],[.25,.80,z],.02)})}],a:{h:[1.12,0],n:6,k:-4,L:{f:[.12,.40,.30],g:[.25,1.24,.26],e:[.5,-1,-.4]},R:{f:[.12,.36,-.24],fp:14,g:[.25,1.28,.50],e:[.5,-1,0]}}},
 schwimm:{offen:1,frei:1,cam:[58,16],a:{h:[.5,0],n:88,k:-6,am:1,fp:68,L:{f:[.08,.62,-.80],kn:[0,-1,0],oa:[.05,.08,1],ua:[-.03,.04,1]},R:{f:[.08,.42,-.80],kn:[0,-1,0],oa:[.45,-.75,.45],ua:[-.15,-1,-.45]}}},
-/* Muskelkarte */
+/* Muscle map */
 karte:{offen:1,frei:1,hand:'ne',cam:[0,0],aus:12,a:{h:[.905,0],n:0,f:[.13,.075,0],kn:[.12,0,1],oa:[.34,-1,-.02],ua:[.30,-1,.10]}}
 };
-/* Preacher Curl: Oberarme liegen auf dem schrägen Polster */
+/* Preacher curl: upper arms rest on the slanted pad */
 const POLSTERARM={h:[.56,-.05],n:14,k:-6,f:[.17,.075,.36],kn:[.12,.4,1],oa:[0,-.66,.75]},pult=T=>{const e=T.lerp(T.q.uaL,T.q.uaR,.5),d=T.nrm([0,-.66,.75]),v=[0,.75,.66],c=T.add(T.add(e,d,-.05),v,-.085);T.quader(c,[.27,.17,.03],T.POLSTER,-48.6,.025);T.stab(T.add(c,v,-.03),[0,.05,c[2]+.02],.026);T.quader([0,.025,.18],[.03,.025,.36])};
 for(const i of['scott','scottsz']){const P=window.POSEN[i];P.ger.push(pult);P.a={...POLSTERARM,ua:[0,-.45,.9]};P.b={...POLSTERARM,ua:[0,1,.42]}}
-/* Ad- und Abduktorenmaschine: Polster innen (−1) oder außen (1) am Knie */
-/* Übungen, die beim Import aus Strong dazukamen */
+/* Adductor and abductor machine: pad inside (−1) or outside (1) of the knee */
+/* Exercises added with the import from Strong */
 Object.assign(window.POSEN,{
 schraegm:{ger:[sitz([.54,0],-32),hebel(1.62,-.52)],cam:[52,8],a:{...SITZ,h:[.54,0],n:-32,k:12,g:[.36,1.04,.02],e:[1,-.5,-.6]},b:{...SITZ,h:[.54,0],n:-32,k:12,g:[.26,1.24,.25],e:[1,-.4,-.2]}},
 brustiso:{ger:[sitz([.56,0],-6),hebel(1.5,-.32)],cam:[40,10],a:{...SITZ,g:[.36,.93,.20],e:[1,-.25,-.8]},b:{...SITZ,L:{g:[.27,.95,.53],e:[1,-.1,-.3]},R:{g:[.36,.93,.20],e:[1,-.25,-.8]}}},
@@ -199,10 +199,10 @@ crossc:{offen:1,cam:[58,16],ger:[matte(-1.0,.65)],a:{h:[.15,0],n:-90,k:6,f:[.13,
 negcrunch:{offen:1,cam:[62,10],ger:[schraegab],a:{h:[.60,0],n:-112,k:6,f:[.12,.40,.42],kn:[.1,1,.2],am:1,rel:1,oa:[1,.42,.12],ua:[-.92,.50,.02]},b:{h:[.60,0],n:-122,r:44,k:16,f:[.12,.40,.42],kn:[.1,1,.2],am:1,rel:1,oa:[1,.42,.12],ua:[-.92,.50,.02]}},
 situp:{offen:1,cam:[62,10],ger:[schraegab],a:{h:[.60,0],n:-112,k:6,f:[.12,.40,.42],kn:[.1,1,.2],am:1,...GEKREUZT},b:{h:[.60,0],n:-24,k:0,f:[.12,.40,.42],kn:[.1,1,.2],am:1,...GEKREUZT}},
 crunchm:{hand:'ne',cam:[62,8],ger:[sitz([.56,0],-6),T=>{griffe(T);T.hz.forEach((h,i)=>{const s=i?-1:1,o=[.34*s,h.p[1],h.p[2]],u=[.34*s,.74,-.02];T.stab(h.p,o,.016,T.STAHL);T.stab(o,u,.022);T.quader([.34*s,.37,-.02],[.025,.37,.025]);T.quader([.34*s,.025,-.02],[.025,.025,.22])})}],a:{...SITZ,n:-6,rel:1,oa:[.35,.35,1],ua:[-.10,1,-.35]},b:{...SITZ,n:4,r:44,k:10,rel:1,oa:[.35,.35,1],ua:[-.10,1,-.35]}}});
-/* ---------- Varianten als eigene Übungen ---------- */
-/* wie: Haltungen und Geräte einer anderen Übung, Angaben für o (Übung), a und b ersetzen einzelne Werte */
+/* ---------- Variants as exercises of their own ---------- */
+/* wie: postures and equipment of another exercise, values for o (exercise), a and b replace single values */
 const Q=window.POSEN,wie=(id,o={},a={},b={})=>({...Q[id],...o,a:{...Q[id].a,...a},b:{...Q[id].b,...b}});
-/* kipp: Liegestütz um die Knöchel gekippt (Grad) und verschoben, für erhöhte Hände oder Füße */
+/* kipp: push-up tilted around the ankles (degrees) and shifted, for raised hands or feet */
 const kipp=(p,w,dy=0)=>{const[fx,fy,fz]=p.f,c=Math.cos(w*Math.PI/180),s=Math.sin(w*Math.PI/180),d=([y,z])=>[fy+dy+(y-fy)*c+(z-fz)*s,fz+(z-fz)*c-(y-fy)*s];return{...p,n:p.n-w,f:[fx,fy+dy,fz],h:d(p.h),g:[p.g[0],...d(p.g.slice(1))]}};
 const eine=(ger,s='L')=>T=>{const i=s=='L'?0:1,h=T.hz[i];ger({...T,mitte:h.p,hz:[h,h]})},ein1=(i=0)=>T=>hantel(T,T.hz[i].p,T.hz[i].q);
 const ringe=(oben=1.9)=>T=>T.hz.forEach(({p,q})=>{const c=T.add(p,[0,.115,0]),u=T.nrm([q[0],0,q[2]]),k=i=>T.add(T.add(c,u,.115*Math.sin(i*Math.PI/8)),[0,-.115*Math.cos(i*Math.PI/8),0]);for(let i=0;i<16;i++)T.stab(k(i),k(i+1),.014,KISTE);T.stab(k(8),[c[0],oben,c[2]],.007,T.GUMMI)});
@@ -238,7 +238,7 @@ superman:{offen:1,cam:[62,12],ger:[matte(-1.02,.95)],a:{h:[.15,-.05],n:87,k:-2,f
 yheb:{hand:'ne',cam:[132,14],ger:[kh,bpolster],a:{...BRUSTLAGE,oa:[.08,-1,.05],ua:[.04,-1,.10]},b:{...BRUSTLAGE,oa:[.60,.62,.80],ua:[.50,.66,.85]}},
 presssitz:{ger:[lh,sitz([.56,0],-6)],cam:[30,6],a:{...SITZ,g:[.32,1.08,.16],e:[.45,-1,.35]},b:{...SITZ,g:[.32,1.64,-.02],e:[1,-.2,.3]}},
 khpressst:{ger:[kh],cam:[30,6],aus:8,a:{...FEST,g:[.38,1.50,.03],e:[1,-1,.1]},b:{...FEST,g:[.22,1.99,-.02],e:[1,-.2,.1]}},
-arnold:{...wie('khpress',{},{g:[.165,1.12,.24],e:[.3,-1,.4],hand:'un'},{hand:'ob'}),m:{...Q.khpress.a,g:[.33,1.32,.12],e:[1,-1,.25],hand:'ne'}}, // Mitte: Unterarm halb gedreht, Handflächen zueinander
+arnold:{...wie('khpress',{},{g:[.165,1.12,.24],e:[.3,-1,.4],hand:'un'},{hand:'ob'}),m:{...Q.khpress.a,g:[.33,1.32,.12],e:[1,-1,.25],hand:'ne'}}, // Middle: forearm half rotated, palms facing each other
 fronthebk:{cam:[56,6],aus:8,ger:[kabel(-1.0,.14,0,'stange',.2)],a:{...FEST,f:[.19,.075,0],g:[.13,.78,.17],e:[1,0,-1]},b:{...FEST,f:[.19,.075,0],n:-2,g:[.13,1.38,.62],e:[1,-.4,0]}},
 revbutter:{cam:[146,10],hand:'st',ger:[sitz([.56,0],0,0),T=>{griffe(T,.09);T.hz.forEach((h,i)=>{const s=i?-1:1,u=[h.p[0],1.72,h.p[2]];T.stab(h.p,u,.018,T.STAHL);T.stab(u,[.12*s,1.72,.62],.022)});T.quader([0,.87,.66],[.04,.87,.04]);T.quader([0,1.72,.64],[.17,.035,.05]);T.quader([0,.98,.22],[.13,.16,.035],T.POLSTER,0,.03);T.stab([0,.98,.24],[0,.98,.64],.022)}],a:{h:[.56,0],n:4,f:[.24,.075,.30],kn:[.5,.4,1],oa:[.35,-.02,1],ua:[.05,.02,1]},b:{h:[.56,0],n:4,f:[.24,.075,.30],kn:[.5,.4,1],oa:[1,-.02,-.05],ua:[1,.04,.30]}},
 revkabel:{cam:[156,10],hand:'st',ger:[zweiTuerme(.50,1.50,1)],a:{...FEST,oa:[.10,0,1],ua:[-.30,.02,1]},b:{...FEST,n:-2,oa:[1,0,.08],ua:[1,.04,.28]}},
@@ -310,9 +310,9 @@ wickler:{cam:[48,8],aus:8,a:{...FEST,oa:[.05,-.05,1],ua:[-.14,.06,1],ger:[T=>wic
 scottm:{ger:[sitz([.54,-.05],0,0,.16),pult,T=>{griffe(T,.05);const e=T.lerp(T.q.uaL,T.q.uaR,.5);T.hz.forEach((h,i)=>{const s=i?-1:1,o=[.36*s,h.p[1],h.p[2]],d=[.36*s,e[1],e[2]];T.stab(h.p,o,.016,T.STAHL);T.stab(o,d,.02);T.stab(d,[.36*s,.05,e[2]+.06],.024)});T.stab([-.36,.05,e[2]+.06],[.36,.05,e[2]+.06],.024)}],hand:'un',cam:[52,10],a:{...POLSTERARM,ua:[0,-.45,.9]},b:{...POLSTERARM,ua:[0,1,.42]}}});
 function wick(T,y){const m=T.mitte;T.stab(T.add(m,[-.20,0,0]),T.add(m,[.20,0,0]),.02,T.STAHL);T.seil(m,[m[0],y,m[2]]);T.scheibe([m[0],y-.03,m[2]],[0,1,0],.10)}
 function maschineKnie(T,seite){T.beide(s=>{const k=T.q[s>0?'usL':'usR'],o=T.q[s>0?'osL':'osR'],d=T.nrm(T.sub(k,o)),n=T.nrm(T.cross([0,1,0],d)),v=T.mul(n,(n[0]*s>0?1:-1)*seite),p=T.add(T.add(k,d,-.05),v,.095);T.stab(T.add(p,d,-.10),T.add(p,d,.08),.045,T.POLSTER);const u=[p[0],.30,p[2]];T.stab(p,u,.02);T.stab(u,[.10*s,.30,.0],.022)})}
-/* ---------- Ablauf: welche Haltungen die App in welcher Reihenfolge zeigt ----------
-   a, b und c, d stehen oben oder hier, m ist die Mitte. Eine Haltung darf mehrfach vorkommen, etwa am Ende wieder der Start.
-   Ohne Eintrag: Start und Ende, bei nur einer Haltung ein Bild ohne Beschriftung */
+/* ---------- Sequence: which postures the app shows in which order ----------
+   a, b and c, d are above or here, m is the middle. A posture may occur several times, such as the start again at the end.
+   Without an entry: start and end, with only one posture one image without a caption */
 const P=window.POSEN,zeig=(ids,namen,folge)=>ids.split(' ').forEach(id=>{P[id].zeig=namen.split('|').map((n,i)=>[folge[i],n])});
 P.clean.c={h:[.80,-.20],n:42,k:-20,f:[.13,.075,0],kn:[.2,0,1],g:[.27,.52,.04],e:[1,0,-1]};
 P.clean.d={h:[.97,.02],n:-4,f:[.13,.13,-.02],fp:28,zh:28,g:[.25,1.08,.15],e:[1,.55,-.1],hub:.04};
@@ -343,7 +343,7 @@ zeig('klimmneu ruderring','Hängen|Hochziehen|Oben|Ablassen','amba');zeig('thrus
 zeig('ausfallg','Links|Durchziehen|Rechts','acb');zeig('zottman','Start|Oben|Drehen|Ablassen','abcd');zeig('bicycle russian','Rechts|Links','ab');zeig('hollowrock','Hinten|Vorn','ab');
 zeig('cleanh','Start|Strecken|Auffangen','adb');zeig('jerk','Start|Einknicken|Auffangen|Stehen','cabd');zeig('swing1','Hinten|Hüfte strecken|Oben|Zurück','amba');zeig('swingus','Hinten|Hüfte strecken|Schulterhöhe|Über Kopf','amcb');
 zeig('boxsitz','Sitzen|Flug|Landen|Aufrichten','acbd');zeig('box1','Absprung|Flug|Landen|Aufrichten','acbd');zeig('slams','Über Kopf|Boden','ab');zeig('rotwurf','Ausholen|Werfen','ab');
-/* ---------- Stufen einer Steigerung ---------- Übung_stufe: ein Bild (a) für die Steigerung in der Ausführung, gleiche Übung mit Last, Hilfe oder anderem Hebel */
+/* ---------- Steps of a progression ---------- exercise_step: one image (a) for the progression under "How to", same exercise with load, help or a different lever */
 {const UMARMT={...GEKREUZT,oa:[-.22,-1,.60],ua:[-1,.62,.12],R:{...GEKREUZT.R,oa:[-.22,-1,.76],ua:[-1,.62,.22]}},an=(T,teil,v)=>T.add(T.q[teil],T.app(T.R[teil],v)),aufBrust=(v,r)=>T=>T.scheibe(an(T,'brust',v),T.app(T.R.brust,[0,0,1]),r),
   gurt=(ab,vor)=>T=>{const c=T.add(T.q.becken,[0,-ab,vor]);T.beide(s=>T.seil(an(T,'becken',[.13*s,.06,.06]),T.add(c,[0,.12,0])));T.scheibe(c,[0,0,1],.13)},
   pfosten=(x,z,h=1.6)=>T=>{T.stab([x,0,z],[x,h,z],.025);T.quader([x,.02,z],[.18,.02,.18])},st=(id,o,a)=>({...P[id],zeig:null,b:undefined,m:undefined,c:undefined,d:undefined,...o,a});

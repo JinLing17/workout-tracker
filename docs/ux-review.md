@@ -80,7 +80,7 @@ Effort: small = under 20 lines, medium = a building block of its own, large = se
 - Principle: no. 6, 12.
 - Suggestion: start empty. "View sample data" as a small button in the empty state. "Remove sample data" only takes away `s…`, `m1`, `c1` and entries with `demo`, the logic already exists in the import (`ganz` in `impDo`). For really emptying it, a confirmation with a number: "Delete 42 workouts". Effort: small.
 
-![First start with sample data, next to it a record caused by a forgotten decimal separator](ux-review/beispieldaten-und-825.png)
+![First start with sample data, next to it a record caused by a forgotten decimal separator](ux-review/sample-data-and-825.png)
 
 **3. Unreadable data is overwritten with sample data, full storage goes unnoticed**
 - Where: loading (`JSON.parse` with an empty `catch`) and `save()`.
@@ -94,7 +94,7 @@ Effort: small = under 20 lines, medium = a building block of its own, large = se
 - Principle: no. 2.
 - Suggestion: `height:fit-content` instead of `height:auto`. Tried out: the menu is then 307 px high and sits at the thumb. Effort: one line.
 
-![Left today, right with fit-content](ux-review/dialog-hoehe.png)
+![Left today, right with fit-content](ux-review/dialog-height.png)
 
 **5. A forgotten decimal separator becomes a record**
 - Where: number pad.
@@ -124,7 +124,7 @@ Effort: small = under 20 lines, medium = a building block of its own, large = se
 - Principle: no. 6, 7.
 - Suggestion: in this case the main button is "Keep training", below it "Discard workout". With open sets additionally "Check off open sets and save". Effort: small.
 
-![Finishing with open sets, on the right without a completed set](ux-review/beenden.png)
+![Finishing with open sets, on the right without a completed set](ux-review/finish.png)
 
 **10. "Undo" disappears too early**
 - What: if the rest ends shortly after deleting, "Rest is over, keep going" replaces the message together with its button (reproduced, after 4.1 instead of 5 s). With two quick deletions only the last can be undone (reproduced). Five seconds are short in any case when you are just putting down a dumbbell.
@@ -160,7 +160,7 @@ Effort: small = under 20 lines, medium = a building block of its own, large = se
 
 **17. Small legibility issues.** At 200 % font size the clock and the rest display touch each other, "Workouts" sticks out of its tab (emulator). The rest time after completed sets only has 2.15:1 (measured). "RIR" is not explained anywhere in the workout, friends may not know the abbreviation. Suggestion: let tabs wrap, remove `opacity:.5`, show "RIR: How many more could you have done?" the first time. Effort: small.
 
-![Font size 130 % and 200 % in the emulator](ux-review/schriftgroesse.png)
+![Font size 130 % and 200 % in the emulator](ux-review/font-size.png)
 
 ## Not checked
 

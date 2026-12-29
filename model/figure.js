@@ -1,4 +1,4 @@
-/* 3D figure: body from figur-modell.js, movement via joints, drawing with WebGL2. No third-party code.
+/* 3D figure: body from figure-model.js, movement via joints, drawing with WebGL2. No third-party code.
    Axes: x = sideways (left +), y = up, z = forward. Lengths in meters, floor at y = 0. */
 (()=>{
 const K=window.KOERPER,POSEN=window.POSEN;if(!K)return;
@@ -15,10 +15,10 @@ const kurz=(a,b)=>{a=nrm(a);b=nrm(b);const v=cross(a,b),c=dot(a,b);if(c<-.9999)r
 const dirMix=(a,b,u)=>app(slerp(EINS,kurz(a,b),u),nrm(a));
 
 /* ---------- Skeleton ---------- */
-/* Distance from the wrist to the grip: between the fingers for the flat hand, where the fingers close for the fist, HOHL towards the palm and SEIT along the bar. modell/faust.py measures the values */
+/* Distance from the wrist to the grip: between the fingers for the flat hand, where the fingers close for the fist, HOHL towards the palm and SEIT along the bar. model/fist.py measures the values */
 const J=K.gelenke,HOHL=.0364,SEIT=-.0072,L={};for(const s of'LR'){L['oa'+s]=len(sub(J['ua'+s],J['oa'+s]));L['ua'+s]=len(sub(J['hand'+s],J['ua'+s]));L['os'+s]=len(sub(J['us'+s],J['os'+s]));L['us'+s]=len(sub(J['fuss'+s],J['us'+s]))}
 const zwei=(S,T,a,b,pol)=>{const v=sub(T,S),d=Math.min(len(v),(a+b)*.9985),x=nrm(v),c=(a*a+d*d-b*b)/(2*d),h=Math.sqrt(Math.max(0,a*a-c*c)),p=nrm(add(pol,x,-dot(pol,x)));return{m:add(add(S,x,c),p,h),e:add(S,x,d)}};
-/* Pose from posen.js: u = 0 is the start, u = 1 the end. L and R override values for one side */
+/* Pose from poses.js: u = 0 is the start, u = 1 the end. L and R override values for one side */
 /* Posture between A and B, t from 0 to 1. If a value is missing on one side, that of the other applies, for angles 0 */
 function misch(A,B,t){const W=['n','r','k','ro','w','hub','fp','hx','aus','zh'],o={};
  const z=(a,b,k)=>{if(W.includes(k)){a??=0;b??=0}return a==null?b:b==null?a:typeof a=='number'&&typeof b=='number'?a+(b-a)*t:Array.isArray(a)&&Array.isArray(b)?a.map((x,i)=>x+(b[i]-x)*t):a};
@@ -83,7 +83,7 @@ function koerper(){const P=[],I=[],C=[];const g={
  fertig(){const p=new Float32Array(P),i=new Uint32Array(I);return{P:p,I:i,NO:norm(p,i),C:new Float32Array(C)}}};return g}
 const STAHL=[.17,.18,.19,.5],GUMMI=[.10,.12,.135,.25],POLSTER=[.11,.12,.13,.2],RAHMEN=[.74,.75,.76,.25],HELL=[.93,.93,.94,.1];
 const scheibe=(x,r,d)=>{const s=Math.sign(x);return[[x-s*d,.0],[x-s*d,r*.93],[x-s*d*.6,r],[x+s*d*.6,r],[x+s*d,r*.93],[x+s*d,r*.72],[x+s*d*.55,r*.70],[x+s*d*.55,r*.30],[x+s*d*1.1,r*.27],[x+s*d*1.1,0]]};
-/* Tools for the equipment in posen.js */
+/* Tools for the equipment in poses.js */
 function geraete(P,st){const g=koerper(),fl=(a,b)=>{const d=sub(b,a);return basis(d,Math.abs(nrm(d)[1])>.9?[1,0,0]:[0,1,0])};
  const T={...st,un:P.hand=='un',add,sub,mul,nrm,cross,lerp,app,rx,K,J,STAHL,GUMMI,POLSTER,RAHMEN,HELL,mitte:mul(add(st.hz[0].p,st.hz[1].p),.5),
   profil(c,achse,prof,far,n=28){const b=basis(achse,Math.abs(nrm(achse)[1])>.9?[1,0,0]:[0,1,0]);g.dreh(v=>add(c,app(b,v)),prof,far,n)},

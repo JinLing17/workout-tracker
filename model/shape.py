@@ -1,8 +1,8 @@
 """Shape of the figure: how strong it is and where a skin layer covers the muscles"""
 import numpy as np
-from kraeftig import glocke, kraeftig
+from muscular import glocke, kraeftig
 
-STAERKE = .68  # how much of the increases in kraeftig.py
+STAERKE = .68  # how much of the increases in muscular.py
 
 
 def gestalt(P): return kraeftig(P, STAERKE)

@@ -2,6 +2,10 @@
 
 Deutsche Fassung von [CHANGELOG.md](CHANGELOG.md) für die App: dieselben Versionen, Zeile für Zeile.
 
+## 0.1.2
+
+- Keine sichtbaren Änderungen: Dateien und Ordner im Quellcode haben jetzt englische Namen
+
 ## 0.1.1
 
 - Die Lizenzen von Schrift, Figur und Bibliotheken stehen in den Einstellungen unter „Über die App“

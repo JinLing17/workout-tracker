@@ -1,7 +1,7 @@
-"""Creates modell/figur-modell.js. Call: python modell/bauen.py, then node modell/bilder.mjs
-One continuous skin, pulled over the muscles of the anatomy model (haut.py) and made stronger (kraeftig.py). Head, fists and bone weights come from the MakeHuman body (mensch.py).
+"""Creates model/figure-model.js. Call: python model/build.py, then node model/images.mjs
+One continuous skin, pulled over the muscles of the anatomy model (skin.py) and made stronger (muscular.py). Head, fists and bone weights come from the MakeHuman body (human.py).
 Fine details (fibers, furrows, muscle borders) are transferred from the dense mesh into images, plus a simplified mesh. The app only gets finished images of it"""
-import mensch
+import human as mensch
 import base64, hashlib, io, json, sys, tempfile, time
 from pathlib import Path
 import numba as nb
@@ -12,19 +12,19 @@ from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 sys.path.insert(0, str(Path(__file__).parent))
-import anatomie, haut
-from anatomie import M, MUSKELN, einh
-from netze import sichtbar, verringern
-from gestalt import gestalt, weichheit
-from kraeftig import glocke
-from lesen import KNOCHEN
-from faust import richtung
+import anatomy as anatomie, skin as haut
+from anatomy import M, MUSKELN, einh
+from meshes import sichtbar, verringern
+from shape import gestalt, weichheit
+from muscular import glocke
+from read_makehuman import KNOCHEN
+from fist import richtung
 
 RUNDEN = 60  # Thickness of the skin layer
 BILD, FEIN, DUNKEL = 2048, .42, .22  # Edge length of the images, how strongly fibers and furrows show through the skin
 KOPF = 1.06  # Size of the head relative to the source
 start = time.time(); sag = lambda *a: print(f'{time.time() - start:5.1f}s', *a, flush=True)
-D = np.load(Path(__file__).parent / 'z-anatomy' / 'figur.npz'); mp, mf, mi = haut.unterarm(haut.hals(D['mp'].astype(float))), D['mf'], D['mi']; spiegel = np.array([-1, 1, 1])
+D = np.load(Path(__file__).parent / 'z-anatomy' / 'figure.npz'); mp, mf, mi = haut.unterarm(haut.hals(D['mp'].astype(float))), D['mf'], D['mi']; spiegel = np.array([-1, 1, 1])
 ME = np.concatenate([mp, mp * spiegel]); MF = np.concatenate([mf, mf[:, ::-1] + len(mp)]); MI = np.concatenate([mi, mi]); w = haut.geschlossen(ME[MF].mean(1)) < .9; MF_, MI_ = MF[w], MI[w]
 tausch = np.array([KNOCHEN.index(k[:-1] + {'L': 'R', 'R': 'L'}[k[-1]]) if k[-1] in 'LR' else i for i, k in enumerate(KNOCHEN)])
 
@@ -49,7 +49,7 @@ def bauchmuskeln(code, Q):
 
 # ---------- Dense skin: shape, weights and drawing, cached ----------
 def dicht():
-    import mensch as h
+    import human as h
     kn, W = h.kn, h.W; na = haut.normalen(h.v, h.tri); teile = []; gel = {}; ton_ = np.full(len(h.v), .95)
     # Head: subdivide the coarser points twice so that hairline and eyebrows become sharp
     u, k = np.unique(h.tri[h.v[h.tri][:, :, 1].min(1) > .62], return_inverse=True); kp, kf, kn_, kw, ka = h.v[u], k.reshape(-1, 3), na[u], W[u], h.ist_auge[u].astype(float); ok = np.abs(kp[kf][:, :, 0]).max(1) < .13; kf = kf[ok]
@@ -133,7 +133,7 @@ def dicht():
     return grob, hoch, gel
 
 
-schluessel = hashlib.md5(b''.join((Path(__file__).parent / n).read_bytes() for n in ('haut.py', 'mensch.py', 'lesen.py', 'anatomie.py', 'netze.py', 'faust.py')) + (str(mensch.OFFEN) + Path(__file__).read_text('utf-8').split('# ---------- Verein')[0]).encode()).hexdigest()[:10]; ablage = Path(tempfile.gettempdir()) / f'figur-dicht-{schluessel}.npy'
+schluessel = hashlib.md5(b''.join((Path(__file__).parent / n).read_bytes() for n in ('skin.py', 'human.py', 'read_makehuman.py', 'anatomy.py', 'meshes.py', 'fist.py')) + (str(mensch.OFFEN) + Path(__file__).read_text('utf-8').split('# ---------- Verein')[0]).encode()).hexdigest()[:10]; ablage = Path(tempfile.gettempdir()) / f'figur-dicht-{schluessel}.npy'
 if ablage.exists(): grob, hoch, gel = np.load(ablage, allow_pickle=True)
 else: grob, hoch, gel = dicht(); o = np.empty(3, object); o[:] = [grob, hoch, gel]; np.save(ablage, o, allow_pickle=True)
 sag('dichte Haut fertig')
@@ -232,6 +232,6 @@ eck = np.concatenate([F.reshape(-1, 1), np.repeat(st, 3)[:, None]], 1); _, i, k 
 bi = np.argsort(-W[u], 1, kind='stable')[:, :4]; bw = np.take_along_axis(W[u], bi, 1); bw /= bw.sum(1, keepdims=True); skala = float(np.abs(P).max()); b64 = lambda a: base64.b64encode(a if isinstance(a, bytes) else a.tobytes()).decode()
 g = {k: (np.array(q) if k.startswith('quer') else gestalt(np.array([q], float))[0]) for k, q in gel.items()}; rumpf = P[(np.abs(P[:, 0]) < .12) & (P[:, 1] > .85) & (P[:, 1] < 1.40)]
 aus = dict(n=len(u), skala=skala, knochen=KNOCHEN, muskeln=MUSKELN, gelenke={k: [round(float(x), 4) for x in q] for k, q in g.items()}, ruecken=round(float(g['becken'][2] - rumpf[:, 2].min()), 3), pos=b64(np.round(P[u] / skala * 32767).astype('<i2')), nor=b64(np.round(N[u] * 127).astype(np.int8)), bi=b64(bi.astype(np.uint8)), bw=b64(np.round(bw * 255).astype(np.uint8)), uv=b64(np.round((UV.reshape(-1, 2)[i] + .5) / BILD * 65535).astype('<u2')), drei=b64(I.astype('<u2')), richtung=b64(b_n), flaeche=b64(b_f), muskel=b64(b_m))
-ziel_ = Path(__file__).parent / f"figur-modell{'-offen' if mensch.OFFEN else ''}.js"
-ziel_.write_text('/* Erzeugt von modell/bauen.py, nicht von Hand ändern. Kopf, Fäuste und Knochengewichte: MakeHuman (CC0). Körper: BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The open source atlas of anatomy - CC-BY-SA 4.0. Diese Datei steht unter CC-BY-SA 4.0. */\nwindow.KOERPER=' + json.dumps(aus, separators=(',', ':')) + ';\n', encoding='utf-8')
+ziel_ = Path(__file__).parent / f"figure-model{'-open' if mensch.OFFEN else ''}.js"
+ziel_.write_text('/* Created by model/build.py, do not edit by hand. Head, fists and bone weights: MakeHuman (CC0). Body: BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; Z-Anatomy - The open source atlas of anatomy - CC-BY-SA 4.0. This file is licensed under CC-BY-SA 4.0. */\nwindow.KOERPER=' + json.dumps(aus, separators=(',', ':')) + ';\n', encoding='utf-8')
 sag(ziel_.stat().st_size // 1024, 'KB, Bilder', [len(b) // 1024 for b in (b_n, b_f, b_m)], 'Punkte', len(u), 'Dreiecke', len(I), 'Rücken', aus['ruecken'], 'ohne Fläche:', [q for j, q in enumerate(MUSKELN) if not (code == j).any()])

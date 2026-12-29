@@ -1,5 +1,5 @@
-"""Selects the visible muscles of the left side from MuscularSystem100.fbx (Z-Anatomy, CC BY-SA 4.0): python auswahl.py <fbx> -> muskeln.npz
-Abbreviations as in anatomie.py, '-' = without a color of its own, '=' = tendon.
+"""Selects the visible muscles of the left side from MuscularSystem100.fbx (Z-Anatomy, CC BY-SA 4.0): python select_muscles.py <fbx> -> muscles.npz
+Abbreviations as in anatomy.py, '-' = without a color of its own, '=' = tendon.
 In the source the ascending and descending part of the trapezius are swapped (the "ascending" one is at the neck), so they are assigned by position here"""
 import sys
 from pathlib import Path
@@ -33,4 +33,4 @@ if __name__ == '__main__':
         if k is None or not name.endswith('.l') or 'bursa' in name.lower() or 'sheath' in name.lower() or 'brevis of foot' in name.lower() or name.startswith('Extensor digitorum brevis'): continue
         t = dreiecke(f); P.append(V / 100); F.append(t + o); I.append(np.full(len(t), len(K))); K.append(k); namen.append(name[:-2]); o += len(V)
     fehlt = [a for a in WAHL if not any(n.startswith(a) for n in namen)]; print(len(K), 'Muskeln', o, 'Punkte, nicht gefunden:', fehlt)
-    np.savez_compressed(Path(__file__).parent / 'muskeln.npz', P=np.concatenate(P).astype('f4'), F=np.concatenate(F).astype('i4'), I=np.concatenate(I).astype('u1'), kuerzel=np.array(K), namen=np.array(namen))
+    np.savez_compressed(Path(__file__).parent / 'muscles.npz', P=np.concatenate(P).astype('f4'), F=np.concatenate(F).astype('i4'), I=np.concatenate(I).astype('u1'), kuerzel=np.array(K), namen=np.array(namen))

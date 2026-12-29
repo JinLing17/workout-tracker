@@ -6,8 +6,8 @@ from scipy.sparse import coo_matrix, diags
 from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 from skimage import measure
-from anatomie import _baum, _strahl, einh
-from kraeftig import glocke
+from anatomy import _baum, _strahl, einh
+from muscular import glocke
 
 SCHRITT = .003; ECKE = np.array([-.42, -.03, -.21]); FORM = (280, 610, 135)
 

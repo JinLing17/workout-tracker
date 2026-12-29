@@ -14,7 +14,12 @@ self.addEventListener('install', e => e.waitUntil(caches.open(K).then(c => Promi
 self.addEventListener('activate', e => e.waitUntil((async () => {
   for (const n of await caches.keys()) if (n.startsWith('kern-') && n != K) await caches.delete(n);
   const c = await caches.open(B), gut = new Set(Object.keys(BILDER).map(p => new URL(schluessel(p), registration.scope).href));
-  for (const r of await c.keys()) if (!gut.has(r.url)) await c.delete(r);
+  for (const r of await c.keys()) if (!gut.has(r.url)) {
+    // Up to 0.1.1 the images were in bilder/. Keep unchanged ones under the new name instead of loading all of them again
+    const neu = r.url.replace(registration.scope + 'bilder/', registration.scope + 'images/');
+    if (gut.has(neu) && !await c.match(neu)) await c.put(neu, await c.match(r));
+    await c.delete(r);
+  }
   await clients.claim();
 })()));
 

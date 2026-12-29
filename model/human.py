@@ -4,10 +4,10 @@ import sys
 from pathlib import Path
 import numpy as np
 sys.path.insert(0, str(Path(__file__).parent))
-from lesen import KNOCHEN, laden, ziel
-import anatomie
-from faust import faust
-from anatomie import AT, MUSKELN, einh, rauschen
+from read_makehuman import KNOCHEN, laden, ziel
+import anatomy as anatomie
+from fist import faust
+from anatomy import AT, MUSKELN, einh, rauschen
 
 v, quads, kn, gew, vt, uvq, KOERPER = laden()
 n = len(v); quads = np.array(quads)
@@ -26,11 +26,11 @@ for b, l in gew.items():
     for i, w in l:
         if i < n: W[i, KNOCHEN.index(ziel(b))] += w
 
-# ---------- Hand: fist for gripping (faust.py), slightly bent fingers with HAND=offen for flat hands (push-up, stretching) ----------
+# ---------- Hand: fist for gripping (fist.py), slightly bent fingers with HAND=offen for flat hands (push-up, stretching) ----------
 OFFEN = os.environ.get('HAND') == 'offen'
 for s in 'LR':
     if not OFFEN:
-        v, stange = faust(v, kn, gew, s); print('Griff', s, stange.round(4)); continue  # this position is stored as GRIFF, HOHL and SEIT in figur.js
+        v, stange = faust(v, kn, gew, s); print('Griff', s, stange.round(4)); continue  # this position is stored as GRIFF, HOHL and SEIT in figure.js
     quer = kn[f'finger5-1.{s}'][0] - kn[f'finger2-1.{s}'][0]
     for f in range(1, 6):
         A, neu = [], np.zeros_like(v); summe = np.zeros(n); R, t = np.eye(3), np.zeros(3)
@@ -90,7 +90,7 @@ knie_ = (np.abs(v - np.sign(v[:, :1]) * [1, 0, 0] * G('lowerleg01')[0] * [1, 0, 
 
 
 ab = AT.schauen(ORT[:, :3], einh(ORT[:, 3:6]), ORT[:, 6] > .5)[1]; ab = np.clip(ab, np.median(ab) - .05, .035); tief = glatt(ab[:, None], 14)[:, 0]
-# ---------- Refining (Catmull-Clark). figur.js recalculates exactly the same order ----------
+# ---------- Refining (Catmull-Clark). figure.js recalculates exactly the same order ----------
 quads0 = quads.copy(); n0 = n; kanten = {}
 for f, q in enumerate(quads.tolist()):
     for a in range(4):
