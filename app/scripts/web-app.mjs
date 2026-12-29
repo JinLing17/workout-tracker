@@ -1,5 +1,5 @@
-// Macht aus app/web (von copy-web.mjs gefüllt) eine installierbare Web-App für iPhone und andere Browser:
-// Manifest, Symbole, Kopfzeilen und Service Worker für den Betrieb ohne Netz. Aufruf: npm run web
+// Turns app/web (filled by copy-web.mjs) into an installable web app for iPhone and other browsers:
+// manifest, icons, page head and a service worker for offline use. Usage: npm run web
 import { readFileSync, writeFileSync, readdirSync, copyFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
@@ -27,10 +27,10 @@ const kopf = `<title>Workout-Tracker</title>
 <link rel="apple-touch-icon" href="symbol-180.png">
 <link rel="icon" href="symbol-192.png">
 <script>
-/* light-dark() trägt alle Farben. Ohne sie wäre die App unlesbar */
+/* light-dark() carries all colors. Without it the app would be unreadable */
 if(!window.CSS||!CSS.supports('color','light-dark(red,red)'))addEventListener('load',function(){document.body.innerHTML='<p style="padding:24px;font:18px sans-serif">Dieser Browser ist zu alt. Auf dem iPhone braucht die App iOS 17.5 oder neuer.<br><br>This browser is too old. On iPhone the app needs iOS 17.5 or later.</p>'});
 else if('serviceWorker'in navigator)addEventListener('load',function(){
- /* Nachfragen, bis alle Bilder da sind: solange es vorangeht alle 2 s, sonst alle 10 s */
+ /* Keep asking until all images are there: every 2 s while it makes progress, otherwise every 10 s */
  var sw=navigator.serviceWorker,alt=-1,uhr;
  function frag(){clearTimeout(uhr);uhr=setTimeout(frag,10000);sw.ready.then(function(r){r.active.postMessage('bilder')})}
  sw.addEventListener('message',function(e){var d=e.data;if(!d||!d.von)return;window.OFFLINE=d;dispatchEvent(new Event('offlinestand'));
@@ -40,15 +40,15 @@ else if('serviceWorker'in navigator)addEventListener('load',function(){
  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){})});
 </script>`;
 const html = String(lies('index.html')), titel = /<title>[^<]*<\/title>/;
-if (!titel.test(html)) throw new Error('Titel im Prototyp nicht gefunden');
+if (!titel.test(html)) throw new Error('Title not found in the prototype');
 writeFileSync(join(web, 'index.html'), html.replace(titel, () => kopf).replace(/<meta name="claude:search"[^>]*>\n?/, ''));
 
-// Der Browser erlaubt nur eigene Skripte (über ihren Hash) und Verbindungen zur eigenen Adresse. Eingeschleuster Code könnte so weder laufen noch Daten abrufen oder senden
+// The browser only allows our own scripts (by hash) and connections to our own address. Injected code could neither run nor fetch or send data
 const seite = String(lies('index.html')).replaceAll('\r\n', '\n');
 const hashes = [...seite.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => `'sha256-${createHash('sha256').update(m[1]).digest('base64')}'`);
-if (hashes.length < 2) throw new Error('Skripte für die Sicherheitsregel nicht gefunden');
+if (hashes.length < 2) throw new Error('Scripts for the security policy not found');
 const regel = `default-src 'none'; script-src 'self' ${hashes.join(' ')}; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'`;
-if (!seite.includes('<meta charset="utf-8">')) throw new Error('Kopf der Seite nicht gefunden');
+if (!seite.includes('<meta charset="utf-8">')) throw new Error('Page head not found');
 writeFileSync(join(web, 'index.html'), seite.replace('<meta charset="utf-8">', m => `${m}\n<meta http-equiv="Content-Security-Policy" content="${regel}">`));
 
 const kern = ['index.html', 'en.js', 'koerper.js', 'hanken.woff2', 'manifest.webmanifest', ...symbole];
@@ -56,4 +56,4 @@ const bilder = Object.fromEntries(readdirSync(join(web, 'bilder'), { recursive: 
   .map(d => join(d.parentPath, d.name).slice(web.length + 1).replaceAll('\\', '/')).sort().map(p => [p, hash(lies(p))]));
 const sw = readFileSync(join(hier, 'sw.js'), 'utf8');
 writeFileSync(join(web, 'sw.js'), sw.replace('__STAND__', hash(sw, ...kern.map(lies))).replace('__KERN__', () => JSON.stringify(kern)).replace('__BILDER__', () => JSON.stringify(bilder)));
-console.log(`Web-App in app/web: ${kern.length} Kerndateien, ${Object.keys(bilder).length} Bilder`);
+console.log(`Web app in app/web: ${kern.length} core files, ${Object.keys(bilder).length} images`);

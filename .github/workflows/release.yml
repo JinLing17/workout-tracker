@@ -1,0 +1,79 @@
+# Publishes everything that reaches main: all tests first, then the web app on Cloudflare, then a release with APK and notes.
+# If something fails, nothing after it runs. Once fixed, the run can be restarted on GitHub
+name: Release
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: release
+
+jobs:
+  ready:
+    name: New version, credentials present
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node app/scripts/version.mjs new
+      - env:
+          CLOUDFLARE: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+          ANDROID: ${{ secrets.ANDROID_KEYSTORE != '' }}
+        run: |
+          [ "$CLOUDFLARE" = true ] || echo "::error::Secret CLOUDFLARE_API_TOKEN is missing"
+          [ "$ANDROID" = true ] || echo "::error::Secret ANDROID_KEYSTORE is missing"
+          [ "$CLOUDFLARE$ANDROID" = truetrue ]
+
+  checks:
+    name: Checks
+    needs: ready
+    uses: ./.github/workflows/checks.yml
+    secrets:
+      ANDROID_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
+
+  web:
+    name: Deploy web app
+    needs: checks
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      - run: npm run deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+
+  release:
+    name: Create release
+    needs: web
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v8
+        with:
+          name: apk
+          path: apk
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node app/scripts/version.mjs number)
+          node app/scripts/version.mjs notes > "$RUNNER_TEMP/notes.md"
+          gh release create "v$version" "apk/workout-tracker-$version.apk" --title "$version" --notes-file "$RUNNER_TEMP/notes.md" --target "$GITHUB_SHA"

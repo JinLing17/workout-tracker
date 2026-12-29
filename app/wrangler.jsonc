@@ -1,9 +1,9 @@
-// Cloudflare-Projekt der Web-App, nur Dateien ohne eigenes Programm. Der Name ist Teil der Adresse: ihn zu ändern trennt alle Nutzer von ihren Einträgen
+// Cloudflare project of the web app, static files only. The name is part of the address: changing it cuts all users off from their entries
 {
   "name": "workout-tracker",
   "compatibility_date": "2026-12-28",
   "workers_dev": true,
-  "preview_urls": false, // sonst bekommt jede Fassung eine eigene öffentliche Adresse
+  "preview_urls": false, // otherwise every version gets a public address of its own
   "send_metrics": false,
   "assets": { "directory": "./web" }
 }

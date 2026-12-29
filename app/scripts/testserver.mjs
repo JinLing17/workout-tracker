@@ -1,9 +1,10 @@
-// Zeigt den Prototyp lokal mit erfundenen Beispieldaten, solange der Speicher leer ist. Ohne Daten: /index.html?leer
-// Aufruf: node app/scripts/testserver.mjs [Port]
+// Serves the prototype locally with invented sample data as long as the storage is empty. Without data: /?leer
+// Usage: node app/scripts/testserver.mjs [port]
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { join, dirname, extname, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { withVersion } from './version.mjs';
 
 const hier = dirname(fileURLToPath(import.meta.url)), wurzel = join(hier, '..', '..', 'prototype'), port = +process.argv[2] || 8124;
 const ART = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml' };
@@ -13,6 +14,7 @@ createServer(async (q, a) => {
     const u = new URL(q.url, 'http://x'), datei = normalize(join(wurzel, u.pathname == '/' ? 'index.html' : decodeURIComponent(u.pathname)));
     if (!datei.startsWith(wurzel)) throw 0;
     let inhalt = await readFile(datei);
+    if (extname(datei) == '.html') inhalt = withVersion(String(inhalt));
     if (extname(datei) == '.html' && !u.searchParams.has('leer')) inhalt = String(inhalt).replace('<head>', () => '<head><script>' + daten + '</script>');
     a.writeHead(200, { 'Content-Type': ART[extname(datei)] || 'application/octet-stream', 'Cache-Control': 'no-store' }).end(inhalt);
   } catch { a.writeHead(404).end() }
