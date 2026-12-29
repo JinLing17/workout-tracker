@@ -15,6 +15,7 @@ mkdirSync(www, { recursive: true });
 copyFileSync(join(app, 'node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2'), join(www, 'hanken.woff2'));
 copyFileSync(join(app, '..', 'prototype', 'koerper.js'), join(www, 'koerper.js'));
 copyFileSync(join(app, '..', 'prototype', 'en.js'), join(www, 'en.js'));
+copyFileSync(join(app, '..', 'prototype', 'licenses.txt'), join(www, 'licenses.txt'));
 cpSync(join(app, '..', 'prototype', 'bilder'), join(www, 'bilder'), { recursive: true });
 writeFileSync(join(www, 'index.html'), withVersion(html).replace(online,
   '<style>@font-face{font-family:"Hanken Grotesk";src:url(hanken.woff2) format("woff2");font-weight:100 900}</style>'));
