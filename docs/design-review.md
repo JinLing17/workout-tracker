@@ -32,7 +32,7 @@ Die Bilder unten sind Aufnahmen der App mit Beispieldaten: links der Stand der P
 
 ## Umsetzung
 
-Was jetzt gilt, steht in den [Entscheidungen](entscheidungen.md#gestaltung). Nachgemessen im Browser bei 375 px Breite:
+Was jetzt gilt, steht in den [Entscheidungen](decisions.md#design). Nachgemessen im Browser bei 375 px Breite:
 
 | | vorher | jetzt |
 |---|---|---|

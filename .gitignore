@@ -1,3 +1,43 @@
+# Personal data: exports from Strong and from this app. Must never be committed
+strong*.csv
+workout-tracker-*.json
+workout-tracker-*.txt
+
+# Screenshots of other apps, as references. Not ours to publish
+docs/referenz/
+
+# Credentials and signing keys
+.env
+.env.*
+!.env.example
+.dev.vars*
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+keystore.properties
+key.properties
+
+# Built apps. Other build output is listed in app/.gitignore and app/android/.gitignore
+*.apk
+*.aab
+
+# Claude Code: settings for this machine only, and worktrees
 .claude/settings.local.json
+.claude/worktrees/
+
+# Python (modell/, app/scripts/)
 __pycache__/
-strong_workouts_*.csv
+*.py[cod]
+.venv/
+
+# Editors, operating system, logs
+.idea/
+.vscode/
+*.swp
+*~
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
