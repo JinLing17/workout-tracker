@@ -2,7 +2,7 @@
 
 An app for strength training, mobility and athletics: log sets, time your rests, see your progress and which muscles you trained. All data stays on your phone, there is no account and no server behind it. Available in English and German, in kg or lb.
 
-![Training page, running workout, summary with a record, how-to of an exercise](docs/images/overview.webp)
+<picture><img src="docs/images/overview.webp" alt="Training page, running workout, summary with a record, how-to of an exercise"></picture>
 
 [Features](#features) · [Examples](#examples) · [Install](#install) · [Develop](#develop) · [Build](#build) · [Contribute](#contribute) · [Credits and licenses](#credits-and-licenses)
 
@@ -26,31 +26,31 @@ The pictures show invented sample data.
 
 Type weight and reps, check off the set, and the rest starts by itself. "Previous" shows what you did last time; tap it to take the values over. After "Finish" the summary shows new records first.
 
-![Number pad with the rest bar, second set checked off, summary with a new record](docs/images/log-a-workout.webp)
+<picture><img src="docs/images/log-a-workout.webp" alt="Number pad with the rest bar, second set checked off, summary with a new record"></picture>
 
 ### See which muscles you trained
 
 The training page sums up the last 7 days and says what is due. Tapping it opens weeks, months or the whole time, on the figure and as a table with one row per muscle. The darker, the more work.
 
-![Last 7 days, muscle figure for a month, table over time](docs/images/muscle-load.webp)
+<picture><img src="docs/images/muscle-load.webp" alt="Last 7 days, muscle figure for a month, table over time"></picture>
 
 ### Follow your progress
 
 Volume, sets or duration per week, the estimated one-rep max and every past workout per exercise, and a calendar of your training days.
 
-![Volume per week, history of the bench press, calendar](docs/images/progress.webp)
+<picture><img src="docs/images/progress.webp" alt="Volume per week, history of the bench press, calendar"></picture>
 
 ### Look up an exercise
 
 Search or filter by muscle and equipment. Every exercise shows your records, the muscles it trains and how to do it.
 
-![Exercise list, records and muscles of the bench press, how-to with images](docs/images/exercises.webp)
+<picture><img src="docs/images/exercises.webp" alt="Exercise list, records and muscles of the bench press, how-to with images"></picture>
 
 ### Train by a plan or a template
 
 A plan says which workout is next, regardless of the weekday. A template is a single workout you start with one tap. Weights come from last time.
 
-![Ready-made plans, a three-day plan, templates on the training page](docs/images/plans.webp)
+<picture><img src="docs/images/plans.webp" alt="Ready-made plans, a three-day plan, templates on the training page"></picture>
 
 ### Bring your history from Strong
 
@@ -58,7 +58,7 @@ A plan says which workout is next, regardless of the weekday. A template is a si
 2. Here: settings (slider icon at the top right), "Choose Strong file"
 3. Answer the open questions, check the mapping, save. Nothing is dropped silently, and importing the same file again skips what is already there
 
-![Import button in the settings, open questions, recognized exercises](docs/images/import.webp)
+<picture><img src="docs/images/import.webp" alt="Import button in the settings, open questions, recognized exercises"></picture>
 
 ## Install
 
@@ -126,6 +126,8 @@ cd android
 
 This is for PowerShell, on macOS and Linux the last line is `./gradlew assembleDebug`. The APK is then at `app/android/app/build/outputs/apk/debug/app-debug.apk`. `adb install -r <file>` puts it on a connected phone.
 
+With an emulator running, `npm run android:test` in `app/` uses the APK like a person would: update, workout, rest timer, restart, large type. It uninstalls the app in the emulator first and never touches a connected phone.
+
 An APK you built yourself carries the key of your computer, so Android does not install it over the version from the release page: save an export, uninstall the old app, then restore the export.
 
 ### Web app
@@ -145,13 +147,13 @@ For your own version on Cloudflare, change the name in `app/wrangler.jsonc` and 
 
 ```mermaid
 flowchart LR
-  I[Issue] --> B[Branch] -->|pull request<br>all tests| R["release/0.2"]
+  I[Issue] --> B[Branch] -->|pull request<br>all tests| R["release/0.1.1"]
   R -->|pull request<br>all tests| M[main]
-  M --> T["All tests"] --> W["Web app online"] --> G["Release 0.2<br>APK, source, notes"]
+  M --> T["All tests"] --> W["Web app online"] --> G["Release 0.1.1<br>APK, source, notes"]
 ```
 
 1. Open an issue
-2. Create a branch for it and a pull request into the current release branch, for example `release/0.2`. Whatever users notice gets a line at the top of [CHANGELOG.md](CHANGELOG.md) and the German one in [CHANGELOG.de.md](CHANGELOG.de.md)
+2. Create a branch for it and a pull request into the current release branch, for example `release/0.1.1`. Whatever users notice gets a line at the top of [CHANGELOG.md](CHANGELOG.md) and the German one in [CHANGELOG.de.md](CHANGELOG.de.md)
 3. When the version is done: a pull request from the release branch into `main`
 
 Changes that only touch the README, `docs/` or the workflows skip the release branch: pull request straight into `main`, no new version.
@@ -164,5 +166,6 @@ Every pull request runs all tests. A merge from a release branch into `main` run
 - Everything made from them is under the same terms: `modell/z-anatomy/*.npz`, `modell/figur-modell*.js`, `prototype/koerper.js`, `prototype/bilder/` and the figures in `docs/images/`
 - Body of the figure: MakeHuman (CC0)
 - Font: Hanken Grotesk (SIL Open Font License 1.1)
+- All license texts of what the app contains: [prototype/licenses.txt](prototype/licenses.txt), also in the app under Settings > About
 
 No license has been chosen yet for the rest of the code.

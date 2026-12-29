@@ -2,7 +2,7 @@
 
 The top section is the version of the current code. The number is written only here: the app, the APK and the release page read it from this file. One line per change, worded the way people notice it in the app, with the German line at the same position in [CHANGELOG.de.md](CHANGELOG.de.md).
 
-## 0.2
+## 0.1.1
 
 - The licenses of the font, the figure and the libraries are in the settings under “About”
 

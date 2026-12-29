@@ -2,7 +2,7 @@
 
 Deutsche Fassung von [CHANGELOG.md](CHANGELOG.md) für die App: dieselben Versionen, Zeile für Zeile.
 
-## 0.2
+## 0.1.1
 
 - Die Lizenzen von Schrift, Figur und Bibliotheken stehen in den Einstellungen unter „Über die App“
 
