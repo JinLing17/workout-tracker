@@ -1,257 +1,257 @@
-# Design-Prüfung: Was die Oberfläche besser machen kann
+# Design review: what the interface can do better
 
-Stand der Prüfung: 29.12.2026, `prototype/index.html` auf `main` (0f7b6f0). **Alle 15 Vorschläge sind seit dem 29.12.2026 umgesetzt**, siehe [Umsetzung](#umsetzung). Befunde und Zahlen unten beschreiben den Stand davor, die Bilder zeigen vorher und jetzt. Bedienung, Datensicherheit und Barrierefreiheit waren Thema der [UX-Prüfung](ux-review.md), hier geht es um Gestaltung.
+State of the review: 2026-12-29, `prototype/index.html` on `main` (0f7b6f0). **All 15 suggestions have been implemented since 2026-12-29**, see [Implementation](#implementation). Findings and numbers below describe the state before, the pictures show before ("vorher") and now ("jetzt"). Usability, data safety and accessibility were the subject of the [UX review](ux-review.md), this one is about design.
 
-Grundlage: 13 Studien im Volltext gezielt gelesen, 11 weitere nur als Zusammenfassung, 18 ausgezeichnete Apps angesehen, 30 Ansichten der App hell und dunkel aufgenommen und vermessen.
+Basis: 13 studies read selectively in full text, 11 more only as an abstract, 18 award-winning apps looked at, 30 views of the app captured and measured in light and dark.
 
-## Kurzfazit
+## In short
 
-Das Handwerk stimmt: Alle sichtbaren Texte erfüllen den Mindestkontrast, die Figur ist eigenständig, die Satztabelle ist klar. Was fehlt, ist **Rangordnung**. Fast alles auf einer Seite ist gleich laut, und das Persönliche (deine Woche, dein Rekord) steht unter Verwaltung und Erklärtexten. Die ausgezeichneten Apps machen es umgekehrt: eine Hauptsache je Bildschirm, in Worten gedeutet, der Rest leiser.
+The craft is right: all visible texts meet the minimum contrast, the figure is distinctive, the set table is clear. What is missing is **hierarchy**. Almost everything on a page is equally loud, and the personal part (your week, your record) sits below administration and explanations. The award-winning apps do it the other way round: one main thing per screen, interpreted in words, the rest quieter.
 
-| Nr. | Vorschlag | Wirkung | Umfang | Berührt eine Entscheidung? |
+| No. | Suggestion | Effect | Size | Touches a decision? |
 |---|---|---|---|---|
-| 1 | Trainingsseite beginnt mit deiner Woche statt mit Vorlagen | groß | mittel | ja, Reihenfolge der Trainingsseite |
-| 2 | Zusammenfassung: erst der Erfolg, dann die Knöpfe | groß | klein | nein |
-| 3 | Rangordnung der Schrift, 7 statt 21 Größen | groß | mittel | nein |
-| 4 | Knöpfe zweiter Reihe sichtbar machen | mittel | klein | nein |
-| 5 | Dunkles Design: Flächen trennen | mittel | klein | nein |
-| 6 | Verlauf: Balken ab null, runde Achse, weniger Umschalter | mittel | mittel | nein |
-| 7 | Laufendes Workout: Pausenzeit 3-mal statt 7-mal | mittel | klein | ja, Pause wie bei Strong |
-| 8 | Leiste unten mit Symbol und Wort | mittel | klein | nein |
-| 9 | Übung: Bilder als Streifen, Rekorde nach oben | mittel | klein | nein, Reihenfolge bleibt |
-| 10 | Zu kleine Trefferflächen vergrößern | mittel | klein | nein |
-| 11 | Lücken bei den Muskeln zeigen statt aufzählen | mittel | mittel | nein |
-| 12 | Erklärtexte nur, solange etwas leer ist | klein | klein | nein |
-| 13 | Akzentfarbe nur für das, was reagiert | klein | klein | nein |
-| 14 | Ein Raster, drei Radien | klein | mittel | nein |
-| 15 | Dunkelrote Balken im dunklen Design | klein | klein | nein, die Farbe bleibt |
+| 1 | Training page starts with your week instead of templates | large | medium | yes, order of the training page |
+| 2 | Summary: first the success, then the buttons | large | small | no |
+| 3 | Type hierarchy, 7 instead of 21 sizes | large | medium | no |
+| 4 | Make secondary buttons visible | medium | small | no |
+| 5 | Dark design: separate the surfaces | medium | small | no |
+| 6 | History: bars from zero, round axis, fewer switches | medium | medium | no |
+| 7 | Running workout: rest time 3 times instead of 7 | medium | small | yes, rest as in Strong |
+| 8 | Bottom bar with icon and word | medium | small | no |
+| 9 | Exercise: images as a strip, records further up | medium | small | no, the order stays |
+| 10 | Enlarge touch targets that are too small | medium | small | no |
+| 11 | Show gaps in the muscles instead of listing them | medium | medium | no |
+| 12 | Explanations only while something is empty | small | small | no |
+| 13 | Accent color only for what responds | small | small | no |
+| 14 | One grid, three radii | small | medium | no |
+| 15 | Dark red bars in the dark design | small | small | no, the color stays |
 
-Umfang: klein = wenige Zeilen, meist CSS. Mittel = Aufbau einer Ansicht ändern.
+Size: small = a few lines, mostly CSS. Medium = changing the structure of a view.
 
-Die Bilder unten sind Aufnahmen der App mit Beispieldaten: links der Stand der Prüfung, rechts der umgesetzte.
+The pictures below are captures of the app with sample data: on the left the state of the review, on the right the implemented one.
 
-## Umsetzung
+## Implementation
 
-Was jetzt gilt, steht in den [Entscheidungen](decisions.md#design). Nachgemessen im Browser bei 375 px Breite:
+What applies now is in the [decisions](decisions.md#design). Measured again in the browser at a width of 375 px:
 
-| | vorher | jetzt |
+| | before | now |
 |---|---|---|
-| "Letzte 7 Tage" beginnt bei | 776 px | 84 px |
-| Länge der Trainingsseite | 5,4 Bildschirme | 2,4 |
-| Rekorde in der Übung beginnen bei | 638 px | 351 px |
-| Schriftgrößen | 21 | 8 |
-| "3:00" im laufenden Workout | 7-mal | 3-mal |
+| "Last 7 days" starts at | 776 px | 84 px |
+| Length of the training page | 5.4 screens | 2.4 |
+| Records in the exercise start at | 638 px | 351 px |
+| Font sizes | 21 | 8 |
+| "3:00" in the running workout | 7 times | 3 times |
 
-Anders als vorgeschlagen:
+Different from the suggestion:
 
-- **3:** Eine achte Größe (40 px), nur für den Rekord nach dem Workout.
-- **6:** Die grauen Balken sind dunkler als im Entwurf, der hatte auf Weiß nur 2,0 : 1. Jetzt 3,46 hell und 4,06 dunkel. Es bleiben drei Umschalter, der Zeitraum steht aber unter dem Diagramm und sieht anders aus als der Bereich.
-- **7:** Kurz darauf ersetzt: Die Restzeit steht jetzt in einer festen Leiste unten statt zwischen den Sätzen und neben der Uhr. Das Bild zeigt noch den Stand davor.
-- **9:** Im Streifen saß das vierte Bild höher, wenn seine Beschriftung zwei Zeilen brauchte. Jetzt stehen alle auf einer Höhe, gemessen bei allen Übungen mit Ablaufbildern, als Streifen und groß.
-- **10:** Getrennte Felder für links und rechts sind 44 × 48, mehr Breite hat die Tabelle nicht. Bei 320 px Breite sind sie 37 px breit.
-- **14:** Innerhalb kleiner Bauteile gibt es weiter Abstände wie 4, 6 und 12 px. Wie viele linke Kanten es im Verlauf jetzt sind, wurde nicht neu gezählt.
+- **3:** An eighth size (40 px), only for the record after the workout.
+- **6:** The gray bars are darker than in the draft, which only had 2.0 : 1 on white. Now 3.46 light and 4.06 dark. Three switches remain, but the period is now below the chart and looks different from the section.
+- **7:** Replaced shortly afterwards: the remaining rest is now in a fixed bar at the bottom instead of between the sets and next to the clock. The picture still shows the state before that.
+- **9:** In the strip the fourth image sat higher when its caption needed two lines. Now all are at the same height, measured for all exercises with step images, as a strip and large.
+- **10:** Separate fields for left and right are 44 × 48, the table has no more width. At a width of 320 px they are 37 px wide.
+- **14:** Within small components there are still distances such as 4, 6 and 12 px. How many left edges the history has now was not counted again.
 
-## Die Vorschläge
+## The suggestions
 
-### 1. Trainingsseite beginnt mit deiner Woche
+### 1. Training page starts with your week
 
-![Trainingsseite vorher und jetzt](design-review/training.jpg)
+![Training page before and now](design-review/training.jpg)
 
-**Befund.** Zuerst kommen Startknopf, Erklärung, vier Vorlagen, noch eine Erklärung und Pläne. "Letzte 7 Tage" beginnt bei 776 px, sichtbar sind 755 px: Ohne Scrollen steht auf der Startseite nichts über dich. Darunter folgen dieselben großen Karten wie im Verlauf, die Seite ist 5,4 Bildschirme lang.
+**Finding.** First come the start button, an explanation, four templates, another explanation and plans. "Last 7 days" starts at 776 px, 755 px are visible: without scrolling the start page says nothing about you. Below follow the same large cards as in the history, the page is 5.4 screens long.
 
-**Vorschlag.** Eine Hauptkarte mit einem deutenden Satz, sechs Balken je Muskelgruppe, größerer Figur und dem Startknopf. Danach Vorlagen und Pläne als kompakte Liste, "Zuletzt" als kurze Zeilen. Mit aktivem Plan steht dessen nächstes Workout in der Hauptkarte, die Woche darunter.
+**Suggestion.** One main card with an interpreting sentence, six bars per muscle group, a larger figure and the start button. Then templates and plans as a compact list, "Previous" as short rows. With an active plan its next workout is in the main card, the week below.
 
-**Warum.** Über 70 % der Blicke auf einen Fitness-Tracker dauern nur etwa 5 Sekunden [11]. Balken sind in rund einer Viertelsekunde vergleichbar [6]. Darstellungen mit einem hervorgehobenen Punkt wurden besser bewertet als nur aufgeräumte [7]. Gentler Streak deutet den Tag ebenfalls in einem Satz. "Zeit für" statt "Kommt zu kurz", weil Rückmeldungen über Hindernisse als wertender empfunden wurden als solche über Erfolge [13].
+**Why.** Over 70 % of the glances at a fitness tracker last only about 5 seconds [11]. Bars can be compared in about a quarter of a second [6]. Displays with one highlighted point were rated better than ones that were merely tidied up [7]. Gentler Streak also interprets the day in one sentence. "Time for" instead of "Falling short", because feedback about obstacles was felt to be more judgmental than feedback about successes [13].
 
-**Entscheidung nötig.** Festgelegt sind die letzten zehn Workouts unter dem Startknopf und höchstens vier Vorlagen direkt auf der Seite. Beides kann bleiben, nur Reihenfolge und Größe ändern sich.
+**Decision needed.** The last ten workouts below the start button and at most four templates directly on the page are settled. Both can stay, only order and size change.
 
-### 2. Zusammenfassung: erst der Erfolg
+### 2. Summary: first the success
 
-![Zusammenfassung vorher und jetzt](design-review/zusammenfassung.jpg)
+![Summary before and now](design-review/zusammenfassung.jpg)
 
-**Befund.** "Workout geschafft" ist eine kleine Titelzeile. Zwischen Zahlen und Rekord liegen vier Verwaltungsknöpfe, der Rekord beginnt erst bei 467 px.
+**Finding.** "Workout complete" is a small title line. Between numbers and record there are four administrative buttons, the record only starts at 467 px.
 
-**Vorschlag.** Der Rekord wird das größte Element (im Entwurf bei 179 px), dann Zahlen und Figur. Notiz und Vorlage folgen nach der Figur, Wiederholen und Bearbeiten wandern in ein Menü. Ohne Rekord übernimmt der Name mit den drei Zahlen die Hauptrolle. Aus dem Verlauf geöffnet dürfen die Knöpfe oben bleiben, dort will man eher etwas tun.
+**Suggestion.** The record becomes the largest element (at 179 px in the draft), then numbers and figure. Note and template follow after the figure, repeat and edit move into a menu. Without a record the name with the three numbers takes the lead. Opened from the history the buttons may stay at the top, there you rather want to do something.
 
-**Warum.** Duolingo, Any Distance und (Not Boring) Habits machen den Abschluss zum stärksten Moment. Strava zeigt ein Krafttraining als große Körperfigur mit vier Zahlen darunter. Das geht auch ruhig: Gold gibt es bei uns schon, und es steht nur für Rekorde.
+**Why.** Duolingo, Any Distance and (Not Boring) Habits make the finish the strongest moment. Strava shows a strength workout as a large body figure with four numbers below. It works calmly too: we already have gold, and it only stands for records.
 
-### 3. Rangordnung der Schrift
+### 3. Type hierarchy
 
-**Befund.**
-- Abschnitte ("Zuletzt", 19 px, 600) sind kleiner und leichter als die Kartentitel darunter (20 px, 700). Die Gliederung steht damit auf dem Kopf.
-- 21 verschiedene Schriftgrößen, davon viele kaum unterscheidbar: 12 / 12,4 / 12,5 / 13 und 19 / 20 / 21 / 22 / 23 / 24 / 25 / 26.
-- Kleine Schrift liegt unter der Lesegrenze. 12,5 px ergeben eine x-Höhe von rund 1,0 mm. Flüssiges Lesen braucht etwa 1,05 mm bei 30 cm und 1,4 mm bei 40 cm Abstand [8] (gerechnet mit 160 px je Zoll). Achsen im Diagramm sind mit rechnerisch 10,9 px noch kleiner.
+**Finding.**
+- Sections ("Previous", 19 px, 600) are smaller and lighter than the card titles below (20 px, 700). The structure is upside down.
+- 21 different font sizes, many of them hardly distinguishable: 12 / 12.4 / 12.5 / 13 and 19 / 20 / 21 / 22 / 23 / 24 / 25 / 26.
+- Small type is below the reading limit. 12.5 px give an x-height of about 1.0 mm. Fluent reading needs about 1.05 mm at 30 cm and 1.4 mm at 40 cm distance [8] (calculated with 160 px per inch). Axes in the chart are even smaller with a calculated 10.9 px.
 
-**Vorschlag.** Sieben feste Größen als Variablen:
+**Suggestion.** Seven fixed sizes as variables:
 
-| Größe | Wofür |
+| Size | For |
 |---|---|
-| 13 | Beschriftungen, Achsen |
-| 14 | Nebentext |
-| 16 | Text, Knöpfe, Felder |
-| 18, halbfett | Kartentitel, Übungsname |
-| 22, fett | Abschnitte, Kennzahlen |
-| 28, fett | Seitentitel, Hauptwert |
+| 13 | Labels, axes |
+| 14 | Secondary text |
+| 16 | Text, buttons, fields |
+| 18, semibold | Card title, exercise name |
+| 22, bold | Sections, key figures |
+| 28, bold | Page title, main value |
 | 60 | Timer |
 
-**Warum.** Einheitliche, sorgfältige Ausführung ist eine der vier Seiten, nach denen Menschen Gestaltung beurteilen [3]. Viele Textgruppen erhöhen die empfundene Komplexität, und hohe Komplexität senkt das Gefallen deutlich [2].
+**Why.** Consistent, careful execution is one of the four aspects by which people judge design [3]. Many groups of text increase perceived complexity, and high complexity clearly lowers appeal [2].
 
-### 4. Knöpfe zweiter Reihe sichtbar machen
+### 4. Make secondary buttons visible
 
-**Befund.** "Starten" und "Alle fertigen Vorlagen" heben sich im hellen Design mit 1,06 : 1 vom Hintergrund ab, also fast gar nicht.
+**Finding.** "Start" and "All ready-made templates" stand out from the background with 1.06 : 1 in the light design, so hardly at all.
 
-**Vorschlag.** `.sec` auf der Seite bekommt Kartenfarbe und eine dünne Linie. Kartenfarbe nutzt die App an drei Stellen schon ("Beenden", "Weitere anzeigen", "Muskeln im Verlauf"), es fehlt nur überall sonst.
+**Suggestion.** `.sec` on the page gets the card color and a thin line. The app already uses the card color in three places ("Finish", "Show more", "Muscles over time"), it is only missing everywhere else.
 
-**Warum.** Auf Seiten mit schwachen Bedienzeichen brauchten Nutzer 22 % mehr Zeit [NN/g](https://www.nngroup.com/articles/flat-ui-less-attention-cause-uncertainty).
+**Why.** On pages with weak signifiers users needed 22 % more time [NN/g](https://www.nngroup.com/articles/flat-ui-less-attention-cause-uncertainty).
 
-### 5. Dunkles Design: Flächen trennen
+### 5. Dark design: separate the surfaces
 
-![Trainingsseite dunkel vorher und jetzt](design-review/training-dunkel.jpg)
+![Training page dark before and now](design-review/training-dunkel.jpg)
 
-**Befund.** Karte und Hintergrund liegen bei 1,07 : 1, im hellen Design bei 1,17. Karten verschwimmen mit der Seite. Der gewählte Reiter ist dunkler als seine Leiste und wirkt eingedrückt statt gewählt.
+**Finding.** Card and background are at 1.07 : 1, in the light design at 1.17. Cards blur into the page. The selected tab is darker than its bar and looks pressed in instead of selected.
 
-**Vorschlag.** Drei deutliche Stufen:
+**Suggestion.** Three clear steps:
 
-| Variable | vorher | jetzt |
+| Variable | before | now |
 |---|---|---|
 | `--page` | `#090b0c` | `#0c0f10` |
 | `--card` | `#111415` | `#1a2022` |
 | `--soft` | `#1b2022` | `#283033` |
-| gewählter Reiter | `#111415` | `#465256` |
-| Karte zu Seite | 1,07 | 1,17 |
-| Reiter zu Leiste | 1,12, dunkler | 1,67, heller |
+| selected tab | `#111415` | `#465256` |
+| card to page | 1.07 | 1.17 |
+| tab to bar | 1.12, darker | 1.67, lighter |
 
-Alle Texte erfüllen weiter den Mindestkontrast (102 Aufnahmen der umgesetzten App geprüft, hell und dunkel).
+All texts still meet the minimum contrast (102 captures of the implemented app checked, light and dark).
 
-**Warum.** Gemeinsame Fläche ist eines der Prinzipien, nach denen wir Dinge als zusammengehörig sehen [4]. Das wirkt nur, wenn man die Fläche erkennt.
+**Why.** A common region is one of the principles by which we see things as belonging together [4]. That only works if the region can be recognized.
 
-### 6. Verlauf: Diagramm ehrlicher und ruhiger
+### 6. History: a more honest and calmer chart
 
-![Verlauf vorher und jetzt](design-review/verlauf.jpg)
+![History before and now](design-review/verlauf.jpg)
 
-**Befund.**
-- Die gefüllte Fläche beginnt nicht bei null. 5.373 kg stehen rund 7,7-mal so hoch wie 4.012 kg, tatsächlich sind sie das 1,3-Fache.
-- Achsenwerte sind krumm ("4.012,5"), und **die erste Ziffer ist links abgeschnitten**. Das ist ein echter Fehler.
-- Drei Umschalter liegen übereinander, zwei sehen gleich aus und bedeuten Verschiedenes (Bereich, Zeitraum).
-- "Ø 4.958 kg" lässt offen, wovon das der Durchschnitt ist.
+**Finding.**
+- The filled area does not start at zero. 5,373 kg are about 7.7 times as high as 4,012 kg, in fact they are 1.3 times as much.
+- Axis values are odd ("4.012,5"), and **the first digit is cut off on the left**. That is a real bug.
+- Three switches lie on top of each other, two look the same and mean different things (section, period).
+- "Ø 4.958 kg" leaves open what it is the average of.
 
-**Vorschlag.** Balken ab null mit runden Werten, der gewählte Balken in Akzentfarbe, der Rest grau. Messgröße als Überschrift, Zeitraum leise darunter, dazu "Durchschnitt je Workout". Körpergewicht bleibt eine Linie, aber ohne Fläche, denn dort wäre null als Grundlinie sinnlos.
+**Suggestion.** Bars from zero with round values, the selected bar in the accent color, the rest gray. The measure as a heading, the period quietly below, plus "Average per workout". Body weight stays a line, but without an area, because zero would make no sense as a baseline there.
 
-**Warum.** Position und Länge auf gemeinsamer Grundlinie werden am genauesten gelesen [5]. Ein betonter Balken macht die Aussage klarer [7].
+**Why.** Position and length on a common baseline are read most accurately [5]. An emphasized bar makes the message clearer [7].
 
-### 7. Laufendes Workout: Pausenzeit nicht siebenmal
+### 7. Running workout: rest time not seven times
 
-![Laufendes Workout vorher und jetzt](design-review/live-dunkel.jpg)
+![Running workout before and now](design-review/live-dunkel.jpg)
 
-**Befund.** Mit laufender Pause steht "3:00" siebenmal auf dem Bildschirm: oben, je Übung, zwischen den Sätzen und im Balken. Dazu 46 Bedienelemente und 52 Texte. Es ist die vollste Ansicht, und man benutzt sie erschöpft und nebenbei.
+**Finding.** With a rest running, "3:00" is on the screen seven times: at the top, per exercise, between the sets and in the bar. Plus 46 controls and 52 texts. It is the fullest view, and people use it exhausted and on the side.
 
-**Vorschlag.** Die Linien bleiben, verlieren aber die Zahl, denn die steht schon am Übungsnamen. Die Restzeit oben erscheint nur, wenn der Balken aus dem Bild gescrollt ist. Übrig bleiben drei Stellen, und die nächste Übung rückt nach oben.
+**Suggestion.** The lines stay but lose the number, because it is already next to the exercise name. The remaining time at the top only appears when the bar has been scrolled out of view. Three places remain, and the next exercise moves up.
 
-**Warum.** Hohe Komplexität drückt den Eindruck am stärksten [1] [2].
+**Why.** High complexity lowers the impression most [1] [2].
 
-**Entscheidung nötig.** Die Linie mit Zeit ist bewusst von Strong übernommen. Eine Ausnahme wäre sinnvoll: Hat ein Satz eine andere Pause als eingestellt, sollte die Zahl stehen bleiben.
+**Decision needed.** The line with the time was deliberately modeled on Strong. One exception would make sense: if a set has a rest different from the one set, the number should stay.
 
-### 8. Leiste unten mit Symbol und Wort
+### 8. Bottom bar with icon and word
 
-**Befund.** Die Leiste besteht nur aus Text. Von den Preisträgern mit Leiste haben sechs Symbol und Wort: Gentler Streak, Headspace, Strava, SmartGym, Crouton, Tide Guide.
+**Finding.** The bar consists of text only. Of the award winners with a bar, six have icon and word: Gentler Streak, Headspace, Strava, SmartGym, Crouton, Tide Guide.
 
-**Vorschlag.** Hantel, Balken, Liste über den Wörtern, 62 statt 56 px hoch. Zu sehen auf allen Bildern.
+**Suggestion.** Dumbbell, bars, list above the words, 62 instead of 56 px high. Visible in all pictures.
 
-**Warum.** Symbol mit Beschriftung wurde als am einfachsten bewertet, Symbol allein anfangs am schlechtesten (Wiedenbeck 1999, nur Zusammenfassung gelesen). Vertrautes gefällt außerdem schneller [1].
+**Why.** An icon with a label was rated easiest, an icon alone worst at first (Wiedenbeck 1999, only the abstract read). Familiar things also appeal faster [1].
 
-### 9. Übung: Rekorde nach oben
+### 9. Exercise: records further up
 
-![Übung vorher und jetzt](design-review/uebung.jpg)
+![Exercise before and now](design-review/uebung.jpg)
 
-**Befund.** Unter "Übersicht" und "Ausführung" stehen dieselben vier großen Bilder. Rekorde beginnen bei 638 px.
+**Finding.** "Overview" and "How to" show the same four large images. Records start at 638 px.
 
-**Vorschlag.** In der Übersicht ein schmaler Streifen, Antippen öffnet die Großansicht wie bisher. Rekorde rücken auf 365 px. Groß bleiben die Bilder unter "Ausführung". Reiter und Reihenfolge bleiben wie beschlossen.
+**Suggestion.** A narrow strip in the overview, tapping opens the large view as before. Records move up to 365 px. The images stay large under "How to". Tabs and order stay as decided.
 
-**Haken.** Beim ersten Kontakt mit einer Übung sind große Bilder nützlicher. Gute Regel: groß, solange es keine eigenen Werte gibt, danach als Streifen.
+**Catch.** On first contact with an exercise large images are more useful. A good rule: large as long as there are no values of your own, then as a strip.
 
-### 10. Trefferflächen
+### 10. Touch targets
 
-**Befund.** Unter 44 px liegen: ⋮ (40 × 44), "Info" (35 × 44), laufende Pause (335 × 36), Komma-Taste (42 × 52), Muskel-Knöpfe (38 hoch), Felder links/rechts (43 × 42).
+**Finding.** Below 44 px are: ⋮ (40 × 44), "Info" (35 × 44), running rest (335 × 36), decimal key (42 × 52), muscle buttons (38 high), left/right fields (43 × 42).
 
-**Vorschlag.** Mindestens 48 × 48 für alles, was man im Workout trifft, sonst 44. Bei ⋮ und "Info" genügt unsichtbarer Rand. Für die Pause reicht `min-height`.
+**Suggestion.** At least 48 × 48 for everything you hit during the workout, otherwise 44. For ⋮ and "Info" an invisible margin is enough. For the rest `min-height` will do.
 
-**Warum.** Für den Daumen werden 9,2 bis 9,6 mm empfohlen [10], das sind rechnerisch etwa 58 bis 60 px. Im Gehen stieg die Fehlerquote um 23 %, größere Ziele glichen das fast aus, größerer Text nicht [9]. 48 px sind also ein Kompromiss, kein Ideal.
+**Why.** 9.2 to 9.6 mm are recommended for the thumb [10], which is about 58 to 60 px by calculation. While walking the error rate rose by 23 %, larger targets almost made up for it, larger text did not [9]. So 48 px are a compromise, not an ideal.
 
-### 11. Muskeln: Lücken zeigen
+### 11. Muscles: show gaps
 
-**Befund.** "Kommt zu kurz: Obere Brust, … und 9 weitere" ist eine Liste, die man lesen muss. In der Monatsansicht nach Volumen ist fast die ganze Figur gleich orange. "Nichts" und "ganz wenig" unterscheiden sich kaum (Farbabstand 8, die übrigen Stufen 32 bis 41).
+**Finding.** "Falling short: Upper chest, … and 9 more" is a list you have to read. In the monthly view by volume almost the whole figure is the same orange. "Nothing" and "very little" hardly differ (color difference 8, the other steps 32 to 41).
 
-**Vorschlag.** Balken je Gruppe wie in Vorschlag 1 mit einer Marke bei 5 Sätzen. Fehlende Muskeln auf der großen Figur mit Umriss statt Farbe zeigen. Die Farbskala selbst bleibt: Sie ist geordnet und auch bei Farbsehschwäche unterscheidbar (gerechnet), und die leichte Tönung für wenig Arbeit ist so beschlossen.
+**Suggestion.** Bars per group as in suggestion 1 with a mark at 5 sets. Show missing muscles on the large figure with an outline instead of color. The color scale itself stays: it is ordered and distinguishable even with color vision deficiency (calculated), and the slight tint for little work was decided that way.
 
-### 12 bis 15. Feinschliff
+### 12 to 15. Finishing touches
 
-- **12 Erklärtexte.** Die Absätze unter "Vorlagen" und "Pläne" stehen dauerhaft da, auch nach 50 Workouts. Nur zeigen, solange es nichts Eigenes gibt.
-- **13 Akzentfarbe.** Türkis heißt "antippbar" oder "gewählt", färbt aber auch "3×" in den Karten, "A" bei Aufwärmsätzen und Schrittnummern. Diese grau setzen.
-- **14 Raster und Radien.** Im Verlauf beginnen Elemente an elf verschiedenen linken Kanten, neun Radien sind im Einsatz. Ziel: 8 / 16 / 24 px und Radien 8 / 12 / 16, dazu rund. Außerdem stößt "3 Monate" im Umschalter der Muskeln an "Monat", kürzer wäre "Quartal".
-- **15 Dunkelrote Balken.** Im dunklen Design haben sie 1,72 : 1 zu ihrer Schiene. Das Rot erreicht selbst auf Schwarz nur 2,77. Es hilft also nur eine helle Schiene (`#c9d1d3`: 4,89). Orange verliert dort (1,91), deshalb gering eingestuft: Der Wert steht ohnehin daneben.
+- **12 Explanations.** The paragraphs below "Templates" and "Plans" are always there, even after 50 workouts. Only show them while there is nothing of your own.
+- **13 Accent color.** Turquoise means "tappable" or "selected", but also colors "3×" in the cards, "A" for warm-up sets and step numbers. Make these gray.
+- **14 Grid and radii.** In the history elements start at eleven different left edges, nine radii are in use. Goal: 8 / 16 / 24 px and radii 8 / 12 / 16, plus round. In addition "3 Monate" touches "Monat" in the muscle switch, "Quartal" would be shorter.
+- **15 Dark red bars.** In the dark design they have 1.72 : 1 to their track. The red only reaches 2.77 even on black. So only a light track helps (`#c9d1d3`: 4.89). Orange loses there (1.91), hence rated low: the value is next to it anyway.
 
-## Was so bleiben sollte
+## What should stay as it is
 
-- Textkontrast: keine Verstöße in 60 Aufnahmen. Der Prüfer hat drei absichtlich eingebaute Fehler gefunden.
-- Die Figur und die einheitlichen Übungsbilder. Kein anderer Teil ist so eigenständig.
-- Satztabelle, großer Ziffernblock, Ziffern gleicher Breite, Dialoge von unten.
-- Gold nur für Rekorde, eine Akzentfarbe, ruhiger Ton.
+- Text contrast: no violations in 60 captures. The checker found three deliberately built-in errors.
+- The figure and the consistent exercise images. No other part is as distinctive.
+- Set table, large number pad, digits of equal width, dialogs from below.
+- Gold only for records, one accent color, a calm tone.
 
-## Was die Studien sagen
+## What the studies say
 
-Im Volltext gezielt gelesen, also die Abschnitte zu Methode und Ergebnis, nicht von vorn bis hinten:
+Read selectively in full text, meaning the sections on method and result, not from beginning to end:
 
-| Nr. | Studie | Ergebnis | Vorschlag |
+| No. | Study | Result | Suggestion |
 |---|---|---|---|
-| 1 | [Tuch u. a. 2012][p1] | Komplexität und Vertrautheit prägen das Urteil schon nach 50 ms. Schlicht und vertraut gewinnt | 7, 8 |
-| 2 | [Reinecke u. a. 2013][p2] | 548 Personen, 450 Seiten: Farbigkeit, Komplexität und Person erklären 48 % des Gefallens nach 500 ms | 3, 7 |
-| 3 | [Moshagen & Thielsch 2010][p3] | Vier Seiten von Ästhetik: Einfachheit, Vielfalt, Farbigkeit, Handwerk | 3, 14 |
-| 4 | [Wagemans u. a. 2012][p4] | Nähe und gemeinsame Fläche gruppieren, Nähe nimmt mit dem Abstand stark ab | 5, 14 |
-| 5 | [Heer & Bostock 2010][p5] | Position und Länge werden genauer gelesen als Winkel und Fläche | 6 |
-| 6 | [Blascheck u. a. 2018][p6] | Auf einen Blick: Balken und Ring unter 0,3 s, runde Balken über 1,5 s | 1, 11 |
-| 7 | [Ajani u. a. 2021][p7] | Aufräumen hilft, Betonen hilft mehr (24 Personen) | 1, 6 |
-| 8 | [Legge & Bigelow 2011][p8] | Unter etwa 0,2° x-Höhe wird Lesen langsamer | 3 |
-| 9 | [Schildbach & Rukzio 2010][p9] | Im Gehen 31 % langsamer, 23 % mehr Fehler. Größere Ziele helfen (16 Personen) | 10 |
-| 10 | [Parhi u. a. 2006][p10] | Daumenziele 9,2 bis 9,6 mm, für rechte Daumen sind die linken Ecken oben und unten am unbequemsten | 10 |
-| 11 | [Gouveia u. a. 2015][p11] | Über 70 % der Nutzung sind Blicke von etwa 5 s | 1 |
-| 12 | [Epstein u. a. 2015][p12] | Pausen beim Aufzeichnen sind normal, Wiedereinstieg gehört zum Entwurf | 1 |
-| 13 | [Epstein u. a. 2016][p13] | 141 Personen, die aufgehört hatten: Der Blick auf Erfolge kam besser an als der auf Hindernisse, bei wenig Daten lieber Zusammengefasstes | 1 |
+| 1 | [Tuch et al. 2012][p1] | Complexity and familiarity shape the judgment after only 50 ms. Simple and familiar wins | 7, 8 |
+| 2 | [Reinecke et al. 2013][p2] | 548 people, 450 pages: colorfulness, complexity and person explain 48 % of the appeal after 500 ms | 3, 7 |
+| 3 | [Moshagen & Thielsch 2010][p3] | Four aspects of aesthetics: simplicity, diversity, colorfulness, craftsmanship | 3, 14 |
+| 4 | [Wagemans et al. 2012][p4] | Proximity and common region group things, proximity falls off strongly with distance | 5, 14 |
+| 5 | [Heer & Bostock 2010][p5] | Position and length are read more accurately than angle and area | 6 |
+| 6 | [Blascheck et al. 2018][p6] | At a glance: bar and ring under 0.3 s, round bars over 1.5 s | 1, 11 |
+| 7 | [Ajani et al. 2021][p7] | Tidying up helps, emphasizing helps more (24 people) | 1, 6 |
+| 8 | [Legge & Bigelow 2011][p8] | Below an x-height of about 0.2° reading gets slower | 3 |
+| 9 | [Schildbach & Rukzio 2010][p9] | While walking 31 % slower, 23 % more errors. Larger targets help (16 people) | 10 |
+| 10 | [Parhi et al. 2006][p10] | Thumb targets 9.2 to 9.6 mm, for right thumbs the left corners at the top and bottom are the least comfortable | 10 |
+| 11 | [Gouveia et al. 2015][p11] | Over 70 % of the use are glances of about 5 s | 1 |
+| 12 | [Epstein et al. 2015][p12] | Breaks in tracking are normal, returning is part of the design | 1 |
+| 13 | [Epstein et al. 2016][p13] | 141 people who had stopped: looking at successes was received better than looking at obstacles, with little data rather summaries | 1 |
 
-Nur Zusammenfassung oder Sekundärquelle gesehen, deshalb nirgends allein tragend: Tractinsky u. a. 2000, Lavie & Tractinsky 2004, Rosenholtz u. a. 2007, Miniukovich & De Angeli 2015, Strobelt u. a. 2016, Wiedenbeck 1999, Healey & Enns 2012, Crameri u. a. 2020, Piepenbrock u. a. 2014, Gouveia u. a. 2016. Zu Dobres u. a. 2016 waren keine Ergebnisse zugänglich.
+Only the abstract or a secondary source seen, therefore never the sole support: Tractinsky et al. 2000, Lavie & Tractinsky 2004, Rosenholtz et al. 2007, Miniukovich & De Angeli 2015, Strobelt et al. 2016, Wiedenbeck 1999, Healey & Enns 2012, Crameri et al. 2020, Piepenbrock et al. 2014, Gouveia et al. 2016. No results were accessible for Dobres et al. 2016.
 
-## Was die Preisträger machen
+## What the award winners do
 
-Beurteilt nach bis zu sechs heutigen Store-Bildern je App, nicht nach eigener Benutzung. Store-Bilder sind Werbung und können neuer sein als die ausgezeichnete Fassung.
+Judged by up to six current store pictures per app, not by using them. Store pictures are advertising and can be newer than the version that won.
 
-| App | Preis | Was sich übertragen lässt |
+| App | Award | What can be carried over |
 |---|---|---|
-| [Gentler Streak][a1] | Apple Design Award 2024 | Ein Satz deutet den Stand, eine Hauptgrafik |
-| [Tide Guide][a2] | Apple Design Award 2026 | Die Gezeitenkurve ist der Bildschirm |
-| [Moonlitt][a3] | Apple Design Award 2026 | Der Gegenstand selbst ist die Hauptsache |
-| [Watch Duty][a4] | Apple Design Award 2025 | Karte zuerst, Details in Ebenen |
-| [CapWords][a5] | Apple Design Award 2025 | Ein Objekt je Bildschirm |
-| [Crouton][a6] | Apple Design Award 2024 | Farbe mit fester Bedeutung (Zeit) |
-| [Bears Gratitude][a7] | Apple Design Award 2024 | Eigene Zeichnungen als Charakter |
-| [Flighty][a8] | Apple Design Award 2023 | Grün pünktlich, rot verspätet, sonst neutral |
-| [Any Distance][a9] | Apple Design Award 2023 | Große Zahlen, Medaillen als Abschluss |
-| [Headspace][a10] | Apple Design Award 2023 | Leiste mit Symbol und Wort |
-| [Duolingo][a11] | Apple Design Award 2023 | Ein großer Erfolgsmoment |
-| [Slopes][a12] | Apple Design Award 2022 | Kennzahl groß, Einheit klein, Name darunter |
-| [(Not Boring) Habits][a13] | Apple Design Award 2022 | Fortschritt als Weg zum Gipfel |
-| [Halide][a14] | Apple Design Award 2022 | Bild zuerst, Bedienung am Rand |
-| [CARROT Weather][a15] | Apple Design Award 2021 | Eine große Zahl, darunter ein Satz |
-| [SmartGym][a16] | App Store Award 2023 | Direkter Vergleich: Training mit Symbolleiste |
-| [Strava][a17] | App Store Award 2025 | Krafttraining: große Körperfigur, darunter vier Zahlen |
-| [Tiimo][a18] | App Store Award 2025 | Laufende Aufgabe: ein Ring, ein Bild, eine Zahl |
+| [Gentler Streak][a1] | Apple Design Award 2024 | One sentence interprets the state, one main graphic |
+| [Tide Guide][a2] | Apple Design Award 2026 | The tide curve is the screen |
+| [Moonlitt][a3] | Apple Design Award 2026 | The object itself is the main thing |
+| [Watch Duty][a4] | Apple Design Award 2025 | Map first, details in layers |
+| [CapWords][a5] | Apple Design Award 2025 | One object per screen |
+| [Crouton][a6] | Apple Design Award 2024 | Color with a fixed meaning (time) |
+| [Bears Gratitude][a7] | Apple Design Award 2024 | Own drawings as character |
+| [Flighty][a8] | Apple Design Award 2023 | Green on time, red late, otherwise neutral |
+| [Any Distance][a9] | Apple Design Award 2023 | Large numbers, medals as a finish |
+| [Headspace][a10] | Apple Design Award 2023 | Bar with icon and word |
+| [Duolingo][a11] | Apple Design Award 2023 | One big moment of success |
+| [Slopes][a12] | Apple Design Award 2022 | Key figure large, unit small, name below |
+| [(Not Boring) Habits][a13] | Apple Design Award 2022 | Progress as a path to the summit |
+| [Halide][a14] | Apple Design Award 2022 | Picture first, controls at the edge |
+| [CARROT Weather][a15] | Apple Design Award 2021 | One large number, a sentence below |
+| [SmartGym][a16] | App Store Award 2023 | Direct comparison: training with an icon bar |
+| [Strava][a17] | App Store Award 2025 | Strength training: large body figure, four numbers below |
+| [Tiimo][a18] | App Store Award 2025 | Running task: one ring, one picture, one number |
 
-Design Awards auf Apples Seiten nachgesehen ([2021][w21], [2022][w22], [2023][w23], [2024][w24], [2025][w25], [2026][w26]). Die drei App Store Awards nur über Suchtreffer auf Apples Newsroom bestätigt.
+Design Awards looked up on Apple's pages ([2021][w21], [2022][w22], [2023][w23], [2024][w24], [2025][w25], [2026][w26]). The three App Store Awards are confirmed only through search hits on Apple's newsroom.
 
-## Grenzen
+## Limits
 
-- Aufnahmen aus Edge bei 375 × 812 mit Beispieldaten. **Nicht auf einem echten Handy geprüft**, auch nicht in der Sonne oder im Studio.
-- Mit Nutzern getestet ist nichts davon. Ob es besser gefällt, ist eine begründete Vermutung.
-- Die Studien 1, 2 und 3 untersuchten Webseiten, 7 und 5 allgemeine Diagramme. Die Übertragung auf eine Trainings-App ist mein Schluss.
-- Millimeter sind mit 160 px je Zoll gerechnet, nicht am Gerät gemessen.
+- Captures from Edge at 375 × 812 with sample data. **Not checked on a real phone**, nor in the sun or in the gym.
+- None of it was tested with users. That it appeals more is a reasoned assumption.
+- Studies 1, 2 and 3 examined websites, 7 and 5 general charts. Applying them to a training app is my conclusion.
+- Millimeters are calculated with 160 px per inch, not measured on the device.
 
 [p1]: https://research.google.com/pubs/archive/38315.pdf
 [p2]: https://kgajos.seas.harvard.edu/papers/reinecke13aesthetics.pdf

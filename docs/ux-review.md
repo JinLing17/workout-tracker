@@ -1,185 +1,185 @@
-# UX-Prüfung: Blick von außen
+# UX review: a look from outside
 
-**Alle 17 Befunde sind entschieden und umgesetzt**, siehe [decisions.md](decisions.md). Der Text unten beschreibt den Stand davor.
+**All 17 findings have been decided and implemented**, see [decisions.md](decisions.md). The text below describes the state before that.
 
-Stand: 28.12.2026. Geprüft wurde `prototype/index.html` auf dem Stand von `ablaufbilder` (e888fba) im Browser bei 375 × 812 mit Berührung, hell und dunkel. Einzelne Punkte liefen im Emulator (Android 16) mit `app/workout-tracker-test.apk`. **Diese APK ist neuer als `ablaufbilder`:** Sie enthält schon einen Zwischenstand der Einstellungen. Befunde aus dem Emulator sind deshalb eigens markiert.
+As of 2026-12-28. Reviewed was `prototype/index.html` as of `ablaufbilder` (e888fba) in the browser at 375 × 812 with touch, light and dark. Single points ran in the emulator (Android 16) with `app/workout-tracker-test.apk`. **That APK is newer than `ablaufbilder`:** it already contains an intermediate state of the settings. Findings from the emulator are therefore marked separately.
 
-Belege: **nachgestellt** = in der laufenden App ausgelöst, **gemessen** = mit Zahl, **Code** = nur gelesen, **vermutet** = nicht geprüft.
+Evidence: **reproduced** = triggered in the running app, **measured** = with a number, **code** = only read, **assumed** = not checked.
 
-## Kurzfazit
+## In short
 
-Der Kern ist stark: Ein Satz braucht oft nur ein Tippen, fast jedes Löschen lässt sich zurücknehmen, und ein laufendes Workout übersteht einen Neustart. Die Schwächen liegen am Rand des Trainings: **Daten sind schlecht abgesichert** (kein Weg zurück aus dem Export, "Leer anfangen" löscht auch Echtes), **Tippfehler werden zu Rekorden**, und die **Suche kennt weder englische Namen noch "ue"**. Das meiste davon ist klein zu beheben.
+The core is strong: a set often takes a single tap, almost every deletion can be undone, and a running workout survives a restart. The weaknesses are at the edges of the training: **data is poorly protected** (no way back from the export, "Start empty" also deletes real entries), **typos become records**, and the **search knows neither English names nor "ue"**. Most of it is a small fix.
 
-## Prüfliste
+## Checklist
 
-Ergebnis: ✔ erfüllt, ~ teilweise, ✘ nicht erfüllt, – nicht geprüft. Die Zahl verweist auf den Befund.
+Result: ✔ met, ~ partly, ✘ not met, – not checked. The number refers to the finding.
 
-| Nr. | Kriterium | Quelle | Ergebnis |
+| No. | Criterion | Source | Result |
 |---|---|---|---|
-| **Aufbau und Navigation** | | | |
-| 1 | Zurück schließt immer nur die oberste Ebene, ohne Eingaben zu verlieren | [Android-Qualität][q] | ~ (15) |
-| 2 | Häufige Aktionen liegen unten, im Bereich des Daumens. 49 % hielten das Handy mit einer Hand | [Hoober][hoober] | ~ (4) |
-| **Gesten** | | | |
-| 3 | Jede Zieh- oder Wischgeste hat eine Alternative durch Tippen | [WCAG 2.5.7][drag] | ✔ |
-| 4 | Wischen löscht nur mit gut sichtbarem Rückgängig | [NN/g Wischen][swipe] | ✔ |
-| 5 | Wischflächen kollidieren nicht mit der Zurück-Geste | [Edge-to-Edge][e2e] | ✔ Code |
-| **Fehler und Rückgängig** | | | |
-| 6 | Unumkehrbares wird bestätigt oder ist rückgängig machbar | [NN/g Bestätigung][confirm] | ~ (2, 9, 14) |
-| 7 | Knöpfe nennen das Ergebnis, nicht "Ja" oder "OK" | [NN/g Bestätigung][confirm] | ~ (9) |
-| 8 | Fehlerträchtige Eingaben werden begrenzt oder vor dem Speichern hinterfragt | [NN/g Heuristik 5][heur] | ✘ (5, 8) |
-| 9 | Alles selbst Angelegte lässt sich ändern und löschen | [NN/g Heuristik 3][heur] | ✘ (6) |
-| **Rückmeldung und Zustände** | | | |
-| 10 | Antwort auf Tippen unter 0,1 s, spätestens unter 1 s | [NN/g Antwortzeiten][zeit] | ✔ |
-| 11 | Fehler nennen Problem und Lösung | [NN/g Heuristik 9][heur] | ~ (3) |
-| 12 | Leere Ansichten sagen, was hier erscheint und wie es losgeht | [NN/g Leerzustände][leer] | ~ |
-| 13 | "Nichts gefunden" bietet einen Ausweg | [NN/g Suche][such] | ~ (7) |
-| **Eingabe und Berührung** | | | |
-| 14 | Berührflächen mindestens 48 dp, nie unter 24 px | [Android-Qualität][q], [WCAG 2.5.8][target] | ~ (13) |
-| 15 | Letzte Werte sind eingetragen, ein unveränderter Satz braucht ein Tippen | Eigene [Recherche](recherche.md), Abschnitt 5 | ✔ |
-| **Lesbarkeit** | | | |
-| 16 | Text 4,5:1, großer Text 3:1, hell und dunkel | [WCAG 1.4.3][kon] | ✔ bis auf eine Stelle (17) |
-| 17 | Bis 200 % Schriftgröße geht nichts verloren | [WCAG 1.4.4][resize] | ~ (17) |
+| **Structure and navigation** | | | |
+| 1 | Back only ever closes the topmost level, without losing input | [Android quality][q] | ~ (15) |
+| 2 | Frequent actions are at the bottom, within reach of the thumb. 49 % held the phone with one hand | [Hoober][hoober] | ~ (4) |
+| **Gestures** | | | |
+| 3 | Every drag or swipe gesture has a tap alternative | [WCAG 2.5.7][drag] | ✔ |
+| 4 | Swiping only deletes with a clearly visible undo | [NN/g swiping][swipe] | ✔ |
+| 5 | Swipe areas do not collide with the back gesture | [Edge-to-edge][e2e] | ✔ code |
+| **Errors and undo** | | | |
+| 6 | Irreversible actions are confirmed or can be undone | [NN/g confirmation][confirm] | ~ (2, 9, 14) |
+| 7 | Buttons name the result, not "Yes" or "OK" | [NN/g confirmation][confirm] | ~ (9) |
+| 8 | Error-prone input is limited or questioned before saving | [NN/g heuristic 5][heur] | ✘ (5, 8) |
+| 9 | Everything the user created can be changed and deleted | [NN/g heuristic 3][heur] | ✘ (6) |
+| **Feedback and states** | | | |
+| 10 | Response to a tap under 0.1 s, at the latest under 1 s | [NN/g response times][zeit] | ✔ |
+| 11 | Errors name the problem and the solution | [NN/g heuristic 9][heur] | ~ (3) |
+| 12 | Empty views say what appears here and how to begin | [NN/g empty states][leer] | ~ |
+| 13 | "Nothing found" offers a way out | [NN/g search][such] | ~ (7) |
+| **Input and touch** | | | |
+| 14 | Touch targets at least 48 dp, never below 24 px | [Android quality][q], [WCAG 2.5.8][target] | ~ (13) |
+| 15 | The last values are filled in, an unchanged set takes one tap | Own [research](market-research.md), section 5 | ✔ |
+| **Legibility** | | | |
+| 16 | Text 4.5:1, large text 3:1, light and dark | [WCAG 1.4.3][kon] | ✔ except in one place (17) |
+| 17 | Nothing is lost up to 200 % font size | [WCAG 1.4.4][resize] | ~ (17) |
 | **TalkBack** | | | |
-| 18 | Der Fokus bleibt nach einer Aktion an seiner Stelle | [WCAG 2.4.3][fokus] | ✘ (12) |
-| 19 | Knöpfe und Dialoge haben Namen und Zustand | [WCAG 4.1.2][name] | ~ (12) |
-| **Unterbrechung und Daten** | | | |
-| 20 | Nach Hintergrund oder Neustart geht es an derselben Stelle weiter | [Android-Qualität][q] | ✔ bis auf den Alarm (16) |
-| 21 | Daten überstehen Handywechsel, Neuinstallation und Defekt | [Android-Qualität][q], [Auto Backup][backup] | ✘ (1, 3) |
-| **Einstieg und Benachrichtigung** | | | |
-| 22 | Kein Vorspann. Man lernt beim Benutzen | [NN/g Einstieg][onb] | ✔, aber (2) |
-| 23 | Erlaubnis wird im passenden Moment erbeten, Ablehnen führt nicht in eine Sackgasse | [Android-Erlaubnis][perm] | ~ (11) |
+| 18 | The focus stays in place after an action | [WCAG 2.4.3][fokus] | ✘ (12) |
+| 19 | Buttons and dialogs have a name and a state | [WCAG 4.1.2][name] | ~ (12) |
+| **Interruption and data** | | | |
+| 20 | After the background or a restart it continues at the same place | [Android quality][q] | ✔ except for the alarm (16) |
+| 21 | Data survives a new phone, reinstalling and a defect | [Android quality][q], [Auto Backup][backup] | ✘ (1, 3) |
+| **First use and notifications** | | | |
+| 22 | No intro. People learn by using it | [NN/g onboarding][onb] | ✔, but (2) |
+| 23 | Permission is asked for at the right moment, refusing does not lead to a dead end | [Android permission][perm] | ~ (11) |
 
-**Zu Trainings-Apps im Besonderen** gibt es wenig Forschung. In einer kleinen Studie (16 Personen, nur über die Zusammenfassung gelesen) machten Menschen beim Gehen [mehr Fehler beim Antippen][geh], größere Ziele halfen. [TandemTrack][tandem] fragte Wiederholungen direkt nach dem Satz ab, solange sie frisch im Kopf sind. Für schwitzige Finger habe ich keine belastbare Quelle gefunden. Die Seiten von Material 3 (Snackbar) und Apple (Workouts, Rückgängig) ließen sich nicht auslesen, darauf stützt sich hier nichts.
+**On training apps in particular** there is little research. In a small study (16 people, only the abstract read) people made [more errors when tapping while walking][geh], larger targets helped. [TandemTrack][tandem] asked for the reps right after the set, while they are still fresh. No solid source was found for sweaty fingers. The pages of Material 3 (snackbar) and Apple (workouts, undo) could not be read, nothing here rests on them.
 
-## Was schon gut ist
+## What is already good
 
-- **Kontrast:** 14 Ansichten in beiden Farbschemata gemessen, bis auf die alte Pausenzeit (17) erfüllt jeder Text seinen Grenzwert. Messung kontrolliert mit einem absichtlich zu blassen Text.
-- **Wischen und Halten haben immer eine Alternative:** Satz löschen über die Satznummer, Verschieben über das Menü.
-- **Neustart:** Nach hartem Beenden sind Uhr, Restpause und abgehakte Sätze wieder da (Emulator).
-- **Tempo:** 1.000 Workouts bei vierfach gebremstem Prozessor: Abhaken 120 ms, Ziffer 27 ms, Verlauf öffnen 240 ms.
-- **Schriftgröße 130 %** sitzt überall (Emulator, geprüft: Workout).
-- **Import aus Strong** fragt bei Unklarem nach, statt zu raten, und entfernt nur die Beispieldaten.
-- **Supersatz** sagt an, womit es weitergeht, und wandert beim Sortieren als Block.
+- **Contrast:** 14 views measured in both color schemes, every text meets its limit except the old rest time (17). The measurement was checked with a deliberately too pale text.
+- **Swiping and holding always have an alternative:** deleting a set via the set number, moving via the menu.
+- **Restart:** after a hard kill the clock, the rest and the checked sets are back (emulator).
+- **Speed:** 1,000 workouts with the processor slowed down four times: checking off 120 ms, digit 27 ms, opening the history 240 ms.
+- **Font size 130 %** fits everywhere (emulator, checked: workout).
+- **Import from Strong** asks when something is unclear instead of guessing, and removes only the sample data.
+- **Superset** announces what comes next and moves as a block when sorting.
 
-## Befunde
+## Findings
 
-Aufwand: klein = unter 20 Zeilen, mittel = eigener Baustein, groß = mehrere Stellen samt Android-Teil.
+Effort: small = under 20 lines, medium = a building block of its own, large = several places including the Android part.
 
-### Hoch
+### High
 
-**1. Der Export ist keine Sicherung, denn nichts liest ihn wieder ein**
-- Wo: Körper & Daten (künftig Einstellungen).
-- Was: Die eigene Export-Datei wird abgelehnt mit "Das ist kein Strong-Export, den die App lesen kann" (nachgestellt). Zusätzlich steht `allowBackup="false"` im Manifest, Android sichert also nichts in die Cloud (Code). Handy verloren oder App gelöscht heißt: alles weg.
-- Prinzip: Nr. 21. In der [Recherche](recherche.md) steht Datenverlust bei rein lokalen Apps schon als Grund für schlechte Bewertungen.
-- Vorschlag: "Export einlesen" mit Vorschau (Anzahl Workouts, Zeitraum) und Rückgängig, dazu nach längerer Zeit ein stiller Hinweis "Letzter Export vor 60 Tagen". Aufwand: klein bis mittel.
-- **Widerspruch zu "kein Server":** Android Auto Backup würde automatisch sichern, legt die Daten aber im Google-Konto des Nutzers ab. Das ist eine bewusste Entscheidung wert. Ob der Speicher der WebView dabei mitkommt, sagt die Doku nicht, das müsste man testen.
+**1. The export is not a backup, because nothing reads it back in**
+- Where: Body & data (in future Settings).
+- What: the app's own export file is rejected with "This is not a Strong export the app can read" (reproduced). In addition the manifest says `allowBackup="false"`, so Android backs up nothing to the cloud (code). Phone lost or app deleted means: everything gone.
+- Principle: no. 21. The [research](market-research.md) already lists data loss in purely local apps as a reason for bad reviews.
+- Suggestion: "Restore export" with a preview (number of workouts, period) and undo, plus a quiet note after a longer time, "Last export 60 days ago". Effort: small to medium.
+- **Contradiction to "no server":** Android Auto Backup would back up automatically, but stores the data in the user's Google account. That deserves a deliberate decision. Whether the storage of the WebView is included is not stated in the documentation, it would have to be tested.
 
-**2. Neue Nutzer starten mit 26 erfundenen Workouts, und "Leer anfangen" löscht auch die echten**
-- Wo: Training beim ersten Öffnen, Körper & Daten.
-- Was: Freunde sehen fremde Rekorde als ihre eigenen. Der Hinweis darauf steht ganz unten, bei 3.238 px, also rund vier Bildschirme tiefer (gemessen). Die Beispieldaten bestimmen auch Startgewichte, Vorschläge und Rekorde: Mein erstes echtes Workout ergab "Diesmal keine neuen Bestwerte". Wer erst danach auf "Leer anfangen" tippt, verliert auch sein echtes Workout und sein Körpergewicht. Es gibt keine Rückfrage, nur 5 Sekunden Rückgängig (nachgestellt).
-- Prinzip: Nr. 6, 12.
-- Vorschlag: Leer starten. "Beispieldaten ansehen" als kleiner Knopf im leeren Zustand. "Beispieldaten entfernen" nimmt nur `s…`, `m1`, `c1` und Einträge mit `demo` weg, die Logik gibt es schon im Import (`ganz` in `impDo`). Für das echte Leeren eine Rückfrage mit Zahl: "42 Workouts löschen". Aufwand: klein.
+**2. New users start with 26 invented workouts, and "Start empty" also deletes the real ones**
+- Where: Training on first opening, Body & data.
+- What: friends see someone else's records as their own. The note about it is at the very bottom, at 3,238 px, about four screens down (measured). The sample data also determines starting weights, suggestions and records: my first real workout resulted in "No new bests this time". Anyone who taps "Start empty" only after that also loses their real workout and their body weight. There is no confirmation, only 5 seconds of undo (reproduced).
+- Principle: no. 6, 12.
+- Suggestion: start empty. "View sample data" as a small button in the empty state. "Remove sample data" only takes away `s…`, `m1`, `c1` and entries with `demo`, the logic already exists in the import (`ganz` in `impDo`). For really emptying it, a confirmation with a number: "Delete 42 workouts". Effort: small.
 
-![Erster Start mit Beispieldaten, daneben Rekord durch vergessenes Komma](ux-review/beispieldaten-und-825.png)
+![First start with sample data, next to it a record caused by a forgotten decimal separator](ux-review/beispieldaten-und-825.png)
 
-**3. Unlesbare Daten werden mit Beispieldaten überschrieben, voller Speicher bleibt unbemerkt**
-- Wo: Laden (`JSON.parse` mit leerem `catch`) und `save()`.
-- Was: Nach absichtlich beschädigtem Speicher zeigt die App die Beispieldaten und speichert sie sofort über die alten (nachgestellt). Bei vollem Speicher erscheint ein Satz als abgehakt, fehlt aber nach dem Neustart, ohne Meldung (nachgestellt). Beides ist selten: 1.000 lange Workouts belegen rund 1 MB, die Grenze liegt laut [MDN][quota] bei etwa 5 MB. Der Schaden wäre aber vollständig.
-- Prinzip: Nr. 11, 21.
-- Vorschlag: Unlesbaren Text unter einem zweiten Schlüssel aufheben und eine Meldung mit "Rohdaten exportieren" zeigen. Schlägt das Speichern fehl, dauerhaft warnen. Aufwand: klein.
+**3. Unreadable data is overwritten with sample data, full storage goes unnoticed**
+- Where: loading (`JSON.parse` with an empty `catch`) and `save()`.
+- What: after the storage was damaged on purpose, the app shows the sample data and immediately saves it over the old data (reproduced). With full storage a set appears checked off but is missing after the restart, without a message (reproduced). Both are rare: 1,000 long workouts take about 1 MB, the limit according to [MDN][quota] is about 5 MB. But the damage would be total.
+- Principle: no. 11, 21.
+- Suggestion: keep unreadable text under a second key and show a message with "Export raw data". If saving fails, warn permanently. Effort: small.
 
-**4. "Kurze" Dialoge füllen den Bildschirm, die Knöpfe landen oben**
-- Wo: Menü ⋮, Satzart, Pause, Timer, Filter, Beenden.
-- Was: Das Menü ist 747 von 812 px hoch, sein Inhalt endet schon bei 352 px (gemessen, im Emulator ebenso: 772 von 839). Der Code will es niedrig (`dialog.short{height:auto}`), aber zwischen oben und unten eingespannt dehnt `auto` den Dialog. Mit einer Hand muss man für jede Option hochgreifen, und das Workout ist verdeckt.
-- Prinzip: Nr. 2.
-- Vorschlag: `height:fit-content` statt `height:auto`. Ausprobiert: Das Menü ist dann 307 px hoch und sitzt am Daumen. Aufwand: eine Zeile.
+**4. "Short" dialogs fill the screen, the buttons end up at the top**
+- Where: ⋮ menu, set type, rest, timer, filter, finishing.
+- What: the menu is 747 of 812 px high, its content already ends at 352 px (measured, the same in the emulator: 772 of 839). The code wants it low (`dialog.short{height:auto}`), but clamped between top and bottom `auto` stretches the dialog. With one hand you have to reach up for every option, and the workout is covered.
+- Principle: no. 2.
+- Suggestion: `height:fit-content` instead of `height:auto`. Tried out: the menu is then 307 px high and sits at the thumb. Effort: one line.
 
-![Links heute, rechts mit fit-content](ux-review/dialog-hoehe.png)
+![Left today, right with fit-content](ux-review/dialog-hoehe.png)
 
-**5. Ein vergessenes Komma wird zum Rekord**
-- Wo: Ziffernblock.
-- Was: "825" statt "82,5" wird ohne Hinweis übernommen, auch in die folgenden Sätze. Die Zusammenfassung feiert "Geschätztes 1RM 1.045 kg, bisher 98,2" (nachgestellt, Bild oben rechts). Der Fehler verdirbt danach Vorschlag, Diagramm und Rekorde.
-- Prinzip: Nr. 8. Der Import prüft so etwas bereits (Dips über 60 kg).
-- Vorschlag: Beim Abhaken nicht sperren. Liegt der Wert über dem Doppelten des bisherigen Bestwerts, kommt eine Meldung: "825 kg? Bisher 77,5" mit Knopf "82,5 nehmen". Aufwand: klein.
+**5. A forgotten decimal separator becomes a record**
+- Where: number pad.
+- What: "825" instead of "82.5" is accepted without a hint, also into the following sets. The summary celebrates "Estimated 1RM 1,045 kg, previously 98.2" (reproduced, picture above on the right). The mistake then spoils suggestion, chart and records.
+- Principle: no. 8. The import already checks for this kind of thing (dips above 60 kg).
+- Suggestion: do not block checking off. If the value is more than double the previous best, a message appears: "825 kg? Previously 77.5" with the button "Use 82.5". Effort: small.
 
-### Mittel
+### Medium
 
-**6. Gespeicherte Workouts und eigene Übungen lassen sich nicht löschen**
-- Was: In der Workout-Ansicht gibt es kein Löschen. Entfernt man alle Übungen, kommt "Ein Workout braucht mindestens einen Satz" (nachgestellt). Ein Testworkout bleibt für immer. Eigene Übungen kann man weder umbenennen noch löschen, und "Bankdrücken" ließ sich ein zweites Mal anlegen (nachgestellt).
-- Prinzip: Nr. 9.
-- Vorschlag: "Workout löschen" unten im Bearbeiten, mit Rückgängig. Bei eigenen Übungen "Bearbeiten" in der Übersicht, beim Anlegen auf gleiche Namen hinweisen. Aufwand: klein und mittel.
+**6. Saved workouts and own exercises cannot be deleted**
+- What: the workout view has no delete. If you remove all exercises, "A workout needs at least one set" appears (reproduced). A test workout stays forever. Own exercises can be neither renamed nor deleted, and "Bench press" could be created a second time (reproduced).
+- Principle: no. 9.
+- Suggestion: "Delete workout" at the bottom when editing, with undo. For own exercises "Edit" in the overview, and a hint about identical names when creating one. Effort: small and medium.
 
-**7. Die Suche verfehlt naheliegende Wörter**
-- Was (22 Begriffe nachgestellt): Null Treffer für "bench press", "deadlift", "pull up", "lat pulldown", "rdl", "bankdruecken", "klimmzuege" und "kurzhantel bank". Die Einstellungen decken englische Namen nur ab, wenn die App auf Englisch steht.
-- Prinzip: Nr. 13.
-- Vorschlag: Die englischen Namen aus `IMPN` mit durchsuchen, ä/ae, ö/oe, ü/ue gleichsetzen, Suchtext in Wörter teilen (alle müssen vorkommen). Aufwand: klein.
+**7. The search misses obvious words**
+- What (22 terms reproduced): zero hits for "bench press", "deadlift", "pull up", "lat pulldown", "rdl", "bankdruecken", "klimmzuege" and "kurzhantel bank". The settings only cover English names when the app is set to English.
+- Principle: no. 13.
+- Suggestion: also search the English names from `IMPN`, treat ä/ae, ö/oe, ü/ue as equal, split the search text into words (all must occur). Effort: small.
 
-**8. Ein vergessenes Workout zählt 14 Stunden**
-- Was: Mit einem um 14 Stunden vorverlegten Start zeigt die Uhr "840:07", gespeichert werden 840 min. Der Dialog "Workout beenden?" erwähnt es nicht (nachgestellt). Das verzerrt auch das Diagramm der Dauer. Beim Import ist genau dieser Fall schon gelöst.
-- Prinzip: Nr. 8.
-- Vorschlag: Liegt der letzte abgehakte Satz (`dt`) über 30 min zurück, im Dialog anbieten: "Ende um 18:42 (letzter Satz), 61 min". Uhr ab einer Stunde als 1:02:07. Aufwand: klein.
+**8. A forgotten workout counts 14 hours**
+- What: with the start moved 14 hours earlier the clock shows "840:07", and 840 min are saved. The dialog "Finish workout?" does not mention it (reproduced). That also distorts the duration chart. The import already solves exactly this case.
+- Principle: no. 8.
+- Suggestion: if the last checked set (`dt`) is more than 30 min ago, offer in the dialog: "End at 18:42 (last set), 61 min". Clock from one hour on as 1:02:07. Effort: small.
 
-**9. "Beenden und speichern" speichert manchmal nichts und verwirft alles**
-- Was: Ohne abgehakten Satz steht im Text "es wird nichts gespeichert", der Knopf heißt trotzdem "Beenden und speichern". Danach sind Übungen und getippte Werte weg, **ohne** Rückgängig, das es bei "Workout verwerfen" gibt (nachgestellt).
-- Prinzip: Nr. 6, 7.
-- Vorschlag: In diesem Fall Hauptknopf "Weiter trainieren", darunter "Workout verwerfen". Bei offenen Sätzen zusätzlich "Offene Sätze abhaken und speichern". Aufwand: klein.
+**9. "Finish and save" sometimes saves nothing and discards everything**
+- What: without a checked set the text says "nothing will be saved", yet the button is called "Finish and save". Afterwards exercises and typed values are gone, **without** the undo that "Discard workout" offers (reproduced).
+- Principle: no. 6, 7.
+- Suggestion: in this case the main button is "Keep training", below it "Discard workout". With open sets additionally "Check off open sets and save". Effort: small.
 
-![Beenden mit offenen Sätzen, rechts ohne erledigten Satz](ux-review/beenden.png)
+![Finishing with open sets, on the right without a completed set](ux-review/beenden.png)
 
-**10. "Rückgängig" verschwindet zu früh**
-- Was: Endet die Pause kurz nach dem Löschen, ersetzt "Pause vorbei, weiter geht es" die Meldung samt Knopf (nachgestellt, nach 4,1 statt 5 s). Bei zwei schnellen Löschungen ist nur die letzte umkehrbar (nachgestellt). Fünf Sekunden sind auch sonst knapp, wenn man gerade eine Hantel ablegt.
-- Prinzip: Nr. 6.
-- Vorschlag: Meldungen mit Rückgängig 10 s zeigen und nicht durch solche ohne Knopf ersetzen. Die Pause meldet sich ohnehin per Glocke. Aufwand: klein.
+**10. "Undo" disappears too early**
+- What: if the rest ends shortly after deleting, "Rest is over, keep going" replaces the message together with its button (reproduced, after 4.1 instead of 5 s). With two quick deletions only the last can be undone (reproduced). Five seconds are short in any case when you are just putting down a dumbbell.
+- Principle: no. 6.
+- Suggestion: show messages with undo for 10 s and do not replace them with ones without a button. The rest announces itself with the bell anyway. Effort: small.
 
-**11. Ohne Erlaubnis bleibt das Pausenende stumm, auch bei offener App**
-- Was (Emulator): Die Frage erscheint sofort beim Start des Workouts, vor der ersten Pause und über der Übungsauswahl. Nach dem Ablehnen kommt einmal für 5 s "Ohne Benachrichtigungen kommt kein Pausen-Alarm", im Workout selbst steht nichts. Am Pausenende gab es keine Benachrichtigung. Da die Glocke an ihr hängt, kommt auch kein Ton (Code, nicht angehört).
-- Prinzip: Nr. 23.
-- Vorschlag: Erst beim ersten Abhaken fragen. Bei Ablehnung im Pausen-Dialog dauerhaft "Alarm ist aus" mit Weg in die Android-Einstellungen zeigen und die Glocke bei offener App selbst spielen. Aufwand: mittel.
+**11. Without permission the end of the rest stays silent, even with the app open**
+- What (emulator): the question appears right at the start of the workout, before the first rest and on top of the exercise selection. After refusing, "Without notifications there is no rest alarm" appears once for 5 s, the workout itself says nothing. There was no notification at the end of the rest. Since the bell depends on it, there is no sound either (code, not listened to).
+- Principle: no. 23.
+- Suggestion: ask only when the first set is checked off. After a refusal permanently show "Alarm is off" in the rest dialog with a way to the Android settings, and play the bell itself while the app is open. Effort: medium.
 
-**12. Nach jedem Tippen geht der Fokus verloren**
-- Wo: überall auf den Hauptseiten, weil `render()` alles neu aufbaut.
-- Was: Nach Abhaken, Ziffer, "+ Satz" und Reiterwechsel steht der Fokus auf `BODY` (8 von 8 Aktionen, nachgestellt). Mit TalkBack springt man dann vermutlich an den Seitenanfang (vermutet). Dialoge haben zudem keinen Namen (gemessen am Barrierefreiheitsbaum).
-- Prinzip: Nr. 18, 19.
-- Vorschlag: In `render()` das `data-a` des fokussierten Elements merken und danach wieder fokussieren, wie es `dtab` schon tut. Dialog per `aria-labelledby` mit der Überschrift verbinden. Aufwand: klein.
+**12. The focus is lost after every tap**
+- Where: everywhere on the main pages, because `render()` rebuilds everything.
+- What: after checking off, a digit, "+ Set" and switching tabs the focus is on `BODY` (8 of 8 actions, reproduced). With TalkBack you then presumably jump to the top of the page (assumed). Dialogs also have no name (measured in the accessibility tree).
+- Principle: no. 18, 19.
+- Suggestion: in `render()` remember the `data-a` of the focused element and focus it again afterwards, as `dtab` already does. Connect the dialog to its heading with `aria-labelledby`. Effort: small.
 
-**13. Der Pausenknopf sitzt 3 px unter dem kg-Feld**
-- Was: Die Zeit zwischen den Sätzen ist 56 × 24 px groß. Tippt man 4 px unter das kg-Feld, öffnet sich "Pause nach dem Satz" (gemessen). Das ist genau am Mindestmaß von WCAG und halb so hoch wie von Android empfohlen. Auch ⋮ ist mit 40 × 44 px knapp.
-- Prinzip: Nr. 14.
-- Vorschlag: Die Linie nur als Anzeige, geändert wird die Pause ohnehin über den Knopf neben dem Namen. ⋮ auf 48 px. Aufwand: klein.
+**13. The rest button sits 3 px below the kg field**
+- What: the time between the sets is 56 × 24 px. If you tap 4 px below the kg field, "Rest after the set" opens (measured). That is exactly the WCAG minimum and half as high as Android recommends. ⋮ is tight as well with 40 × 44 px.
+- Principle: no. 14.
+- Suggestion: the line only as a display, the rest is changed with the button next to the name anyway. ⋮ to 48 px. Effort: small.
 
-**14. "Links und rechts zusammen loggen" löscht die rechten Werte**
-- Was: Aus 10/6 Wdh. wird 10, nach dem Zurückschalten 10/10. Kein Hinweis, kein Rückgängig (nachgestellt).
-- Prinzip: Nr. 6.
-- Vorschlag: Rückgängig wie bei "Übung ersetzen". Aufwand: klein.
+**14. "Log left and right together" deletes the right-hand values**
+- What: 10/6 reps become 10, after switching back 10/10. No hint, no undo (reproduced).
+- Principle: no. 6.
+- Suggestion: undo as with "Replace exercise". Effort: small.
 
-### Niedrig
+### Low
 
-**15. Zurück verwirft die Auswahl.** Zwei Übungen angetippt, Zurück gedrückt, Auswahl leer (nachgestellt). Ebenso der Name einer neuen Übung. Vorschlag: Auswahl bis zum nächsten Hinzufügen behalten. Aufwand: klein.
+**15. Back discards the selection.** Two exercises tapped, back pressed, selection empty (reproduced). The same with the name of a new exercise. Suggestion: keep the selection until the next time something is added. Effort: small.
 
-**16. Alarm fehlt nach hartem Beenden.** Nach `force-stop` läuft die Pause sichtbar weiter, bei Android ist aber kein Alarm mehr eingetragen (Emulator: vorher 2, danach 0). Nach einem Neustart des Handys vermutlich ebenso. Ursache: Beim Laden gilt der Alarm als schon gestellt (`timerEnd=rest.end`). Vorschlag: diese Zuweisung weglassen, dann stellt `syncTimer` ihn neu. Aufwand: eine Zeile.
+**16. The alarm is missing after a hard kill.** After `force-stop` the rest visibly continues, but Android no longer has an alarm registered (emulator: 2 before, 0 after). Presumably the same after restarting the phone. Cause: when loading, the alarm counts as already set (`timerEnd=rest.end`). Suggestion: leave out this assignment, then `syncTimer` sets it again. Effort: one line.
 
-**17. Kleinigkeiten bei der Lesbarkeit.** Bei 200 % Schrift stoßen Uhr und Pausenanzeige aneinander, "Workouts" ragt aus seinem Reiter (Emulator). Die Pausenzeit nach erledigten Sätzen hat nur 2,15:1 (gemessen). "RIR" wird im Workout nirgends erklärt, Freunde kennen das Kürzel womöglich nicht. Vorschlag: Reiter umbrechen lassen, `opacity:.5` streichen, beim ersten Mal "RIR: Wie viele wären noch gegangen?" zeigen. Aufwand: klein.
+**17. Small legibility issues.** At 200 % font size the clock and the rest display touch each other, "Workouts" sticks out of its tab (emulator). The rest time after completed sets only has 2.15:1 (measured). "RIR" is not explained anywhere in the workout, friends may not know the abbreviation. Suggestion: let tabs wrap, remove `opacity:.5`, show "RIR: How many more could you have done?" the first time. Effort: small.
 
-![Schriftgröße 130 % und 200 % im Emulator](ux-review/schriftgroesse.png)
+![Font size 130 % and 200 % in the emulator](ux-review/schriftgroesse.png)
 
-## Nicht geprüft
+## Not checked
 
-- **Echtes Handy, echtes Training:** Schweiß, Licht, eine Hand. Das kann nur Fabian beurteilen.
-- **TalkBack** selbst. Befund 12 beruht auf Fokus und Barrierefreiheitsbaum.
-- **Glocke, Impulse, gesperrter Bildschirm, Anruf** während der Pause.
-- **Löschen am rechten Rand** gegen die Zurück-Geste (nur Code). Geprüft ist Zurück vom linken Rand.
-- **Export unter Android** (Speicherdialog), Import nur mit einer selbst gebauten Datei aus drei Zeilen.
-- **Querformat** nur angesehen: benutzbar, aber mit Ziffernblock eng.
-- **Zoom mit zwei Fingern** in der Großansicht. Geöffnet und gewischt wurde sie.
-- **Mit den neuen Einstellungen** muss man 1, 2 und 11 noch einmal ansehen, sie berühren dieselben Stellen.
+- **Real phone, real training:** sweat, light, one hand. Only someone training with it can judge that.
+- **TalkBack** itself. Finding 12 rests on focus and accessibility tree.
+- **Bell, vibration, locked screen, call** during the rest.
+- **Deleting at the right edge** against the back gesture (code only). Back from the left edge was checked.
+- **Export on Android** (save dialog), import only with a self-made file of three rows.
+- **Landscape** only looked at: usable, but tight with the number pad.
+- **Two-finger zoom** in the large view. It was opened and swiped.
+- **With the new settings** 1, 2 and 11 have to be looked at again, they touch the same places.
 
-## Die fünf Änderungen mit dem besten Verhältnis
+## The five changes with the best ratio
 
-1. **`fit-content` für kurze Dialoge** (4): eine Zeile, spürbar bei jedem Menü und Timer.
-2. **Leer starten und nur Beispieldaten entfernen** (2): schützt echte Daten und den ersten Eindruck bei Freunden.
-3. **Eigenen Export wieder einlesen** (1): macht aus der Datei erst eine Sicherung.
-4. **Suche mit englischen Namen, "ue" und mehreren Wörtern** (7): die Namen liegen in `IMPN` schon bereit.
-5. **Rückfrage bei unglaubwürdigem Gewicht** (5): schützt Rekorde und Diagramme.
+1. **`fit-content` for short dialogs** (4): one line, noticeable in every menu and timer.
+2. **Start empty and only remove sample data** (2): protects real data and the first impression on friends.
+3. **Read our own export back in** (1): only that turns the file into a backup.
+4. **Search with English names, "ue" and several words** (7): the names are already available in `IMPN`.
+5. **Question an implausible weight** (5): protects records and charts.
 
 [q]: https://developer.android.com/docs/quality-guidelines/core-app-quality
 [hoober]: https://www.uxmatters.com/mt/archives/2013/02/how-do-users-really-hold-mobile-devices.php
